@@ -1,0 +1,51 @@
+"use client";
+
+import type { ComponentProps } from "react";
+import type { ClassNameValue } from "tailwind-merge";
+import { cn } from "../lib/utils";
+
+type Variant =
+	| "default"
+	| "destructive"
+	| "outline"
+	| "secondary"
+	| "ghost"
+	| "link";
+
+interface ButtonProps extends ComponentProps<"button"> {
+	variant?: Variant;
+}
+
+const buttonVariants: Record<Variant, ClassNameValue> = {
+	default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
+	destructive:
+		"bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm",
+	outline:
+		"border border-input bg-background hover:bg-accent hover:text-accent-foreground shadow-sm",
+	secondary:
+		"bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm",
+	ghost: "hover:bg-accent hover:text-accent-foreground",
+	link: "text-primary underline-offset-4 hover:underline",
+};
+
+export const Button = ({
+	variant = "default",
+	className,
+	children,
+	...props
+}: ButtonProps) => {
+	const buttonClassName = buttonVariants[variant];
+
+	return (
+		<button
+			{...props}
+			className={cn(
+				"inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+				buttonClassName,
+				className,
+			)}
+		>
+			{children}
+		</button>
+	);
+};
