@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import "./global.css";
+import "@workspace/ui/theme.css";
+import { ThemeProvider } from "../context/theme-provider";
 
 export const metadata: Metadata = {
 	title: "Video Player",
@@ -12,8 +13,10 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
-			<body>{children}</body>
+		<html lang="en" suppressHydrationWarning>
+			<body className="h-full min-h-screen flex flex-col antialiased">
+				<ThemeProvider>{children}</ThemeProvider>
+			</body>
 		</html>
 	);
 }

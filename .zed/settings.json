@@ -5,7 +5,22 @@
 				"config_path": "biome.json",
 				"required_config_file": true
 			}
+		},
+		"tailwindcss-language-server": {
+			"settings": {
+				"classFunctions": ["cva", "cx"]
+			}
 		}
+	},
+	"tailwindCSS.experimental.configFile": {
+		"packages/ui/src/theme.css": "**"
+	},
+	"tailwindCSS.includeLanguages": {
+		"typescript": "javascript",
+		"typescriptreact": "javascript"
+	},
+	"editor.quickSuggestions": {
+		"strings": "on"
 	},
 	"languages": {
 		"CSS": { "formatter": { "language_server": { "name": "biome" } } },
