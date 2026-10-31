@@ -1,20 +1,27 @@
 {
-  "name": "video-engine-ui",
-  "private": true,
-  "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
-  },
-  "devDependencies": {
-    "prettier": "3.9.6",
-    "turbo": "^2.11.10",
-    "typescript": "7.0.2"
-  },
-  "packageManager": "pnpm@11.25.0",
-  "engines": {
-    "node": ">=24"
-  }
+	"name": "video-engine-ui",
+	"private": true,
+	"scripts": {
+		"build": "turbo run build",
+		"dev": "turbo run dev",
+		"lint": "pnpm biome check",
+		"lint:fix": "pnpm biome check --write",
+		"format": "prettier --write \"**/*.{ts,tsx,md}\"",
+		"check-types": "turbo run check-types"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.4",
+		"prettier": "3.9.6",
+		"turbo": "^2.11.10",
+		"typescript": "7.0.2"
+	},
+	"packageManager": "pnpm@11.25.0",
+	"engines": {
+		"node": ">=24"
+	},
+	"dependencies": {
+		"@tailwindcss/postcss": "^4.3.3",
+		"postcss": "^8.5.32",
+		"tailwindcss": "^4.3.3"
+	}
 }
