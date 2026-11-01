@@ -1,11 +1,11 @@
-import { API_BASE_URL, API_ROUTES } from "@/constants/api-routes";
-import clientFetch from "@/utils/clientfetch";
+import { API_ROUTES } from "@/constants/api-routes";
+import apiFetch from "@/utils/apiFetch";
 import type { SignIn, SignInPayload } from "../types/signin";
 
 export const signInApi = {
 	signIn: async (payload: SignInPayload) => {
-		const endpoint = `${API_BASE_URL}${API_ROUTES.SIGN_IN}`;
-
-		return clientFetch<SignIn>("POST", endpoint, payload);
+		const res = await apiFetch<SignIn>("POST", API_ROUTES.SIGN_IN, payload);
+		if (!res.ok) throw res.error;
+		return res.data;
 	},
 };

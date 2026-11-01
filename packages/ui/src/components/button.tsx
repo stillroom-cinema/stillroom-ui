@@ -18,7 +18,7 @@ interface ButtonProps extends ComponentProps<"button"> {
 	loading?: boolean;
 }
 
-const buttonVariants: Record<Variant, ClassNameValue> = {
+export const buttonVariants: Record<Variant, ClassNameValue> = {
 	default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
 	destructive:
 		"bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm",

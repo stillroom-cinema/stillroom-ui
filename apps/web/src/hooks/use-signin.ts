@@ -13,7 +13,7 @@ export const useSignin = (): UseMutationResult<
 	return useMutation({
 		mutationFn: signInApi.signIn,
 		onSuccess(data) {
-			localStorage.setItem("accessToken", data.accessToken);
+			document.cookie = `token=${data.accessToken}; path=/;`;
 			router.push(APP_ROUTES.HOME);
 		},
 		onError: (error) => {

@@ -11,7 +11,7 @@ import {
 	PageHeaderActions,
 } from "@workspace/ui/blocks/page-header/page-header";
 import Link from "next/link";
-import { SignInForm } from "@/components/sign-in-form";
+import { SignInForm } from "@/components/sigin/sign-in-form";
 import { APP_ROUTES } from "@/constants/routes";
 
 export default function Home() {

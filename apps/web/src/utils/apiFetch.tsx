@@ -1,0 +1,41 @@
+"use server";
+import { cookies } from "next/headers";
+import { API_BASE_URL } from "@/constants/api-routes";
+import type { ApiError } from "@/types/error";
+
+type Method = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
+
+export type ApiResponse<T> =
+	| { ok: true; data: T }
+	| { ok: false; error: ApiError };
+
+export default async function apiFetch<T>(
+	method: Method,
+	endpoint: string,
+	body?: unknown,
+): Promise<ApiResponse<T>> {
+	const cookie = (await cookies()).get("token");
+	const accessToken = cookie?.value;
+	const BASE_URL = API_BASE_URL;
+	const url = `${BASE_URL}${endpoint}`;
+
+	const res = await fetch(url, {
+		method,
+		headers: {
+			...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+			...(method !== "GET" ? { "Content-Type": "application/json" } : {}),
+		},
+		body: method !== "GET" ? JSON.stringify(body) : undefined,
+	});
+
+	if (!res.ok) {
+		const errorData: ApiError = await res.json().catch(() => ({
+			status: "Error",
+			error: res.statusText || "Request failed",
+		}));
+		return { ok: false, error: errorData };
+	}
+
+	const data: T = await res.json();
+	return { ok: true, data };
+}
