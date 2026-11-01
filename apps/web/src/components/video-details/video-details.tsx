@@ -55,7 +55,7 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 					</h1>
 					<h2 className="text-xl text-primary">{video.description}</h2>
 					<p>Release year: {video.release_year}</p>
-					<div className="">
+					<div className="flex gap-4">
 						{video.genres?.map((genre) => (
 							<GenreChip genre={genre} key={genre.id} />
 						))}
@@ -65,7 +65,15 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 					</Button>
 				</div>
 			</div>
-			{isPlayerVisible && stream && <VideoPlayer stream={stream} />}
+			{isPlayerVisible && stream && (
+				<VideoPlayer
+					stream={stream}
+					open={isPlayerVisible}
+					onClose={() => {
+						setIsPlayerVisible(false);
+					}}
+				/>
+			)}
 		</>
 	);
 }
