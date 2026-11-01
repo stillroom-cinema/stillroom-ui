@@ -1,5 +1,6 @@
 "use client";
 
+import { Loader } from "lucide-react";
 import type { ComponentProps } from "react";
 import type { ClassNameValue } from "tailwind-merge";
 import { cn } from "../lib/utils";
@@ -14,6 +15,7 @@ type Variant =
 
 interface ButtonProps extends ComponentProps<"button"> {
 	variant?: Variant;
+	loading?: boolean;
 }
 
 const buttonVariants: Record<Variant, ClassNameValue> = {
@@ -32,6 +34,7 @@ export const Button = ({
 	variant = "default",
 	className,
 	children,
+	loading,
 	...props
 }: ButtonProps) => {
 	const buttonClassName = buttonVariants[variant];
@@ -44,7 +47,13 @@ export const Button = ({
 				buttonClassName,
 				className,
 			)}
+			disabled={loading}
 		>
+			{loading && (
+				<div className="animate-spin mr-2">
+					<Loader size={14} />
+				</div>
+			)}
 			{children}
 		</button>
 	);

@@ -10,10 +10,9 @@ import {
 	PageHeader,
 	PageHeaderActions,
 } from "@workspace/ui/blocks/page-header/page-header";
-import { Button } from "@workspace/ui/components/button";
 import Link from "next/link";
-import { APP_ROUTES } from "@/modules/shared/constants/routes";
-import { SignInForm } from "@/modules/signin/components/sign-in-form";
+import { SignInForm } from "@/components/sign-in-form";
+import { APP_ROUTES } from "@/constants/routes";
 
 export default function Home() {
 	return (
@@ -34,7 +33,6 @@ export default function Home() {
 							<SignInForm />
 						</CardContent>
 						<CardFooter className="flex-col gap-3">
-							<Button className="w-full">Sign In</Button>
 							<p className="text-center text-sm text-muted-foreground">
 								Already have an account?{" "}
 								<Link
