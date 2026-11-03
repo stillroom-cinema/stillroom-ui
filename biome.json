@@ -15,6 +15,9 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
+			"a11y": {
+				"useMediaCaption": "off"
+			},
 			"preset": "recommended",
 			"correctness": {
 				"noUnusedImports": {

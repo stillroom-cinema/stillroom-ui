@@ -1,5 +1,8 @@
+"use client";
 import Modal from "@workspace/ui/components/modal";
+import { useHls } from "@/hooks/use-hls";
 import type { VideoStream } from "@/types/videos";
+import { VideoControls } from "./video-controls";
 
 type VideoPlayerComponentProps = {
 	open: boolean;
@@ -12,12 +15,43 @@ export default function VideoPlayerComponent({
 	open,
 	onClose,
 }: VideoPlayerComponentProps) {
+	const {
+		videoRef,
+		videoState: video,
+		updateVideoState,
+		togglePlay,
+		updateTimeStamp,
+		updateVideoLevel,
+	} = useHls(stream.stream_url);
+
 	return (
 		<div>
-			<Modal open={open} onClose={onClose} size="full" className="h-full">
-				<video src={stream.stream_url} controls>
-					<track kind="captions"></track>
-				</video>
+			<Modal
+				open={open}
+				onClose={onClose}
+				size="full"
+				className="h-full relative"
+			>
+				<video
+					ref={videoRef}
+					onPlay={() => updateVideoState({ isPlaying: true })}
+					onPause={() => updateVideoState({ isPlaying: false })}
+					onTimeUpdate={(e) =>
+						updateVideoState({ time: e.currentTarget.currentTime })
+					}
+					onLoadedMetadata={(e) =>
+						updateVideoState({ duration: e.currentTarget.duration })
+					}
+					className="w-full h-full"
+					loop
+					onClick={togglePlay}
+				></video>
+				<VideoControls
+					togglePlay={togglePlay}
+					video={video}
+					updateTimeStamp={updateTimeStamp}
+					updateVideoLevel={updateVideoLevel}
+				/>
 			</Modal>
 		</div>
 	);
