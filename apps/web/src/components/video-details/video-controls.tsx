@@ -41,7 +41,7 @@ export const VideoControls = ({
 						max={video.duration || 0}
 						value={video.time}
 						onChange={updateTimeStamp}
-						className="w-full h-1.5 group-hover/slider:h-2.5 rounded-full appearance-none cursor-pointer bg-white/20 accent-primary transition-all focus:outline-none"
+						className="w-full h-2 group-hover/slider:h-2.5 rounded-full appearance-none cursor-pointer bg-white/20 accent-primary transition-all focus:outline-none"
 					/>
 				</div>
 

@@ -15,3 +15,13 @@ export function fmt(s: number): string {
 
 	return `${minutes}:${paddedSeconds}`;
 }
+
+export function formatDuration(seconds?: number): string {
+	if (!seconds || seconds <= 0 || !Number.isFinite(seconds)) return "";
+	const hours = Math.floor(seconds / 3600);
+	const mins = Math.floor((seconds % 3600) / 60);
+	if (hours > 0) {
+		return `${hours}h ${mins}m`;
+	}
+	return `${mins}m`;
+}
