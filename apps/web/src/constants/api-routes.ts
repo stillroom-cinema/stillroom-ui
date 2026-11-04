@@ -5,4 +5,6 @@ export const API_ROUTES = {
 	VIDEOS: "/v1/videos",
 	VIDEO_DETAILS: (id: string) => `/v1/videos/${id}`,
 	VIDEO_STREAM_INFO: (id: string) => `/v1/videos/${id}/stream`,
+	VIDEO_UPLOAD_INITIATE: (id: string) => `/v1/videos/${id}/upload/initiate`,
+	VIDEO_UPLOAD_PART_URLS: (id: string) => `/v1/videos/${id}/upload/part-urls`,
 };

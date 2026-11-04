@@ -1,5 +1,12 @@
 import { API_ROUTES } from "@/constants/api-routes";
-import type { Video, VideoStream } from "@/types/videos";
+import type {
+	Video,
+	VideoStream,
+	VideoUploadInitiateReq,
+	VideoUploadInitiateResponse,
+	VideoUploadPartUrlsReq,
+	VideoUploadPartUrlsResponse,
+} from "@/types/videos";
 import apiFetch from "@/utils/apiFetch";
 
 export const videoQueryApi = {
@@ -17,6 +24,24 @@ export const videoQueryApi = {
 		const res = await apiFetch<VideoStream>(
 			"GET",
 			API_ROUTES.VIDEO_STREAM_INFO(id),
+		);
+		if (!res.ok) throw res.error;
+		return res.data;
+	},
+	initiateVideoUpload: async (id: string, payload: VideoUploadInitiateReq) => {
+		const res = await apiFetch<VideoUploadInitiateResponse>(
+			"POST",
+			API_ROUTES.VIDEO_UPLOAD_INITIATE(id),
+			payload,
+		);
+		if (!res.ok) throw res.error;
+		return res.data;
+	},
+	multiPartVideoUpload: async (id: string, payload: VideoUploadPartUrlsReq) => {
+		const res = await apiFetch<VideoUploadPartUrlsResponse>(
+			"POST",
+			API_ROUTES.VIDEO_UPLOAD_PART_URLS(id),
+			payload,
 		);
 		if (!res.ok) throw res.error;
 		return res.data;

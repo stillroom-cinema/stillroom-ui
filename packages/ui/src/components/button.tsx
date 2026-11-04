@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader } from "lucide-react";
+import { DynamicIcon, type IconName } from "lucide-react/dynamic";
 import type { ComponentProps } from "react";
 import type { ClassNameValue } from "tailwind-merge";
 import { cn } from "../lib/utils";
@@ -16,6 +17,7 @@ type Variant =
 interface ButtonProps extends ComponentProps<"button"> {
 	variant?: Variant;
 	loading?: boolean;
+	iconName?: IconName;
 }
 
 export const buttonVariants: Record<Variant, ClassNameValue> = {
@@ -35,6 +37,7 @@ export const Button = ({
 	className,
 	children,
 	loading,
+	iconName,
 	...props
 }: ButtonProps) => {
 	const buttonClassName = buttonVariants[variant];
@@ -49,6 +52,9 @@ export const Button = ({
 			)}
 			disabled={loading}
 		>
+			{iconName && (
+				<DynamicIcon name={iconName} className="fill-current h-5 w-5 mr-2" />
+			)}
 			{loading && (
 				<div className="animate-spin mr-2">
 					<Loader size={14} />

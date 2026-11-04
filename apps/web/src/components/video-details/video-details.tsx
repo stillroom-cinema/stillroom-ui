@@ -1,6 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import { Play } from "lucide-react";
+import { Button } from "@workspace/ui/components/button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -13,6 +13,7 @@ import { isTokenError } from "@/utils/error";
 import { formatDuration } from "@/utils/time-utils";
 import GenreChip from "../shared/genre";
 import VideoPlayer from "./video-player";
+import VideoUpload from "./video-upload";
 
 interface VideoDetailsProps {
 	id: string;
@@ -66,6 +67,7 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 	}
 
 	const durationText = formatDuration(stream?.duration_seconds);
+	const isVideoNotUploaded = video.status === "draft";
 
 	return (
 		<div className="relative min-h-screen bg-[#00050d] text-white overflow-hidden">
@@ -133,14 +135,16 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 
 					{/* Action Buttons Row */}
 					<div className="flex flex-wrap items-center gap-4 pt-3">
-						<button
-							onClick={handleWatch}
-							type="button"
-							className="flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-lg bg-white text-black font-bold text-sm md:text-base hover:bg-white/90 active:scale-95 transition-all shadow-xl cursor-pointer"
-						>
-							<Play className="h-5 w-5 fill-current" />
-							<span>Watch Now</span>
-						</button>
+						{isVideoNotUploaded && <VideoUpload id={id} />}
+						{!isVideoNotUploaded && (
+							<Button
+								onClick={handleWatch}
+								iconName="play"
+								className="py-4 px-6"
+							>
+								<span>Watch Now</span>
+							</Button>
+						)}
 					</div>
 				</div>
 			</div>

@@ -12,6 +12,7 @@ export interface Video {
 	video_type: string;
 	thumbnail_url: string;
 	genres: Genre[];
+	status: string;
 }
 
 export interface VideoStream {
@@ -22,4 +23,40 @@ export interface VideoStream {
 	stream_url: string;
 	thumbnail_url: string;
 	progress_seconds: number;
+}
+
+export interface VideoUploadInitiateReq {
+	file_size_bytes: number;
+}
+
+export interface VideoUploadInitiateResponse {
+	upload_id: string;
+	key: string;
+	part_size_bytes: number;
+	total_parts: number;
+}
+
+export interface VideoUploadPartUrlsReq {
+	upload_id: string;
+	part_numbers: number[];
+}
+
+export interface VideoUploadPartUrl {
+	part_number: number;
+	url: string;
+}
+
+export interface VideoUploadPartUrlsResponse {
+	parts: VideoUploadPartUrl[];
+}
+
+export interface CompletedPart {
+	part_number: number;
+	etag: string;
+}
+
+export interface UploadPartsPayload {
+	file: File;
+	parts: VideoUploadPartUrl[];
+	partSizeBytes: number;
 }
