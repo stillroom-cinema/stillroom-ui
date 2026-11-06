@@ -60,3 +60,12 @@ export interface UploadPartsPayload {
 	parts: VideoUploadPartUrl[];
 	partSizeBytes: number;
 }
+
+export interface MultiPartComplete {
+	upload_id: string;
+	parts: CompletedPart[];
+}
+
+export interface MultiPartCompleteRes {
+	message: string;
+}

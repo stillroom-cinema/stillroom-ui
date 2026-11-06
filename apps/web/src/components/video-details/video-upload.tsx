@@ -17,8 +17,7 @@ export default function VideoUpload({ id }: { id: string }) {
 		if (!selectedFile) return;
 
 		try {
-			const completedParts = await uploadFile(selectedFile);
-			console.log("All parts uploaded successfully:", completedParts);
+			await uploadFile(selectedFile);
 		} catch (err) {
 			console.error("Upload failed:", err);
 		}

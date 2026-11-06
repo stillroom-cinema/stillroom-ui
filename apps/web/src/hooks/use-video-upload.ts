@@ -5,6 +5,7 @@ import { APP_ROUTES } from "@/constants/routes";
 import { videoQueryApi } from "@/services/videos";
 import type {
 	CompletedPart,
+	MultiPartComplete,
 	UploadPartsPayload,
 	VideoUploadInitiateReq,
 	VideoUploadPartUrlsReq,
@@ -114,6 +115,14 @@ export const useUpload = (id: string) => {
 		},
 	});
 
+	const completeMultipartUploadMutation = useMutation({
+		mutationFn: (payload: MultiPartComplete) =>
+			videoQueryApi.completeMultiPartUpload(id, payload),
+		onError: (error) => {
+			handleError(error);
+		},
+	});
+
 	const uploadFile = async (file: File): Promise<CompletedPart[]> => {
 		setProgress({ completedParts: 0, totalParts: 1, percent: 0 });
 
@@ -142,13 +151,17 @@ export const useUpload = (id: string) => {
 			partSizeBytes: initiateRes.part_size_bytes,
 		});
 
-		return completedParts;
+		await completeMultipartUploadMutation.mutateAsync({
+			upload_id: initiateRes.upload_id,
+			parts: completedParts,
+		});
 	};
 
 	const isUploading =
 		uploadInitiateMutation.isPending ||
 		multiPartUploadMutation.isPending ||
-		uploadPartsMutation.isPending;
+		uploadPartsMutation.isPending ||
+		completeMultipartUploadMutation.isPending;
 
 	return {
 		uploadInitiateMutation,
@@ -161,12 +174,14 @@ export const useUpload = (id: string) => {
 		error:
 			uploadInitiateMutation.error ||
 			multiPartUploadMutation.error ||
-			uploadPartsMutation.error,
+			uploadPartsMutation.error ||
+			completeMultipartUploadMutation.error,
 		reset: () => {
 			setProgress(null);
 			uploadInitiateMutation.reset();
 			multiPartUploadMutation.reset();
 			uploadPartsMutation.reset();
+			completeMultipartUploadMutation.reset();
 		},
 	};
 };
