@@ -1,7 +1,13 @@
 import {
 	Check,
+	ChevronLeft,
+	ChevronRight,
+	ChevronsLeft,
+	ChevronsRight,
 	CircleChevronLeft,
 	CircleChevronRight,
+	Maximize,
+	Minimize,
 	Pause,
 	Play,
 	Settings,
@@ -19,6 +25,8 @@ interface VideoControlsProps {
 	updateTimeStamp: (e: ChangeEvent<HTMLInputElement>) => void;
 	updateVideoLevel: (e: ChangeEvent<HTMLSelectElement>) => void;
 	toggleMute: () => void;
+	isFullScreen: boolean;
+	toggleFullScreen: () => Promise<void>;
 }
 
 export const VideoControls = ({
@@ -28,6 +36,8 @@ export const VideoControls = ({
 	updateTimeStamp,
 	updateVideoLevel,
 	toggleMute,
+	isFullScreen,
+	toggleFullScreen,
 }: VideoControlsProps) => {
 	const [isLevelMenuOpen, setIsLevelMenuOpen] = useState(false);
 
@@ -67,6 +77,10 @@ export const VideoControls = ({
 					toggleMute();
 					break;
 				}
+				case "f": {
+					toggleFullScreen();
+					break;
+				}
 			}
 		};
 		window.addEventListener("keydown", handleKeyDown);
@@ -74,7 +88,7 @@ export const VideoControls = ({
 		return () => {
 			window.removeEventListener("keydown", handleKeyDown);
 		};
-	}, [togglePlay, seekForwardOrBackward, toggleMute]);
+	}, [togglePlay, seekForwardOrBackward, toggleMute, toggleFullScreen]);
 
 	return (
 		<div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/95 via-black/60 to-transparent pt-14 pb-5 px-6 rounded-b-xl flex flex-col gap-3 z-20 transition-opacity">
@@ -110,19 +124,19 @@ export const VideoControls = ({
 							className="flex items-center mx-4 gap-2 cursor-pointer"
 							onClick={() => seekForwardOrBackward()}
 						>
-							<CircleChevronLeft className="h-8 w-8" />
+							<ChevronsLeft className="h-8 w-8" />
 							<span>10</span>
 						</button>
 						<button
 							onClick={togglePlay}
 							type="button"
-							className="flex items-center justify-center h-15 w-15 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white transition-all cursor-pointer backdrop-blur-xs focus:outline-none ml-2"
+							className="flex items-center justify-center h-15 w-15 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white transition-all cursor-pointer backdrop-blur-xs focus:outline-none"
 							aria-label={video.isPlaying ? "Pause" : "Play"}
 						>
 							{video.isPlaying ? (
 								<Pause className="h-8 w-8 fill-current" />
 							) : (
-								<Play className="h-8 w-8 fill-current ml-0.5" />
+								<Play className="h-8 w-8 fill-current" />
 							)}
 						</button>
 						<button
@@ -131,7 +145,7 @@ export const VideoControls = ({
 							onClick={() => seekForwardOrBackward(true)}
 						>
 							<span>10</span>
-							<CircleChevronRight className="h-8 w-8" />
+							<ChevronsRight className="h-8 w-8" />
 						</button>
 					</div>
 					<button
@@ -148,61 +162,76 @@ export const VideoControls = ({
 				</div>
 
 				{/* Right Actions: Quality Settings Menu */}
-				<div className="relative">
+				<div className="flex items-center gap-6">
+					<div className="relative">
+						<button
+							type="button"
+							onClick={() => setIsLevelMenuOpen((prev) => !prev)}
+							className="flex items-center gap-1.5 px-3 py-4 rounded-lg text-xs font-medium text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-xs transition cursor-pointer"
+							aria-label="Quality settings"
+						>
+							<Settings
+								className={`h-4 w-4 transition-transform duration-300 ${isLevelMenuOpen ? "rotate-45" : ""}`}
+							/>
+							<span className="uppercase font-semibold tracking-wide">
+								{video.currentLevel === -1 ? "Auto" : video.level}
+							</span>
+						</button>
+
+						{/* Quality Selection Popup */}
+						{isLevelMenuOpen && (
+							<div className="absolute right-0 bottom-full mb-3 min-w-35 rounded-xl border border-white/15 bg-neutral-900/95 p-1.5 shadow-2xl backdrop-blur-md z-30 flex flex-col gap-1 animate-in fade-in-0 zoom-in-95">
+								<div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/50 border-b border-white/10">
+									Quality
+								</div>
+
+								<button
+									type="button"
+									onClick={() => handleSelectLevel(-1)}
+									className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
+										video.level === "auto"
+											? "bg-primary text-primary-foreground font-semibold"
+											: "text-white/80 hover:bg-white/10 hover:text-white"
+									}`}
+								>
+									<span>Auto</span>
+									{video.level === "auto" && <Check className="h-3.5 w-3.5" />}
+								</button>
+
+								{video.levels.map((level, i) => {
+									const isCurrent = video.level === `${level.height}p`;
+									return (
+										<button
+											key={level.height}
+											type="button"
+											onClick={() => handleSelectLevel(i)}
+											className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
+												isCurrent
+													? "bg-primary text-primary-foreground font-semibold"
+													: "text-white/80 hover:bg-white/10 hover:text-white"
+											}`}
+										>
+											<span>{level.height}p</span>
+											{isCurrent && <Check className="h-3.5 w-3.5" />}
+										</button>
+									);
+								})}
+							</div>
+						)}
+					</div>
+
 					<button
 						type="button"
-						onClick={() => setIsLevelMenuOpen((prev) => !prev)}
-						className="flex items-center gap-1.5 px-3 py-4 rounded-lg text-xs font-medium text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-xs transition cursor-pointer"
-						aria-label="Quality settings"
+						onClick={toggleFullScreen}
+						className="mr-3"
+						aria-label={isFullScreen ? "Exit Fullscreen" : "Enter Fullscreen"}
 					>
-						<Settings
-							className={`h-4 w-4 transition-transform duration-300 ${isLevelMenuOpen ? "rotate-45" : ""}`}
-						/>
-						<span className="uppercase font-semibold tracking-wide">
-							{video.currentLevel === -1 ? "Auto" : video.level}
-						</span>
+						{isFullScreen ? (
+							<Minimize className="h-6 w-6" />
+						) : (
+							<Maximize className="h-6 w-6" />
+						)}
 					</button>
-
-					{/* Quality Selection Popup */}
-					{isLevelMenuOpen && (
-						<div className="absolute right-0 bottom-full mb-3 min-w-35 rounded-xl border border-white/15 bg-neutral-900/95 p-1.5 shadow-2xl backdrop-blur-md z-30 flex flex-col gap-1 animate-in fade-in-0 zoom-in-95">
-							<div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/50 border-b border-white/10">
-								Quality
-							</div>
-
-							<button
-								type="button"
-								onClick={() => handleSelectLevel(-1)}
-								className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
-									video.level === "auto"
-										? "bg-primary text-primary-foreground font-semibold"
-										: "text-white/80 hover:bg-white/10 hover:text-white"
-								}`}
-							>
-								<span>Auto</span>
-								{video.level === "auto" && <Check className="h-3.5 w-3.5" />}
-							</button>
-
-							{video.levels.map((level, i) => {
-								const isCurrent = video.level === `${level.height}p`;
-								return (
-									<button
-										key={level.height}
-										type="button"
-										onClick={() => handleSelectLevel(i)}
-										className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
-											isCurrent
-												? "bg-primary text-primary-foreground font-semibold"
-												: "text-white/80 hover:bg-white/10 hover:text-white"
-										}`}
-									>
-										<span>{level.height}p</span>
-										{isCurrent && <Check className="h-3.5 w-3.5" />}
-									</button>
-								);
-							})}
-						</div>
-					)}
 				</div>
 			</div>
 		</div>
