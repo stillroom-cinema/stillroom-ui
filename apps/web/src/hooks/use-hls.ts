@@ -108,17 +108,20 @@ export function useHls(url: string) {
 		}));
 	};
 
-	const togglePlay = () => {
+	const togglePlay = useCallback(() => {
 		if (!video) return;
 		video.paused ? video.play().catch(() => {}) : video.pause();
-	};
+	}, [video]);
 
-	const updateTimeStamp = (e: ChangeEvent<HTMLInputElement>) => {
-		if (!video) return;
-		video.currentTime = Number(e.target.value);
-	};
+	const updateTimeStamp = useCallback(
+		(e: ChangeEvent<HTMLInputElement>) => {
+			if (!video) return;
+			video.currentTime = Number(e.target.value);
+		},
+		[video],
+	);
 
-	const updateVideoLevel = (e: ChangeEvent<HTMLSelectElement>) => {
+	const updateVideoLevel = useCallback((e: ChangeEvent<HTMLSelectElement>) => {
 		if (!hlsRef.current) return;
 
 		const selectedLevel = Number(e.target.value);
@@ -127,28 +130,28 @@ export function useHls(url: string) {
 			...prev,
 			currentLevel: selectedLevel,
 		}));
-	};
+	}, []);
 
-	const seekForwardOrBackward = (
-		isForward: boolean = false,
-		isArrowKey: boolean = false,
-	) => {
-		if (!video) return;
+	const seekForwardOrBackward = useCallback(
+		(isForward: boolean = false, isArrowKey: boolean = false) => {
+			if (!video) return;
 
-		const currentTime = video.currentTime;
-		const skip = isArrowKey ? 5 : 10;
-		video.currentTime = isForward ? currentTime + skip : currentTime - skip;
-	};
+			const currentTime = video.currentTime;
+			const skip = isArrowKey ? 5 : 10;
+			video.currentTime = isForward ? currentTime + skip : currentTime - skip;
+		},
+		[video],
+	);
 
-	const toggleMute = () => {
+	const toggleMute = useCallback(() => {
 		if (!video) return;
 
 		video.muted = !video.muted;
 		setVideoState((prev) => ({
 			...prev,
-			isMuted: !prev.isMuted,
+			isMuted: video.muted,
 		}));
-	};
+	}, [video]);
 
 	return {
 		videoRef,

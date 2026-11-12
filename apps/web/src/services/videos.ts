@@ -1,13 +1,13 @@
 import { API_ROUTES } from "@/constants/api-routes";
-import {
+import type {
+	MultiPartComplete,
 	MultiPartCompleteRes,
-	type MultiPartComplete,
-	type Video,
-	type VideoStream,
-	type VideoUploadInitiateReq,
-	type VideoUploadInitiateResponse,
-	type VideoUploadPartUrlsReq,
-	type VideoUploadPartUrlsResponse,
+	Video,
+	VideoStream,
+	VideoUploadInitiateReq,
+	VideoUploadInitiateResponse,
+	VideoUploadPartUrlsReq,
+	VideoUploadPartUrlsResponse,
 } from "@/types/videos";
 import apiFetch from "@/utils/apiFetch";
 

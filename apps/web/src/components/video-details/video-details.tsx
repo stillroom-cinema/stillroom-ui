@@ -3,16 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@workspace/ui/components/button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import {
-	videoDetailsQueryOptions,
-	videoStreamQueryOptions,
-} from "@/constants/query-options";
+import { videoDetailsQueryOptions } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
-import { isTokenError } from "@/utils/error";
-import { formatDuration } from "@/utils/time-utils";
 import GenreChip from "../shared/genre";
-import VideoPlayer from "./video-player";
 import VideoUpload from "./video-upload";
 
 interface VideoDetailsProps {
@@ -21,22 +14,10 @@ interface VideoDetailsProps {
 
 export default function VideoDetails({ id }: VideoDetailsProps) {
 	const { data: video, isLoading } = useQuery(videoDetailsQueryOptions(id));
-	const {
-		data: stream,
-		error,
-		isPending,
-	} = useQuery(videoStreamQueryOptions(id));
-	const [isPlayerVisible, setIsPlayerVisible] = useState(false);
 	const router = useRouter();
 
 	const handleWatch = () => {
-		if (error && isTokenError(error)) {
-			router.push(APP_ROUTES.SIGNIN);
-			return;
-		}
-		if (!isPending && stream) {
-			setIsPlayerVisible(true);
-		}
+		router.push(APP_ROUTES.VIDEO_WATCH(id));
 	};
 
 	if (isLoading) {
@@ -66,7 +47,6 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 		);
 	}
 
-	const durationText = formatDuration(stream?.duration_seconds);
 	const isVideoNotUploaded = video.status === "draft";
 
 	return (
@@ -98,13 +78,6 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 					{/* Metadata Badges */}
 					<div className="flex flex-wrap items-center gap-3 text-xs md:text-sm font-medium text-white/80">
 						{video.release_year && <span>{video.release_year}</span>}
-
-						{durationText && (
-							<>
-								<span className="text-white/40">•</span>
-								<span>{durationText}</span>
-							</>
-						)}
 
 						<span className="text-white/40">•</span>
 
@@ -148,17 +121,6 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 					</div>
 				</div>
 			</div>
-
-			{/* Fullscreen Video Player Modal */}
-			{isPlayerVisible && stream && (
-				<VideoPlayer
-					stream={stream}
-					open={isPlayerVisible}
-					onClose={() => {
-						setIsPlayerVisible(false);
-					}}
-				/>
-			)}
 		</div>
 	);
 }
