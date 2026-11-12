@@ -5,5 +5,6 @@ export interface VideoState {
 	duration: number;
 	time: number;
 	isPlaying: boolean;
+	isMuted: boolean;
 	levels: Hls["levels"];
 }

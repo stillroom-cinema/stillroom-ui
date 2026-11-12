@@ -17,6 +17,7 @@ export function useHls(url: string) {
 		time: 0,
 		isPlaying: false,
 		levels: [],
+		isMuted: false,
 	});
 	const hlsRef = useRef<Hls | null>(null);
 
@@ -55,6 +56,7 @@ export function useHls(url: string) {
 					levels: hls.levels,
 				}));
 			});
+
 			hlsRef.current = hls;
 
 			return () => {
@@ -127,11 +129,34 @@ export function useHls(url: string) {
 		}));
 	};
 
+	const seekForwardOrBackward = (
+		isForward: boolean = false,
+		isArrowKey: boolean = false,
+	) => {
+		if (!video) return;
+
+		const currentTime = video.currentTime;
+		const skip = isArrowKey ? 5 : 10;
+		video.currentTime = isForward ? currentTime + skip : currentTime - skip;
+	};
+
+	const toggleMute = () => {
+		if (!video) return;
+
+		video.muted = !video.muted;
+		setVideoState((prev) => ({
+			...prev,
+			isMuted: !prev.isMuted,
+		}));
+	};
+
 	return {
 		videoRef,
 		videoState,
 		updateVideoState,
 		togglePlay,
+		toggleMute,
+		seekForwardOrBackward,
 		updateTimeStamp,
 		updateVideoLevel,
 	};

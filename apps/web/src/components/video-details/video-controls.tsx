@@ -1,20 +1,33 @@
-import { Check, Pause, Play, Settings } from "lucide-react";
-import { type ChangeEvent, useState } from "react";
+import {
+	Check,
+	CircleChevronLeft,
+	CircleChevronRight,
+	Pause,
+	Play,
+	Settings,
+	Volume2,
+	VolumeX,
+} from "lucide-react";
+import { type ChangeEvent, useEffect, useState } from "react";
 import type { VideoState } from "@/types/video";
 import { fmt } from "@/utils/time-utils";
 
 interface VideoControlsProps {
 	togglePlay: () => void;
+	seekForwardOrBackward: (isFoward?: boolean, isArrowKey?: boolean) => void;
 	video: VideoState;
 	updateTimeStamp: (e: ChangeEvent<HTMLInputElement>) => void;
 	updateVideoLevel: (e: ChangeEvent<HTMLSelectElement>) => void;
+	toggleMute: () => void;
 }
 
 export const VideoControls = ({
 	togglePlay,
+	seekForwardOrBackward,
 	video,
 	updateTimeStamp,
 	updateVideoLevel,
+	toggleMute,
 }: VideoControlsProps) => {
 	const [isLevelMenuOpen, setIsLevelMenuOpen] = useState(false);
 
@@ -25,6 +38,43 @@ export const VideoControls = ({
 		updateVideoLevel(syntheticEvent);
 		setIsLevelMenuOpen(false);
 	};
+
+	useEffect(() => {
+		const handleKeyDown = (event: KeyboardEvent) => {
+			switch (event.key.toLowerCase()) {
+				case " ":
+				case "k": {
+					togglePlay();
+					break;
+				}
+				case "l": {
+					seekForwardOrBackward(true);
+					break;
+				}
+				case "j": {
+					seekForwardOrBackward();
+					break;
+				}
+				case "arrowright": {
+					seekForwardOrBackward(true, true);
+					break;
+				}
+				case "arrowleft": {
+					seekForwardOrBackward(false, true);
+					break;
+				}
+				case "m": {
+					toggleMute();
+					break;
+				}
+			}
+		};
+		window.addEventListener("keydown", handleKeyDown);
+
+		return () => {
+			window.removeEventListener("keydown", handleKeyDown);
+		};
+	}, [togglePlay, seekForwardOrBackward, toggleMute]);
 
 	return (
 		<div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/95 via-black/60 to-transparent pt-14 pb-5 px-6 rounded-b-xl flex flex-col gap-3 z-20 transition-opacity">
@@ -54,16 +104,45 @@ export const VideoControls = ({
 			<div className="flex items-center justify-between py-2">
 				{/* Left Actions: Play/Pause */}
 				<div className="flex items-center gap-3">
+					<div className="flex items-center">
+						<button
+							type="button"
+							className="flex items-center mx-4 gap-2 cursor-pointer"
+							onClick={() => seekForwardOrBackward()}
+						>
+							<CircleChevronLeft className="h-8 w-8" />
+							<span>10</span>
+						</button>
+						<button
+							onClick={togglePlay}
+							type="button"
+							className="flex items-center justify-center h-15 w-15 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white transition-all cursor-pointer backdrop-blur-xs focus:outline-none ml-2"
+							aria-label={video.isPlaying ? "Pause" : "Play"}
+						>
+							{video.isPlaying ? (
+								<Pause className="h-8 w-8 fill-current" />
+							) : (
+								<Play className="h-8 w-8 fill-current ml-0.5" />
+							)}
+						</button>
+						<button
+							type="button"
+							className="mx-4 flex gap-2 items-center cursor-pointer"
+							onClick={() => seekForwardOrBackward(true)}
+						>
+							<span>10</span>
+							<CircleChevronRight className="h-8 w-8" />
+						</button>
+					</div>
 					<button
-						onClick={togglePlay}
 						type="button"
-						className="flex items-center justify-center h-15 w-15 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white transition-all cursor-pointer backdrop-blur-xs focus:outline-none ml-2"
-						aria-label={video.isPlaying ? "Pause" : "Play"}
+						onClick={toggleMute}
+						className="hover:cursor-pointer"
 					>
-						{video.isPlaying ? (
-							<Pause className="h-8 w-8 fill-current" />
+						{video.isMuted ? (
+							<VolumeX className="h-8 w-8 fill-current" />
 						) : (
-							<Play className="h-8 w-8 fill-current ml-0.5" />
+							<Volume2 className="h-8 w-8 fill-current" />
 						)}
 					</button>
 				</div>

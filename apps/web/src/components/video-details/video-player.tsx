@@ -20,6 +20,8 @@ export default function VideoPlayerComponent({
 		videoState: video,
 		updateVideoState,
 		togglePlay,
+		toggleMute,
+		seekForwardOrBackward,
 		updateTimeStamp,
 		updateVideoLevel,
 	} = useHls(stream.stream_url);
@@ -48,9 +50,11 @@ export default function VideoPlayerComponent({
 				></video>
 				<VideoControls
 					togglePlay={togglePlay}
+					seekForwardOrBackward={seekForwardOrBackward}
 					video={video}
 					updateTimeStamp={updateTimeStamp}
 					updateVideoLevel={updateVideoLevel}
+					toggleMute={toggleMute}
 				/>
 			</Modal>
 		</div>
