@@ -123,7 +123,7 @@ export const useUpload = (id: string) => {
 		},
 	});
 
-	const uploadFile = async (file: File): Promise<CompletedPart[]> => {
+	const uploadFile = async (file: File) => {
 		setProgress({ completedParts: 0, totalParts: 1, percent: 0 });
 
 		// Step 1: Initiate upload

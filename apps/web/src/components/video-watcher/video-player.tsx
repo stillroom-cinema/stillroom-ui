@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useHls } from "@/hooks/use-hls";
+import { useTrackProgress } from "@/hooks/use-track-progress";
 import type { VideoStream } from "@/types/videos";
 import { VideoControls } from "./video-controls";
 
@@ -13,6 +14,7 @@ export default function VideoPlayerComponent({
 }: VideoPlayerComponentProps) {
 	const {
 		videoRef,
+		videoElement,
 		videoState: video,
 		updateVideoState,
 		togglePlay,
@@ -21,7 +23,7 @@ export default function VideoPlayerComponent({
 		updateTimeStamp,
 		updateVideoLevel,
 		isLoading,
-	} = useHls(stream.stream_url);
+	} = useHls(stream.stream_url, stream.progress_seconds);
 	const [isFullScreen, setIsFullScreen] = useState<boolean>(false);
 	const [showControls, setShowControls] = useState<boolean>(true);
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -30,6 +32,12 @@ export default function VideoPlayerComponent({
 	useEffect(() => {
 		containerRef.current?.focus();
 	}, []);
+
+	useTrackProgress({
+		videoId: stream.id,
+		video: videoElement,
+		intervalSeconds: 20,
+	});
 
 	const triggerActivity = useCallback(() => {
 		setShowControls(true);
@@ -103,9 +111,22 @@ export default function VideoPlayerComponent({
 				onTimeUpdate={(e) =>
 					updateVideoState({ time: e.currentTarget.currentTime })
 				}
-				onLoadedMetadata={(e) =>
-					updateVideoState({ duration: e.currentTarget.duration })
-				}
+				onLoadedMetadata={(e) => {
+					const videoEl = e.currentTarget;
+					if (
+						stream.progress_seconds > 0 &&
+						Math.abs(videoEl.currentTime - stream.progress_seconds) > 1
+					) {
+						videoEl.currentTime = stream.progress_seconds;
+					}
+					updateVideoState({
+						duration: videoEl.duration,
+						time:
+							stream.progress_seconds > 0
+								? stream.progress_seconds
+								: videoEl.currentTime,
+					});
+				}}
 				className="w-full h-full object-contain"
 				onClick={togglePlay}
 			></video>

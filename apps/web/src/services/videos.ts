@@ -2,6 +2,7 @@ import { API_ROUTES } from "@/constants/api-routes";
 import type {
 	MultiPartComplete,
 	MultiPartCompleteRes,
+	UpdateVideoProgress,
 	Video,
 	VideoStream,
 	VideoUploadInitiateReq,
@@ -56,5 +57,16 @@ export const videoQueryApi = {
 		);
 		if (!res.ok) throw res.error;
 		return res.data;
+	},
+	updateVideoProgress: async (
+		videoId: string,
+		payload: UpdateVideoProgress,
+	) => {
+		const res = await apiFetch(
+			"PUT",
+			API_ROUTES.VIDEO_PROGRESS_UPDATE(videoId),
+			payload,
+		);
+		return res;
 	},
 };

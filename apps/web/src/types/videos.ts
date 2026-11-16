@@ -69,3 +69,7 @@ export interface MultiPartComplete {
 export interface MultiPartCompleteRes {
 	message: string;
 }
+
+export interface UpdateVideoProgress {
+	progress_seconds: number;
+}

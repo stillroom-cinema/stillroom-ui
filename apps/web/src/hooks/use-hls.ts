@@ -8,7 +8,7 @@ import {
 } from "react";
 import type { VideoState } from "@/types/video";
 
-export function useHls(url: string) {
+export function useHls(url: string, startTime?: number) {
 	const [video, setVideo] = useState<HTMLVideoElement | null>(null);
 	const [videoState, setVideoState] = useState<VideoState>({
 		currentLevel: -1,
@@ -20,6 +20,7 @@ export function useHls(url: string) {
 		isMuted: false,
 	});
 	const hlsRef = useRef<Hls | null>(null);
+	const startTimeRef = useRef(startTime);
 	const [isLoading, setIsLoading] = useState<boolean>(true);
 
 	const videoRef = useCallback((node: HTMLVideoElement | null) => {
@@ -35,6 +36,10 @@ export function useHls(url: string) {
 				enableWorker: true,
 				lowLatencyMode: true,
 				backBufferLength: 40,
+				startPosition:
+					startTimeRef.current && startTimeRef.current > 0
+						? startTimeRef.current
+						: -1,
 			});
 
 			hls.loadSource(url);
@@ -66,6 +71,14 @@ export function useHls(url: string) {
 			};
 		} else if (video.canPlayType("application/vnd.apple.mpegurl")) {
 			video.src = url;
+			if (startTimeRef.current && startTimeRef.current > 0) {
+				const handleLoaded = () => {
+					if (startTimeRef.current) {
+						video.currentTime = startTimeRef.current;
+					}
+				};
+				video.addEventListener("loadedmetadata", handleLoaded, { once: true });
+			}
 			return () => {
 				video.removeAttribute("src");
 				video.load();
@@ -181,6 +194,7 @@ export function useHls(url: string) {
 
 	return {
 		videoRef,
+		videoElement: video,
 		videoState,
 		updateVideoState,
 		togglePlay,
