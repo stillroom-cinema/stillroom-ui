@@ -7,11 +7,12 @@ import {
 	useState,
 } from "react";
 import type { VideoState } from "@/types/video";
+import { VIDEO_CURRENT_LEVEL } from "@/constants/local-storage-keys";
 
-export function useHls(url: string, startTime?: number) {
+export function useHls(url: string, startTime?: number, currentLevel?: number) {
 	const [video, setVideo] = useState<HTMLVideoElement | null>(null);
 	const [videoState, setVideoState] = useState<VideoState>({
-		currentLevel: -1,
+		currentLevel: currentLevel ?? -1,
 		level: "auto",
 		duration: 0,
 		time: 0,
@@ -57,9 +58,24 @@ export function useHls(url: string, startTime?: number) {
 
 			// Set the levels based on the video
 			hls.on(Hls.Events.MANIFEST_PARSED, () => {
+				let initialLevel = -1;
+				try {
+					const saved = localStorage.getItem(VIDEO_CURRENT_LEVEL);
+					if (saved !== null) {
+						const parsed = Number(saved);
+						if (parsed === -1 || (parsed >= 0 && parsed < hls.levels.length)) {
+							initialLevel = parsed;
+						}
+					}
+				} catch {}
+				hls.currentLevel = initialLevel;
+				const lvl = initialLevel === -1 ? null : hls.levels[initialLevel];
+
 				setVideoState((prev) => ({
 					...prev,
 					levels: hls.levels,
+					currentLevel: initialLevel,
+					level: lvl ? `${lvl.height}p` : "auto",
 				}));
 			});
 
@@ -84,7 +100,7 @@ export function useHls(url: string, startTime?: number) {
 				video.load();
 			};
 		}
-	}, [video, url]);
+	}, [video, url, currentLevel]);
 
 	// Recover errors
 	useEffect(() => {
@@ -165,6 +181,11 @@ export function useHls(url: string, startTime?: number) {
 
 		const selectedLevel = Number(e.target.value);
 		hlsRef.current.currentLevel = selectedLevel;
+
+		try {
+			localStorage.setItem(VIDEO_CURRENT_LEVEL, String(selectedLevel));
+		} catch {}
+
 		setVideoState((prev) => ({
 			...prev,
 			currentLevel: selectedLevel,

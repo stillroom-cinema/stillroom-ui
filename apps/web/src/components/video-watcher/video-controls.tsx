@@ -268,19 +268,19 @@ export const VideoControls = ({
 										type="button"
 										onClick={() => handleSelectLevel(-1)}
 										className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
-											video.level === "auto"
+											video.currentLevel === -1
 												? "bg-primary text-primary-foreground font-semibold"
 												: "text-white/80 hover:bg-white/10 hover:text-white"
 										}`}
 									>
 										<span>Auto</span>
-										{video.level === "auto" && (
+										{video.currentLevel === -1 && (
 											<Check className="h-3.5 w-3.5" />
 										)}
 									</button>
 
 									{video.levels.map((level, i) => {
-										const isCurrent = video.level === `${level.height}p`;
+										const isCurrent = video.currentLevel === i;
 										return (
 											<button
 												key={level.height}

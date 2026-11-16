@@ -1,9 +1,16 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+	SyntheticEvent,
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 import { useHls } from "@/hooks/use-hls";
 import { useTrackProgress } from "@/hooks/use-track-progress";
 import type { VideoStream } from "@/types/videos";
 import { VideoControls } from "./video-controls";
+import { VIDEO_CURRENT_LEVEL } from "@/constants/local-storage-keys";
 
 type VideoPlayerComponentProps = {
 	stream: VideoStream;
@@ -96,6 +103,24 @@ export default function VideoPlayerComponent({
 		}
 	}, []);
 
+	const handleMetadataLoad = (e: SyntheticEvent<HTMLVideoElement, Event>) => {
+		const videoEl = e.currentTarget;
+		if (
+			stream.progress_seconds > 0 &&
+			Math.abs(videoEl.currentTime - stream.progress_seconds) > 1
+		) {
+			videoEl.currentTime = stream.progress_seconds;
+		}
+
+		updateVideoState({
+			duration: videoEl.duration,
+			time:
+				stream.progress_seconds > 0
+					? stream.progress_seconds
+					: videoEl.currentTime,
+		});
+	};
+
 	return (
 		<div
 			ref={containerRef}
@@ -111,22 +136,7 @@ export default function VideoPlayerComponent({
 				onTimeUpdate={(e) =>
 					updateVideoState({ time: e.currentTarget.currentTime })
 				}
-				onLoadedMetadata={(e) => {
-					const videoEl = e.currentTarget;
-					if (
-						stream.progress_seconds > 0 &&
-						Math.abs(videoEl.currentTime - stream.progress_seconds) > 1
-					) {
-						videoEl.currentTime = stream.progress_seconds;
-					}
-					updateVideoState({
-						duration: videoEl.duration,
-						time:
-							stream.progress_seconds > 0
-								? stream.progress_seconds
-								: videoEl.currentTime,
-					});
-				}}
+				onLoadedMetadata={(e) => handleMetadataLoad(e)}
 				className="w-full h-full object-contain"
 				onClick={togglePlay}
 			></video>
