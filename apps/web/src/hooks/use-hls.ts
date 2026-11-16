@@ -6,8 +6,8 @@ import {
 	useRef,
 	useState,
 } from "react";
-import type { VideoState } from "@/types/video";
 import { VIDEO_CURRENT_LEVEL } from "@/constants/local-storage-keys";
+import type { VideoState } from "@/types/video";
 
 export function useHls(url: string, startTime?: number, currentLevel?: number) {
 	const [video, setVideo] = useState<HTMLVideoElement | null>(null);
@@ -100,7 +100,7 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 				video.load();
 			};
 		}
-	}, [video, url, currentLevel]);
+	}, [video, url]);
 
 	// Recover errors
 	useEffect(() => {

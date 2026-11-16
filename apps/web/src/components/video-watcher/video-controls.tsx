@@ -106,7 +106,7 @@ export const VideoControls = ({
 			}`}
 		>
 			{/* Top Bar: Gradient fade */}
-			<div className="w-full h-16 sm:h-20 bg-linear-to-b from-black/80 to-transparent pointer-events-none" />
+			<div className="w-full h-16 sm:h-20" />
 
 			{/* Center Area: Play/Seek for small screens (hidden on lg and above) */}
 			<div className="flex-1 flex items-center justify-center lg:hidden pointer-events-auto">

@@ -1,6 +1,6 @@
 "use client";
 import {
-	SyntheticEvent,
+	type SyntheticEvent,
 	useCallback,
 	useEffect,
 	useRef,
@@ -10,7 +10,7 @@ import { useHls } from "@/hooks/use-hls";
 import { useTrackProgress } from "@/hooks/use-track-progress";
 import type { VideoStream } from "@/types/videos";
 import { VideoControls } from "./video-controls";
-import { VIDEO_CURRENT_LEVEL } from "@/constants/local-storage-keys";
+import VideoNavbar from "./video-navbar";
 
 type VideoPlayerComponentProps = {
 	stream: VideoStream;
@@ -129,6 +129,11 @@ export default function VideoPlayerComponent({
 				!showControls ? "cursor-none" : "cursor-default"
 			}`}
 		>
+			<VideoNavbar
+				showControls={showControls}
+				title={stream.title}
+				videoId={stream.id}
+			/>
 			<video
 				ref={videoRef}
 				onPlay={() => updateVideoState({ isPlaying: true })}
