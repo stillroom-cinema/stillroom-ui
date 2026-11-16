@@ -6,6 +6,10 @@ const nextConfig = {
 				protocol: "http",
 				hostname: "localhost",
 			},
+			{
+				protocol: "https",
+				hostname: "cloudflare-b2.svsccodes.workers.dev",
+			},
 		],
 		dangerouslyAllowLocalIP: true,
 	},

@@ -20,6 +20,7 @@ export default function VideoPlayerComponent({
 		seekForwardOrBackward,
 		updateTimeStamp,
 		updateVideoLevel,
+		isLoading,
 	} = useHls(stream.stream_url);
 	const [isFullScreen, setIsFullScreen] = useState<boolean>(false);
 	const [showControls, setShowControls] = useState<boolean>(true);
@@ -118,6 +119,7 @@ export default function VideoPlayerComponent({
 				toggleMute={toggleMute}
 				toggleFullScreen={toggleFullScreen}
 				showControls={showControls}
+				isLoading={isLoading}
 			/>
 		</div>
 	);

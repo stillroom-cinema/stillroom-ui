@@ -20,6 +20,7 @@ export function useHls(url: string) {
 		isMuted: false,
 	});
 	const hlsRef = useRef<Hls | null>(null);
+	const [isLoading, setIsLoading] = useState<boolean>(true);
 
 	const videoRef = useCallback((node: HTMLVideoElement | null) => {
 		setVideo(node);
@@ -90,6 +91,31 @@ export function useHls(url: string) {
 			hls.destroy();
 		});
 	}, []);
+
+	// Listen to native media element buffering
+	useEffect(() => {
+		if (!video) return;
+
+		const handleWaiting = () => setIsLoading(true);
+		const handlePlaying = () => setIsLoading(false);
+		const handleCanPlay = () => setIsLoading(false);
+		const handleSeeking = () => setIsLoading(true);
+		const handleSeeked = () => setIsLoading(false);
+
+		video.addEventListener("waiting", handleWaiting);
+		video.addEventListener("playing", handlePlaying);
+		video.addEventListener("canplay", handleCanPlay);
+		video.addEventListener("seeking", handleSeeking);
+		video.addEventListener("seeked", handleSeeked);
+
+		return () => {
+			video.removeEventListener("waiting", handleWaiting);
+			video.removeEventListener("playing", handlePlaying);
+			video.removeEventListener("canplay", handleCanPlay);
+			video.removeEventListener("seeking", handleSeeking);
+			video.removeEventListener("seeked", handleSeeked);
+		};
+	}, [video]);
 
 	const updateVideoState = ({
 		isPlaying,
@@ -162,5 +188,6 @@ export function useHls(url: string) {
 		seekForwardOrBackward,
 		updateTimeStamp,
 		updateVideoLevel,
+		isLoading,
 	};
 }

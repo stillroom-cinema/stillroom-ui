@@ -3,6 +3,7 @@ import {
 	Check,
 	ChevronsLeft,
 	ChevronsRight,
+	LoaderCircle,
 	Maximize,
 	Minimize,
 	Pause,
@@ -24,6 +25,7 @@ interface VideoControlsProps {
 	toggleMute: () => void;
 	isFullScreen: boolean;
 	toggleFullScreen: () => Promise<void>;
+	isLoading: boolean;
 	showControls?: boolean;
 }
 
@@ -36,6 +38,7 @@ export const VideoControls = ({
 	toggleMute,
 	isFullScreen,
 	toggleFullScreen,
+	isLoading,
 	showControls = true,
 }: VideoControlsProps) => {
 	const [isLevelMenuOpen, setIsLevelMenuOpen] = useState(false);
@@ -99,7 +102,7 @@ export const VideoControls = ({
 	return (
 		<div
 			className={`absolute inset-0 flex flex-col justify-between pointer-events-none z-20 transition-opacity duration-300 ${
-				showControls ? "opacity-100" : "opacity-0"
+				showControls || isLoading ? "opacity-100" : "opacity-0"
 			}`}
 		>
 			{/* Top Bar: Gradient fade */}
@@ -118,18 +121,24 @@ export const VideoControls = ({
 						<span className="text-xs font-bold">10</span>
 					</button>
 
-					<button
-						type="button"
-						onClick={togglePlay}
-						className="flex items-center justify-center h-16 w-16 rounded-full bg-black/60 hover:bg-black/80 active:scale-95 text-white border border-white/25 backdrop-blur-md cursor-pointer transition shadow-2xl"
-						aria-label={video.isPlaying ? "Pause" : "Play"}
-					>
-						{video.isPlaying ? (
-							<Pause className="h-8 w-8 fill-current" />
-						) : (
-							<Play className="h-8 w-8 fill-current ml-1" />
-						)}
-					</button>
+					{isLoading ? (
+						<div className="flex items-center justify-center h-16 w-16 rounded-full bg-black/60 text-white border border-white/25 backdrop-blur-md shadow-2xl">
+							<LoaderCircle className="h-8 w-8 animate-spin" />
+						</div>
+					) : (
+						<button
+							type="button"
+							onClick={togglePlay}
+							className="flex items-center justify-center h-16 w-16 rounded-full bg-black/60 hover:bg-black/80 active:scale-95 text-white border border-white/25 backdrop-blur-md cursor-pointer transition shadow-2xl"
+							aria-label={video.isPlaying ? "Pause" : "Play"}
+						>
+							{video.isPlaying ? (
+								<Pause className="h-8 w-8 fill-current" />
+							) : (
+								<Play className="h-8 w-8 fill-current ml-1" />
+							)}
+						</button>
+					)}
 
 					<button
 						type="button"
@@ -143,6 +152,11 @@ export const VideoControls = ({
 				</div>
 			</div>
 
+			{isLoading && (
+				<div className="hidden lg:flex flex-1 items-center justify-center text-white pointer-events-none">
+					<LoaderCircle className="h-12 w-12 animate-spin" />
+				</div>
+			)}
 			{/* Bottom Controls Bar (always pinned to the bottom across all screen sizes) */}
 			<div className="w-full bg-linear-to-t from-black/95 via-black/70 to-transparent pt-14 pb-5 px-4 sm:px-8 flex flex-col gap-3 pointer-events-auto">
 				{/* Progress Scrubber and Timestamps */}
