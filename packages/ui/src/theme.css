@@ -4,107 +4,84 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-	--radius: 0.625rem;
+	--radius: 0.375rem;
 
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.145 0 0);
+	/* Stillroom — Core */
+	--background: #191815;
+	--foreground: #eee7d8;
 
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
+	/* Surfaces */
+	--surface: #22201b;
+	--card: #2a2721;
+	--card-foreground: #eee7d8;
 
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
+	--popover: #22201b;
+	--popover-foreground: #eee7d8;
 
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
+	/* Brand — Warm Amber */
+	--primary: #d9a85f;
+	--primary-foreground: #191815;
 
-	--secondary: oklch(0.97 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
+	/* Secondary */
+	--secondary: #2a2721;
+	--secondary-foreground: #eee7d8;
 
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
+	/* Muted */
+	--muted: #2a2721;
+	--muted-foreground: #b6ad9c;
 
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
+	/* Accent */
+	--accent: #d9a85f;
+	--accent-foreground: #191815;
 
-	--destructive: oklch(0.577 0.245 27.325);
-	--destructive-foreground: oklch(0.985 0 0);
+	/* Destructive */
+	--destructive: #b85c4a;
+	--destructive-foreground: #fff4ec;
 
-	--border: oklch(0.922 0 0);
-	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
+	/* Borders & Inputs */
+	--border: #494236;
+	--input: #494236;
+	--ring: #d9a85f;
 
-	--chart-1: oklch(0.646 0.222 41.116);
-	--chart-2: oklch(0.6 0.118 184.704);
-	--chart-3: oklch(0.398 0.07 227.392);
-	--chart-4: oklch(0.828 0.189 84.429);
-	--chart-5: oklch(0.769 0.188 70.08);
+	/* Charts */
+	--chart-1: #d9a85f;
+	--chart-2: #a67c45;
+	--chart-3: #8d7864;
+	--chart-4: #6f827a;
+	--chart-5: #b6ad9c;
 
-	--sidebar: oklch(0.985 0 0);
-	--sidebar-foreground: oklch(0.145 0 0);
-	--sidebar-primary: oklch(0.205 0 0);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.97 0 0);
-	--sidebar-accent-foreground: oklch(0.205 0 0);
-	--sidebar-border: oklch(0.922 0 0);
-	--sidebar-ring: oklch(0.708 0 0);
+	/* Sidebar */
+	--sidebar: #191815;
+	--sidebar-foreground: #eee7d8;
+	--sidebar-primary: #d9a85f;
+	--sidebar-primary-foreground: #191815;
+	--sidebar-accent: #2a2721;
+	--sidebar-accent-foreground: #eee7d8;
+	--sidebar-border: #494236;
+	--sidebar-ring: #d9a85f;
 }
 
+/* Keep dark mode consistent with Stillroom's identity */
 .dark {
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-
-	--card: oklch(0.145 0 0);
-	--card-foreground: oklch(0.985 0 0);
-
-	--popover: oklch(0.145 0 0);
-	--popover-foreground: oklch(0.985 0 0);
-
-	--primary: oklch(0.985 0 0);
-	--primary-foreground: oklch(0.205 0 0);
-
-	--secondary: oklch(0.269 0 0);
-	--secondary-foreground: oklch(0.985 0 0);
-
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-
-	--accent: oklch(0.269 0 0);
-	--accent-foreground: oklch(0.985 0 0);
-
-	--destructive: oklch(0.396 0.141 25.723);
-	--destructive-foreground: oklch(0.985 0 0);
-
-	--border: oklch(0.269 0 0);
-	--input: oklch(0.269 0 0);
-	--ring: oklch(0.439 0 0);
-
-	--chart-1: oklch(0.488 0.243 264.376);
-	--chart-2: oklch(0.696 0.17 162.48);
-	--chart-3: oklch(0.769 0.188 70.08);
-	--chart-4: oklch(0.627 0.265 303.9);
-	--chart-5: oklch(0.645 0.246 16.439);
-
-	--sidebar: oklch(0.205 0 0);
-	--sidebar-foreground: oklch(0.985 0 0);
-	--sidebar-primary: oklch(0.488 0.243 264.376);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.269 0 0);
-	--sidebar-accent-foreground: oklch(0.985 0 0);
-	--sidebar-border: oklch(0.269 0 0);
-	--sidebar-ring: oklch(0.439 0 0);
+	color-scheme: dark;
 }
 
+/* Tailwind CSS v4 Theme Mapping */
 @theme inline {
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
 	--radius-xl: calc(var(--radius) + 4px);
 
+	/* Fonts */
+	--font-serif: var(--font-serif), "Instrument Serif", Georgia, serif;
+	--font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+
 	/* Shadcn Core Tokens */
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 
+	--color-surface: var(--surface);
 	--color-card: var(--card);
 	--color-card-foreground: var(--card-foreground);
 
@@ -130,6 +107,8 @@
 	--color-input: var(--input);
 	--color-ring: var(--ring);
 
+	--color-amber: #d9a85f;
+
 	--color-chart-1: var(--chart-1);
 	--color-chart-2: var(--chart-2);
 	--color-chart-3: var(--chart-3);
@@ -145,23 +124,33 @@
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-ring: var(--sidebar-ring);
 
-	/* Compatibility aliases for previous custom tokens */
-	--color-bg-app: var(--background);
-	--color-bg-surface: var(--card);
-	--color-bg-surface-hover: var(--accent);
-	--color-bg-surface-active: var(--muted);
-	--color-bg-brand: var(--primary);
-	--color-bg-brand-hover: var(--primary);
-	--color-bg-destructive: var(--destructive);
-	--color-bg-destructive-hover: var(--destructive);
+	/* Compatibility Aliases */
 
+	/* Backgrounds */
+	--color-bg-app: var(--background);
+	--color-bg-surface: var(--surface);
+	--color-bg-card: var(--card);
+	--color-bg-surface-hover: var(--secondary);
+	--color-bg-surface-active: #302c24;
+	--color-bg-brand: var(--primary);
+	--color-bg-brand-hover: #c8944c;
+	--color-bg-destructive: var(--destructive);
+	--color-bg-destructive-hover: #a64c3d;
+
+	/* Text */
 	--color-text-primary: var(--foreground);
 	--color-text-secondary: var(--muted-foreground);
-	--color-text-muted: var(--muted-foreground);
+	--color-text-muted: #817969;
 	--color-text-inverse: var(--primary-foreground);
 	--color-text-brand: var(--primary);
 
-	--color-border-subtle: var(--border);
+	/* Direct Figma-named Aliases */
+	--color-primary-text: var(--foreground);
+	--color-secondary-text: var(--muted-foreground);
+	--color-muted-text: #817969;
+
+	/* Borders */
+	--color-border-subtle: #383329;
 	--color-border-default: var(--border);
 	--color-border-focus: var(--ring);
 }

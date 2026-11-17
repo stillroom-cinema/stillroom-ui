@@ -46,15 +46,13 @@ export const Button = ({
 		<button
 			{...props}
 			className={cn(
-				"inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+				"inline-flex items-center justify-center rounded-md px-6 py-2 text-md font-medium transition-colors hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
 				buttonClassName,
 				className,
 			)}
 			disabled={loading}
 		>
-			{iconName && (
-				<DynamicIcon name={iconName} className="fill-current h-5 w-5 mr-2" />
-			)}
+			{iconName && <DynamicIcon name={iconName} className="h-5 w-5 mr-2" />}
 			{loading && (
 				<div className="animate-spin mr-2">
 					<Loader size={14} />

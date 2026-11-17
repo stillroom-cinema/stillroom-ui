@@ -1,4 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
+import { genreQueryApi } from "@/services/genres";
 import { videoQueryApi } from "@/services/videos";
 import type { ApiError } from "@/types/error";
 import type { VideoStream } from "@/types/videos";
@@ -9,6 +10,10 @@ export const videoQueryKeys = {
 	videoStream: (id: string) => ["video-stream", id],
 };
 
+export const genreQueryKeys = {
+	list: ["genres"],
+};
+
 export const videoQueryOptions = {
 	getVideos: queryOptions({
 		queryKey: videoQueryKeys.list,
@@ -16,6 +21,12 @@ export const videoQueryOptions = {
 	}),
 };
 
+export const genreQueryOptions = {
+	getGenres: queryOptions({
+		queryKey: genreQueryKeys.list,
+		queryFn: async () => await genreQueryApi.getGenres(),
+	}),
+};
 export const videoDetailsQueryOptions = (id: string) => {
 	return queryOptions({
 		queryKey: videoQueryKeys.videoDetails(id),

@@ -1,5 +1,6 @@
 "use client";
 
+import type { IconName } from "lucide-react/dynamic";
 import { useRouter } from "next/navigation";
 import type { ComponentProps, ReactNode } from "react";
 import { Button } from "../../components/button";
@@ -34,12 +35,16 @@ export const PageHeader = ({
 
 export interface PageHeaderButtonProps {
 	href: string;
-	children: string;
+	title?: string;
+	children?: ReactNode;
+	icon?: IconName;
 }
 
 export const PageHeaderActions = ({
 	href,
+	title,
 	children,
+	icon,
 }: PageHeaderButtonProps) => {
 	const router = useRouter();
 
@@ -48,8 +53,8 @@ export const PageHeaderActions = ({
 	};
 
 	return (
-		<Button onClick={handleClick} variant="default">
-			{children}
+		<Button onClick={handleClick} variant="default" iconName={icon}>
+			{title || children}
 		</Button>
 	);
 };

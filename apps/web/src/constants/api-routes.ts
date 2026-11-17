@@ -3,6 +3,7 @@ export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 export const API_ROUTES = {
 	SIGN_IN: "/v1/auth/login",
 	VIDEOS: "/v1/videos",
+	GENRES: "/v1/genres",
 	VIDEO_DETAILS: (id: string) => `/v1/videos/${id}`,
 	VIDEO_STREAM_INFO: (id: string) => `/v1/videos/${id}/stream`,
 	VIDEO_UPLOAD_INITIATE: (id: string) => `/v1/videos/${id}/upload/initiate`,

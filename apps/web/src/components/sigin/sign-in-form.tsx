@@ -32,18 +32,8 @@ export const SignInForm = () => {
 			className="flex flex-col gap-4"
 			onSubmit={(e) => handleSubmit(e)}
 		>
-			<Input
-				className="w-full"
-				placeholder="Email"
-				name="email"
-				value={"sudarshana@gmail.com"}
-			/>
-			<Input
-				className="w-full"
-				placeholder="Password"
-				name="password"
-				value={"12345678"}
-			/>
+			<Input className="w-full" placeholder="Email" name="email" />
+			<Input className="w-full" placeholder="Password" name="password" />
 			<Button
 				type="submit"
 				form="signin-form"

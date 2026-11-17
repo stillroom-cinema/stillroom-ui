@@ -1,45 +1,75 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
 import {
-	Card,
-	CardContent,
-	CardHeader,
-	CardTitle,
-} from "@workspace/ui/blocks/card/card";
-import { PageHeader } from "@workspace/ui/blocks/page-header/page-header";
+	PageHeader,
+	PageHeaderActions,
+} from "@workspace/ui/blocks/page-header/page-header";
 import { useRouter } from "next/navigation";
-import { videoQueryOptions } from "@/constants/query-options";
+import {
+	genreQueryOptions,
+	videoQueryOptions,
+} from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
 import VideoCard from "./video-card";
+import VideoGenres from "./video-genres";
 
 const VideoList = () => {
 	const { data: videos } = useQuery(videoQueryOptions.getVideos);
+	const { data: genres } = useQuery(genreQueryOptions.getGenres);
 	const router = useRouter();
 
 	if (!videos) {
-		return <h1>No videos yet</h1>;
+		return (
+			<div className="flex items-center justify-center min-h-100 text-muted-foreground font-sans">
+				<p>No videos yet</p>
+			</div>
+		);
 	}
 
 	return (
-		<>
-			<PageHeader title="Home" />
-			<Card className="mt-6 mx-6">
-				<CardHeader>
-					<CardTitle>New movies</CardTitle>
-				</CardHeader>
-				<CardContent className="grid grid-cols-5 gap-4">
+		<div className="min-h-screen bg-background text-foreground flex flex-col">
+			<PageHeader title="stillroom">
+				<PageHeaderActions
+					href={APP_ROUTES.SEARCH}
+					title="Search"
+					icon="search"
+				/>
+			</PageHeader>
+
+			{/* Hero / Film Collection Header */}
+			<section className="flex flex-col px-10 pt-12 pb-3 bg-background">
+				<p className="text-xs font-medium uppercase tracking-[0.25em] text-primary">
+					YOUR FILM COLLECTION
+				</p>
+				<h1 className="font-serif text-5xl md:text-6xl font-normal text-foreground mt-3 leading-tight">
+					Stories worth staying for.
+				</h1>
+				<p className="text-base font-sans text-muted-foreground mt-3">
+					Find something worth watching.
+				</p>
+				<div className="mt-10">
+					<VideoGenres genres={genres} />
+				</div>
+			</section>
+
+			{/* Collection Section */}
+			<section className="flex-1 bg-surface border-t border-border px-10 py-10">
+				<h2 className="text-xs font-medium uppercase tracking-[0.25em] text-text-muted mb-8 font-sans">
+					THE COLLECTION
+				</h2>
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
 					{videos?.map((video) => (
 						<VideoCard
-							key={video.title}
+							key={video.id || video.title}
 							video={video}
 							onClick={(id: string) => {
 								router.push(APP_ROUTES.VIDEO_DETAILS(id));
 							}}
 						/>
 					))}
-				</CardContent>
-			</Card>
-		</>
+				</div>
+			</section>
+		</div>
 	);
 };
 

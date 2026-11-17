@@ -1,13 +1,5 @@
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@workspace/ui/blocks/card/card";
-import { Button } from "@workspace/ui/components/button";
-import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 import type { Video } from "@/types/videos";
 
 interface VideoCardProps {
@@ -16,33 +8,48 @@ interface VideoCardProps {
 }
 
 export default function VideoCard({ video, onClick }: VideoCardProps) {
+	const [isImageAvailable, setIsImageAvailable] = useState(true);
+
 	return (
-		<Card className="w-50">
-			<CardContent className="w-50 mt-4">
-				<Image
-					src={video.thumbnail_url}
-					alt={`thumbnail-url-${video.title}`}
-					width={250}
-					height={250}
-					loading="eager"
-					className="w-auto h-auto"
-				/>
-			</CardContent>
-			<CardHeader>
-				<CardTitle className="text-xl">{video.title}</CardTitle>
-				<CardDescription className="text-sm truncate">
-					{video.description}
-				</CardDescription>
-			</CardHeader>
-			<Button
-				className="mx-4 mb-4"
-				onClick={() => {
-					onClick(video.id);
-				}}
-			>
-				<ArrowRight />
-				View details
-			</Button>
-		</Card>
+		<button
+			type="button"
+			className="w-full group cursor-pointer flex flex-col text-left focus:outline-none"
+			onClick={() => onClick(video.id)}
+		>
+			<div className="relative aspect-video w-full overflow-hidden border border-border bg-card">
+				{!isImageAvailable && (
+					<div className="w-full h-full flex items-center justify-center bg-card">
+						<p className="text-sm font-sans text-text-muted">
+							Artwork unavailable
+						</p>
+					</div>
+				)}
+				{isImageAvailable && (
+					<Image
+						src={video.thumbnail_url}
+						alt={`thumbnail-url-${video.title}`}
+						loading="eager"
+						fill
+						className="object-cover transition-transform duration-300 group-hover:scale-105"
+						onError={() => {
+							setIsImageAvailable(false);
+						}}
+					/>
+				)}
+			</div>
+			<div className="mt-3 flex flex-col">
+				<h3 className="font-serif text-3xl font-normal text-foreground group-hover:text-primary transition-colors">
+					{video.title}
+				</h3>
+				<div className="flex gap-2 items-center mt-1 text-sm font-sans text-muted-foreground">
+					<p>{video.release_year}</p>
+				</div>
+				{video.genres.length > 0 && (
+					<p className="text-xs font-sans text-text-muted mt-1">
+						{video.genres.map((genre) => genre.name).join(", ")}
+					</p>
+				)}
+			</div>
+		</button>
 	);
 }

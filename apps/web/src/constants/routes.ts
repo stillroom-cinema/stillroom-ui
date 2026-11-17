@@ -5,4 +5,5 @@ export const APP_ROUTES = {
 	VIDEO_DETAILS: (id: string) => `/videos/${encodeURIComponent(id)}`,
 	GENRE: (slug: string) => `/genre/${encodeURIComponent(slug)}`,
 	VIDEO_WATCH: (id: string) => `/videos/${encodeURIComponent(id)}/watch`,
+	SEARCH: "/search",
 };
