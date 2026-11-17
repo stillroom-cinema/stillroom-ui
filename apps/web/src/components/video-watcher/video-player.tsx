@@ -119,6 +119,7 @@ export default function VideoPlayerComponent({
 					? stream.progress_seconds
 					: videoEl.currentTime,
 		});
+		videoEl.play();
 	};
 
 	return (

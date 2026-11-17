@@ -16,7 +16,7 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 		level: "auto",
 		duration: 0,
 		time: 0,
-		isPlaying: false,
+		isPlaying: true,
 		levels: [],
 		isMuted: false,
 	});
