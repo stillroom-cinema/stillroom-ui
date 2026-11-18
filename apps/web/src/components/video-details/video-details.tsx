@@ -91,7 +91,7 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 					}}
 				>
 					{/* Left-to-right vignette: Deep background on the left covering the text area */}
-					<div className="absolute inset-0 bg-linear-to-r from-background via-background/85 via-45% to-transparent" />
+					<div className="absolute inset-0 bg-linear-to-r from-background via-background/65 via-10% to-transparent" />
 
 					{/* Bottom vignette: Blends smoothly into the bottom background */}
 					<div className="absolute inset-0 bg-linear-to-t from-background via-background/60 via-15% to-transparent" />

@@ -34,6 +34,7 @@ export default function VideoCard({ video, onClick }: VideoCardProps) {
 						onError={() => {
 							setIsImageAvailable(false);
 						}}
+						draggable={false}
 					/>
 				)}
 			</div>

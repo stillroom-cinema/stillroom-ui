@@ -6,7 +6,7 @@ import type { ComponentProps } from "react";
 import type { ClassNameValue } from "tailwind-merge";
 import { cn } from "../lib/utils";
 
-type Variant =
+export type Variant =
 	| "default"
 	| "destructive"
 	| "outline"

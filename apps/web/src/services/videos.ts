@@ -1,4 +1,5 @@
 import { API_ROUTES } from "@/constants/api-routes";
+import type { CreateVideo } from "@/types/video";
 import type {
 	MultiPartComplete,
 	MultiPartCompleteRes,
@@ -68,5 +69,10 @@ export const videoQueryApi = {
 			payload,
 		);
 		return res;
+	},
+	createVideo: async (payload: CreateVideo) => {
+		const res = await apiFetch("POST", API_ROUTES.VIDEOS, payload);
+		if (!res.ok) throw res.error;
+		return res.data;
 	},
 };

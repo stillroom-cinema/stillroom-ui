@@ -5,6 +5,7 @@ import {
 	PageHeaderActions,
 } from "@workspace/ui/blocks/page-header/page-header";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import {
 	genreQueryOptions,
 	videoQueryOptions,
@@ -17,6 +18,7 @@ const VideoList = () => {
 	const { data: videos } = useQuery(videoQueryOptions.getVideos);
 	const { data: genres } = useQuery(genreQueryOptions.getGenres);
 	const router = useRouter();
+	const [activeGenre, setActiveGenre] = useState<string>("ALL");
 
 	if (!videos) {
 		return (
@@ -29,11 +31,19 @@ const VideoList = () => {
 	return (
 		<div className="min-h-screen bg-background text-foreground flex flex-col">
 			<PageHeader title="stillroom">
-				<PageHeaderActions
-					href={APP_ROUTES.SEARCH}
-					title="Search"
-					icon="search"
-				/>
+				<div className="flex gap-4">
+					<PageHeaderActions
+						href={APP_ROUTES.SEARCH}
+						title="Search"
+						icon="search"
+						variant="secondary"
+					/>
+					<PageHeaderActions
+						icon="plus"
+						title="Create"
+						href={APP_ROUTES.CREATE_VIDEO}
+					/>
+				</div>
 			</PageHeader>
 
 			{/* Hero / Film Collection Header */}
@@ -48,7 +58,11 @@ const VideoList = () => {
 					Find something worth watching.
 				</p>
 				<div className="mt-10">
-					<VideoGenres genres={genres} />
+					<VideoGenres
+						genres={genres}
+						activeGenre={activeGenre}
+						setActiveGenre={setActiveGenre}
+					/>
 				</div>
 			</section>
 

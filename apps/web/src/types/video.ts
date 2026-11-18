@@ -8,3 +8,12 @@ export interface VideoState {
 	isMuted: boolean;
 	levels: Hls["levels"];
 }
+
+export interface CreateVideo {
+	title: string;
+	description: string;
+	release_year: number;
+	duration_seconds: number;
+	genre_ids: string[];
+	status: string;
+}

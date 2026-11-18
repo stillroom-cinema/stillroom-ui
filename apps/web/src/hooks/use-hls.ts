@@ -16,7 +16,7 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 		level: "auto",
 		duration: 0,
 		time: 0,
-		isPlaying: true,
+		isPlaying: false,
 		levels: [],
 		isMuted: false,
 	});
@@ -77,6 +77,8 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 					currentLevel: initialLevel,
 					level: lvl ? `${lvl.height}p` : "auto",
 				}));
+
+				video.play().catch(() => {});
 			});
 
 			hlsRef.current = hls;
