@@ -75,4 +75,9 @@ export const videoQueryApi = {
 		if (!res.ok) throw res.error;
 		return res.data;
 	},
+	deleteVideo: async (id: string) => {
+		const res = await apiFetch("DELETE", API_ROUTES.VIDEO_DELETE(id));
+		if (!res.ok) throw res.error;
+		return res.data;
+	},
 };

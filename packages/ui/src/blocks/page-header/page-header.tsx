@@ -50,6 +50,7 @@ export interface PageHeaderButtonProps {
 	icon?: IconName;
 	variant?: Variant;
 	onClick?: () => void;
+	loading?: boolean;
 }
 
 export const PageHeaderActions = ({
@@ -59,6 +60,7 @@ export const PageHeaderActions = ({
 	icon,
 	variant = "default",
 	onClick,
+	loading = false,
 }: PageHeaderButtonProps) => {
 	const router = useRouter();
 
@@ -71,7 +73,13 @@ export const PageHeaderActions = ({
 	};
 
 	return (
-		<Button onClick={handleClick} variant={variant} iconName={icon}>
+		<Button
+			onClick={handleClick}
+			variant={variant}
+			iconName={icon}
+			loading={loading}
+			disabled={loading}
+		>
 			{title || children}
 		</Button>
 	);

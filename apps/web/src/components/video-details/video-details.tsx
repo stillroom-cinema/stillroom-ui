@@ -10,6 +10,11 @@ import {
 } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
 import VideoUpload from "./video-upload";
+import {
+	PageHeader,
+	PageHeaderActions,
+} from "@workspace/ui/blocks/page-header/page-header";
+import useDeleteVideoDelete from "@/hooks/use-video-delete";
 
 interface VideoDetailsProps {
 	id: string;
@@ -22,9 +27,18 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 		enabled: !isLoading && video?.status !== "draft",
 	});
 	const router = useRouter();
+	const deleteMutation = useDeleteVideoDelete();
 
 	const handleWatch = () => {
 		router.push(APP_ROUTES.VIDEO_WATCH(id));
+	};
+
+	const handleDelete = async () => {
+		try {
+			await deleteMutation.mutateAsync(id);
+		} catch (err) {
+			console.log("failed to delete", err);
+		}
 	};
 
 	if (isLoading) {
@@ -65,21 +79,27 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 		: null;
 
 	const metadataItems: string[] = [];
+
 	if (video.release_year) metadataItems.push(`${video.release_year}`);
 	if (durationText) metadataItems.push(durationText);
 	if (genreText) metadataItems.push(genreText);
-
 	return (
 		<div className="min-h-screen bg-background text-foreground flex flex-col">
 			{/* Header */}
-			<header className="w-full flex items-center border-b border-border bg-background px-10 md:px-16 lg:px-24 py-6">
-				<Link
-					href={APP_ROUTES.HOME}
-					className="font-serif text-3xl font-normal text-foreground tracking-wide hover:opacity-90 transition-opacity"
+			<PageHeader
+				title="Stillroom"
+				onClick={() => router.push(APP_ROUTES.HOME)}
+				isBackRequired
+			>
+				<PageHeaderActions
+					variant="destructive"
+					icon="trash"
+					onClick={handleDelete}
+					loading={deleteMutation.isPending}
 				>
-					stillroom
-				</Link>
-			</header>
+					Delete
+				</PageHeaderActions>
+			</PageHeader>
 
 			{/* Main Hero Backdrop & Content */}
 			<div className="relative flex-1 min-h-[calc(100vh-85px)] overflow-hidden flex flex-col justify-start">
