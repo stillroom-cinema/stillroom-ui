@@ -1,10 +1,10 @@
+import { useMutation } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { videoQueryKeys } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
 import { videoQueryApi } from "@/services/videos";
 import { isTokenError } from "@/utils/error";
 import { getQueryClient } from "@/utils/query-client";
-import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
 
 export default function useDeleteVideoDelete() {
 	const queryClient = getQueryClient();

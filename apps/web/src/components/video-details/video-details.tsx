@@ -1,5 +1,9 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
+import {
+	PageHeader,
+	PageHeaderActions,
+} from "@workspace/ui/blocks/page-header/page-header";
 import { Button } from "@workspace/ui/components/button";
 import { Play } from "lucide-react";
 import Link from "next/link";
@@ -9,12 +13,8 @@ import {
 	videoStreamQueryOptions,
 } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
-import VideoUpload from "./video-upload";
-import {
-	PageHeader,
-	PageHeaderActions,
-} from "@workspace/ui/blocks/page-header/page-header";
 import useDeleteVideoDelete from "@/hooks/use-video-delete";
+import VideoUpload from "./video-upload";
 
 interface VideoDetailsProps {
 	id: string;
