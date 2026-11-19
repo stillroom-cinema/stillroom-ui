@@ -1,20 +1,25 @@
 "use client";
 import {
 	Check,
+	ChevronLeft,
+	ChevronRight,
 	ChevronsLeft,
 	ChevronsRight,
+	Headphones,
 	LoaderCircle,
 	Maximize,
 	Minimize,
 	Pause,
 	Play,
 	Settings,
+	Sliders,
 	Volume2,
 	VolumeX,
 } from "lucide-react";
-import { type ChangeEvent, useEffect, useState } from "react";
+import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import type { VideoState } from "@/types/video";
 import { fmt } from "@/utils/time-utils";
+import useKeyboardShortcuts from "@/hooks/use-keyboard-shortcuts";
 
 interface VideoControlsProps {
 	togglePlay: () => void;
@@ -22,6 +27,7 @@ interface VideoControlsProps {
 	video: VideoState;
 	updateTimeStamp: (e: ChangeEvent<HTMLInputElement>) => void;
 	updateVideoLevel: (e: ChangeEvent<HTMLSelectElement>) => void;
+	updateAudioTrack: (e: ChangeEvent<HTMLSelectElement>) => void;
 	toggleMute: () => void;
 	isFullScreen: boolean;
 	toggleFullScreen: () => Promise<void>;
@@ -35,69 +41,63 @@ export const VideoControls = ({
 	video,
 	updateTimeStamp,
 	updateVideoLevel,
+	updateAudioTrack,
 	toggleMute,
 	isFullScreen,
 	toggleFullScreen,
 	isLoading,
 	showControls = true,
 }: VideoControlsProps) => {
-	const [isLevelMenuOpen, setIsLevelMenuOpen] = useState(false);
+	const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+	const [activeSubMenu, setActiveSubMenu] = useState<
+		"main" | "quality" | "audio"
+	>("main");
+	const settingsMenuRef = useRef<HTMLDivElement>(null);
+
+	useKeyboardShortcuts({
+		togglePlay,
+		seekForwardOrBackward,
+		toggleMute,
+		toggleFullScreen,
+	});
 
 	const handleSelectLevel = (levelIndex: number) => {
 		const syntheticEvent = {
 			target: { value: String(levelIndex) },
 		} as ChangeEvent<HTMLSelectElement>;
 		updateVideoLevel(syntheticEvent);
-		setIsLevelMenuOpen(false);
+		setIsSettingsOpen(false);
+		setActiveSubMenu("main");
 	};
 
+	const handleSelectAudio = (index: number) => {
+		const syntheticEvent = {
+			target: { value: String(index) },
+		} as ChangeEvent<HTMLSelectElement>;
+		updateAudioTrack(syntheticEvent);
+		setIsSettingsOpen(false);
+		setActiveSubMenu("main");
+	};
+
+	// Close settings menu when clicking outside
 	useEffect(() => {
-		const handleKeyDown = (event: KeyboardEvent) => {
-			switch (event.key.toLowerCase()) {
-				case " ":
-				case "k": {
-					event.preventDefault();
-					togglePlay();
-					break;
-				}
-				case "l": {
-					event.preventDefault();
-					seekForwardOrBackward(true);
-					break;
-				}
-				case "j": {
-					event.preventDefault();
-					seekForwardOrBackward();
-					break;
-				}
-				case "arrowright": {
-					event.preventDefault();
-					seekForwardOrBackward(true, true);
-					break;
-				}
-				case "arrowleft": {
-					event.preventDefault();
-					seekForwardOrBackward(false, true);
-					break;
-				}
-				case "m": {
-					event.preventDefault();
-					toggleMute();
-					break;
-				}
-				case "f": {
-					event.preventDefault();
-					toggleFullScreen();
-					break;
-				}
+		const handleClickOutside = (event: MouseEvent) => {
+			if (
+				settingsMenuRef.current &&
+				!settingsMenuRef.current.contains(event.target as Node)
+			) {
+				setIsSettingsOpen(false);
+				setActiveSubMenu("main");
 			}
 		};
-		window.addEventListener("keydown", handleKeyDown);
 
+		if (isSettingsOpen) {
+			document.addEventListener("mousedown", handleClickOutside);
+		}
 		return () => {
-			window.removeEventListener("keydown", handleKeyDown);
+			document.removeEventListener("mousedown", handleClickOutside);
 		};
-	}, [togglePlay, seekForwardOrBackward, toggleMute, toggleFullScreen]);
+	}, [isSettingsOpen]);
 
 	return (
 		<div
@@ -239,68 +239,163 @@ export const VideoControls = ({
 						</button>
 					</div>
 
-					{/* Right Actions: Quality Settings + Fullscreen */}
+					{/* Right Actions: Settings (Quality + Audio) & Fullscreen */}
 					<div className="flex items-center gap-2 sm:gap-3">
-						{/* Quality Settings Menu */}
-						<div className="relative">
+						{/* Settings Menu Button & Dropdown */}
+						<div className="relative" ref={settingsMenuRef}>
 							<button
 								type="button"
-								onClick={() => setIsLevelMenuOpen((prev) => !prev)}
-								className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-xs transition cursor-pointer"
-								aria-label="Quality settings"
+								onClick={() => {
+									setIsSettingsOpen((prev) => !prev);
+									setActiveSubMenu("main");
+								}}
+								className="flex items-center justify-center h-9 w-9 rounded-lg text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-xs transition cursor-pointer"
+								aria-label="Settings"
 							>
 								<Settings
-									className={`h-3.5 w-3.5 transition-transform duration-300 ${isLevelMenuOpen ? "rotate-45" : ""}`}
+									className={`h-4 w-4 transition-transform duration-300 ${isSettingsOpen ? "rotate-45" : ""}`}
 								/>
-								<span className="uppercase font-semibold tracking-wide text-[11px]">
-									{video.currentLevel === -1 ? "Auto" : video.level}
-								</span>
 							</button>
 
-							{/* Quality Selection Popup */}
-							{isLevelMenuOpen && (
-								<div className="absolute right-0 bottom-full mb-3 min-w-32 rounded-xl border border-white/15 bg-neutral-900/95 p-1.5 shadow-2xl backdrop-blur-md z-30 flex flex-col gap-1 animate-in fade-in-0 zoom-in-95">
-									<div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/50 border-b border-white/10">
-										Quality
-									</div>
+							{/* Settings Popup */}
+							{isSettingsOpen && (
+								<div className="absolute right-0 bottom-full mb-3 min-w-48 rounded-xl border border-white/15 bg-neutral-900/95 p-1.5 shadow-2xl backdrop-blur-md z-30 flex flex-col gap-1 animate-in fade-in-0 zoom-in-95">
+									{/* Main Menu */}
+									{activeSubMenu === "main" && (
+										<>
+											<div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/50 border-b border-white/10">
+												Settings
+											</div>
 
-									<button
-										type="button"
-										onClick={() => handleSelectLevel(-1)}
-										className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
-											video.currentLevel === -1
-												? "bg-primary text-primary-foreground font-semibold"
-												: "text-white/80 hover:bg-white/10 hover:text-white"
-										}`}
-									>
-										<span>Auto</span>
-										{video.currentLevel === -1 && (
-											<Check className="h-3.5 w-3.5" />
-										)}
-									</button>
-
-									{video.levels.map((level, i) => {
-										const isCurrent = video.currentLevel === i;
-										return (
+											{/* Quality Submenu Trigger */}
 											<button
-												key={level.height}
 												type="button"
-												onClick={() => handleSelectLevel(i)}
+												onClick={() => setActiveSubMenu("quality")}
+												className="flex items-center justify-between w-full px-2.5 py-2 rounded-lg text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
+											>
+												<span className="flex items-center gap-2">
+													<Sliders className="h-3.5 w-3.5 text-white/60" />
+													<span>Quality</span>
+												</span>
+												<span className="flex items-center gap-1 text-[11px] text-white/50 font-normal">
+													<span>
+														{video.currentLevel === -1 ? "Auto" : video.level}
+													</span>
+													<ChevronRight className="h-3.5 w-3.5" />
+												</span>
+											</button>
+
+											{/* Audio Submenu Trigger (only if audio tracks exist) */}
+											{video.audioTracks.length > 0 && (
+												<button
+													type="button"
+													onClick={() => setActiveSubMenu("audio")}
+													className="flex items-center justify-between w-full px-2.5 py-2 rounded-lg text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
+												>
+													<span className="flex items-center gap-2">
+														<Headphones className="h-3.5 w-3.5 text-white/60" />
+														<span>Audio</span>
+													</span>
+													<span className="flex items-center gap-1 text-[11px] text-white/50 font-normal">
+														<span>
+															{video.audioTracks[video.currentAudio]?.lang ||
+																video.audioTracks[video.currentAudio]?.name ||
+																`Track ${video.currentAudio + 1}`}
+														</span>
+														<ChevronRight className="h-3.5 w-3.5" />
+													</span>
+												</button>
+											)}
+										</>
+									)}
+
+									{/* Quality Submenu */}
+									{activeSubMenu === "quality" && (
+										<>
+											<button
+												type="button"
+												onClick={() => setActiveSubMenu("main")}
+												className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-white/70 hover:text-white border-b border-white/10 cursor-pointer text-left"
+											>
+												<ChevronLeft className="h-3.5 w-3.5" />
+												<span>Quality</span>
+											</button>
+
+											<button
+												type="button"
+												onClick={() => handleSelectLevel(-1)}
 												className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
-													isCurrent
+													video.currentLevel === -1
 														? "bg-primary text-primary-foreground font-semibold"
 														: "text-white/80 hover:bg-white/10 hover:text-white"
 												}`}
 											>
-												<span>{level.height}p</span>
-												{isCurrent && <Check className="h-3.5 w-3.5" />}
+												<span>Auto</span>
+												{video.currentLevel === -1 && (
+													<Check className="h-3.5 w-3.5" />
+												)}
 											</button>
-										);
-									})}
+
+											{video.levels.map((level, i) => {
+												const isCurrent = video.currentLevel === i;
+												return (
+													<button
+														key={level.height}
+														type="button"
+														onClick={() => handleSelectLevel(i)}
+														className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
+															isCurrent
+																? "bg-primary text-primary-foreground font-semibold"
+																: "text-white/80 hover:bg-white/10 hover:text-white"
+														}`}
+													>
+														<span>{level.height}p</span>
+														{isCurrent && <Check className="h-3.5 w-3.5" />}
+													</button>
+												);
+											})}
+										</>
+									)}
+
+									{/* Audio Submenu */}
+									{activeSubMenu === "audio" && (
+										<>
+											<button
+												type="button"
+												onClick={() => setActiveSubMenu("main")}
+												className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-white/70 hover:text-white border-b border-white/10 cursor-pointer text-left"
+											>
+												<ChevronLeft className="h-3.5 w-3.5" />
+												<span>Audio Track</span>
+											</button>
+
+											{video.audioTracks.map((track, i) => {
+												const isCurrentAudio = video.currentAudio === i;
+												return (
+													<button
+														key={track.id ?? i}
+														type="button"
+														onClick={() => handleSelectAudio(i)}
+														className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
+															isCurrentAudio
+																? "bg-primary text-primary-foreground font-semibold"
+																: "text-white/80 hover:bg-white/10 hover:text-white"
+														}`}
+													>
+														<span>
+															{track.lang || track.name || `Track ${i + 1}`}
+														</span>
+														{isCurrentAudio && (
+															<Check className="h-3.5 w-3.5" />
+														)}
+													</button>
+												);
+											})}
+										</>
+									)}
 								</div>
 							)}
 						</div>
-
 						{/* Fullscreen Button */}
 						<button
 							type="button"

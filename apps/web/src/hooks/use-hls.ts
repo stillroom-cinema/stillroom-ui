@@ -19,6 +19,8 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 		isPlaying: false,
 		levels: [],
 		isMuted: false,
+		currentAudio: 0,
+		audioTracks: [],
 	});
 	const hlsRef = useRef<Hls | null>(null);
 	const startTimeRef = useRef(startTime);
@@ -56,6 +58,23 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 				}));
 			});
 
+			// Update audio tracks when updated
+			hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, (_, d) => {
+				setVideoState((prev) => ({
+					...prev,
+					audioTracks: d.audioTracks,
+					currentAudio: hls.audioTrack,
+				}));
+			});
+
+			// Update the audio track when it's switched
+			hls.on(Hls.Events.AUDIO_TRACK_SWITCHED, (_, d) => {
+				setVideoState((prev) => ({
+					...prev,
+					currentAudio: d.id,
+				}));
+			});
+
 			// Set the levels based on the video
 			hls.on(Hls.Events.MANIFEST_PARSED, () => {
 				let initialLevel = -1;
@@ -69,6 +88,7 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 					}
 				} catch {}
 				hls.currentLevel = initialLevel;
+				hls.audioTrack = 0;
 				const lvl = initialLevel === -1 ? null : hls.levels[initialLevel];
 
 				setVideoState((prev) => ({
@@ -76,6 +96,8 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 					levels: hls.levels,
 					currentLevel: initialLevel,
 					level: lvl ? `${lvl.height}p` : "auto",
+					currentAudio: 0,
+					audioTracks: hls.audioTracks,
 				}));
 
 				video.play().catch(() => {});
@@ -194,6 +216,17 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 		}));
 	}, []);
 
+	const updateAudioTrack = useCallback((e: ChangeEvent<HTMLSelectElement>) => {
+		if (!hlsRef.current) return;
+		const selectedAudioTrack = Number(e.target.value);
+		hlsRef.current.audioTrack = selectedAudioTrack;
+
+		setVideoState((prev) => ({
+			...prev,
+			currentAudio: selectedAudioTrack,
+		}));
+	}, []);
+
 	const seekForwardOrBackward = useCallback(
 		(isForward: boolean = false, isArrowKey: boolean = false) => {
 			if (!video) return;
@@ -226,5 +259,6 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 		updateTimeStamp,
 		updateVideoLevel,
 		isLoading,
+		updateAudioTrack,
 	};
 }

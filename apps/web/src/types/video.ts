@@ -7,6 +7,8 @@ export interface VideoState {
 	isPlaying: boolean;
 	isMuted: boolean;
 	levels: Hls["levels"];
+	audioTracks: Hls["audioTracks"];
+	currentAudio: number;
 }
 
 export interface CreateVideo {

@@ -30,6 +30,7 @@ export default function VideoPlayerComponent({
 		updateTimeStamp,
 		updateVideoLevel,
 		isLoading,
+		updateAudioTrack,
 	} = useHls(stream.stream_url, stream.progress_seconds);
 	const [isFullScreen, setIsFullScreen] = useState<boolean>(false);
 	const [showControls, setShowControls] = useState<boolean>(true);
@@ -151,6 +152,7 @@ export default function VideoPlayerComponent({
 				video={video}
 				updateTimeStamp={updateTimeStamp}
 				updateVideoLevel={updateVideoLevel}
+				updateAudioTrack={updateAudioTrack}
 				isFullScreen={isFullScreen}
 				toggleMute={toggleMute}
 				toggleFullScreen={toggleFullScreen}
