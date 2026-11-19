@@ -14,6 +14,33 @@ import { APP_ROUTES } from "@/constants/routes";
 import VideoCard from "./video-card";
 import VideoGenres from "./video-genres";
 
+function Header({ search = true }: { search?: boolean }) {
+	return (
+		<PageHeader title="stillroom">
+			<div className="flex gap-4">
+				{search && (
+					<PageHeaderActions
+						href={APP_ROUTES.SEARCH}
+						title="Search"
+						icon="search"
+						variant="secondary"
+					/>
+				)}
+				<PageHeaderActions
+					variant="outline"
+					title="Signin"
+					href={APP_ROUTES.SIGNIN}
+				/>
+				<PageHeaderActions
+					icon="plus"
+					title="Create"
+					href={APP_ROUTES.CREATE_VIDEO}
+				/>
+			</div>
+		</PageHeader>
+	);
+}
+
 const VideoList = () => {
 	const { data: videos } = useQuery(videoQueryOptions.getVideos);
 	const { data: genres } = useQuery(genreQueryOptions.getGenres);
@@ -22,31 +49,20 @@ const VideoList = () => {
 
 	if (!videos) {
 		return (
-			<div className="flex items-center justify-center min-h-100 text-muted-foreground font-sans">
-				<p>No videos yet</p>
-			</div>
+			<>
+				<Header search={false} />
+				<div className="flex items-center justify-center min-h-100 text-muted-foreground font-sans">
+					<p>No videos yet</p>
+				</div>
+			</>
 		);
 	}
 
 	return (
 		<div className="min-h-screen bg-background text-foreground flex flex-col">
-			<PageHeader title="stillroom">
-				<div className="flex gap-4">
-					<PageHeaderActions
-						href={APP_ROUTES.SEARCH}
-						title="Search"
-						icon="search"
-						variant="secondary"
-					/>
-					<PageHeaderActions
-						icon="plus"
-						title="Create"
-						href={APP_ROUTES.CREATE_VIDEO}
-					/>
-				</div>
-			</PageHeader>
-
 			{/* Hero / Film Collection Header */}
+			<Header />
+
 			<section className="flex flex-col px-10 pt-12 pb-3 bg-background">
 				<p className="text-xs font-medium uppercase tracking-[0.25em] text-primary">
 					YOUR FILM COLLECTION

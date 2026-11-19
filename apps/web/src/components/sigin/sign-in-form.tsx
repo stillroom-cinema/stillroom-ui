@@ -31,6 +31,7 @@ export const SignInForm = () => {
 			id="signin-form"
 			className="flex flex-col gap-4"
 			onSubmit={(e) => handleSubmit(e)}
+			autoComplete="on"
 		>
 			<Input className="w-full" placeholder="Email" name="email" />
 			<Input className="w-full" placeholder="Password" name="password" />

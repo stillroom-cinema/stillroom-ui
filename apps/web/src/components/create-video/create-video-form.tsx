@@ -43,6 +43,7 @@ export default function CreateVideoForm({ genres }: CreateVideoFormProps) {
 			className="flex flex-col gap-4"
 			id="create-video"
 			onSubmit={(e) => handleSubmit(e)}
+			autoComplete="on"
 		>
 			<Input placeholder="Title" required name="title" />
 			<Input placeholder="Description" required name="description" />

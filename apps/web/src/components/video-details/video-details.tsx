@@ -34,10 +34,12 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 	};
 
 	const handleDelete = async () => {
-		try {
-			await deleteMutation.mutateAsync(id);
-		} catch (err) {
-			console.log("failed to delete", err);
+		if (confirm("Are you sure?")) {
+			try {
+				await deleteMutation.mutateAsync(id);
+			} catch (err) {
+				console.log("failed to delete", err);
+			}
 		}
 	};
 
@@ -91,14 +93,16 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 				onClick={() => router.push(APP_ROUTES.HOME)}
 				isBackRequired
 			>
-				<PageHeaderActions
-					variant="destructive"
-					icon="trash"
-					onClick={handleDelete}
-					loading={deleteMutation.isPending}
-				>
-					Delete
-				</PageHeaderActions>
+				{!isVideoNotUploaded && (
+					<PageHeaderActions
+						variant="destructive"
+						icon="trash"
+						onClick={handleDelete}
+						loading={deleteMutation.isPending}
+					>
+						Delete
+					</PageHeaderActions>
+				)}
 			</PageHeader>
 
 			{/* Main Hero Backdrop & Content */}
