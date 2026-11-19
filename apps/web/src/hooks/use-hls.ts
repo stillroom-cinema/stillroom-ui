@@ -8,6 +8,7 @@ import {
 } from "react";
 import { VIDEO_CURRENT_LEVEL } from "@/constants/local-storage-keys";
 import type { VideoState } from "@/types/video";
+import { formatQualityLabel } from "@/utils/video-utils";
 
 export function useHls(url: string, startTime?: number, currentLevel?: number) {
 	const [video, setVideo] = useState<HTMLVideoElement | null>(null);
@@ -51,7 +52,7 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 			// Update the level when it's switched
 			hls.on(Hls.Events.LEVEL_SWITCHED, (_, d) => {
 				const lvl = hls.levels[d.level];
-				const level = lvl ? `${lvl.height}p` : "auto";
+				const level = lvl ? formatQualityLabel(lvl) : "auto";
 				setVideoState((prev) => ({
 					...prev,
 					level,
@@ -95,7 +96,7 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 					...prev,
 					levels: hls.levels,
 					currentLevel: initialLevel,
-					level: lvl ? `${lvl.height}p` : "auto",
+					level: lvl ? formatQualityLabel(lvl) : "auto",
 					currentAudio: 0,
 					audioTracks: hls.audioTracks,
 				}));
