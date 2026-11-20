@@ -22,6 +22,8 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 		isMuted: false,
 		currentAudio: 0,
 		audioTracks: [],
+		currentSpeed: 1,
+		speeds: [0.5, 1, 1.25, 1.5, 1.75, 2],
 	});
 	const hlsRef = useRef<Hls | null>(null);
 	const startTimeRef = useRef(startTime);
@@ -249,11 +251,27 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 		}));
 	}, [video]);
 
+	const updateSpeed = useCallback(
+		(e: ChangeEvent<HTMLSelectElement>) => {
+			if (!video) return;
+
+			const val = parseFloat(e.target.value);
+
+			video.playbackRate = val;
+			setVideoState((prev) => ({
+				...prev,
+				currentSpeed: val,
+			}));
+		},
+		[video],
+	);
+
 	return {
 		videoRef,
 		videoElement: video,
 		videoState,
 		updateVideoState,
+		updateSpeed,
 		togglePlay,
 		toggleMute,
 		seekForwardOrBackward,

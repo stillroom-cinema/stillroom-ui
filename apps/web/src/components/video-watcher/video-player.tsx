@@ -31,6 +31,7 @@ export default function VideoPlayerComponent({
 		updateVideoLevel,
 		isLoading,
 		updateAudioTrack,
+		updateSpeed,
 	} = useHls(stream.stream_url, stream.progress_seconds);
 	const [isFullScreen, setIsFullScreen] = useState<boolean>(false);
 	const [showControls, setShowControls] = useState<boolean>(true);
@@ -145,6 +146,7 @@ export default function VideoPlayerComponent({
 				onLoadedMetadata={(e) => handleMetadataLoad(e)}
 				className="w-full h-full object-contain"
 				onClick={togglePlay}
+				loop
 			></video>
 			<VideoControls
 				togglePlay={togglePlay}
@@ -153,6 +155,7 @@ export default function VideoPlayerComponent({
 				updateTimeStamp={updateTimeStamp}
 				updateVideoLevel={updateVideoLevel}
 				updateAudioTrack={updateAudioTrack}
+				updateSpeed={updateSpeed}
 				isFullScreen={isFullScreen}
 				toggleMute={toggleMute}
 				toggleFullScreen={toggleFullScreen}

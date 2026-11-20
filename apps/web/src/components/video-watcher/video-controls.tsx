@@ -5,6 +5,7 @@ import {
 	ChevronRight,
 	ChevronsLeft,
 	ChevronsRight,
+	Gauge,
 	Headphones,
 	LoaderCircle,
 	Maximize,
@@ -29,6 +30,7 @@ interface VideoControlsProps {
 	updateTimeStamp: (e: ChangeEvent<HTMLInputElement>) => void;
 	updateVideoLevel: (e: ChangeEvent<HTMLSelectElement>) => void;
 	updateAudioTrack: (e: ChangeEvent<HTMLSelectElement>) => void;
+	updateSpeed: (e: ChangeEvent<HTMLSelectElement>) => void;
 	toggleMute: () => void;
 	isFullScreen: boolean;
 	toggleFullScreen: () => Promise<void>;
@@ -43,6 +45,7 @@ export const VideoControls = ({
 	updateTimeStamp,
 	updateVideoLevel,
 	updateAudioTrack,
+	updateSpeed,
 	toggleMute,
 	isFullScreen,
 	toggleFullScreen,
@@ -51,7 +54,7 @@ export const VideoControls = ({
 }: VideoControlsProps) => {
 	const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 	const [activeSubMenu, setActiveSubMenu] = useState<
-		"main" | "quality" | "audio"
+		"main" | "quality" | "audio" | "speed"
 	>("main");
 	const settingsMenuRef = useRef<HTMLDivElement>(null);
 
@@ -76,6 +79,15 @@ export const VideoControls = ({
 			target: { value: String(index) },
 		} as ChangeEvent<HTMLSelectElement>;
 		updateAudioTrack(syntheticEvent);
+		setIsSettingsOpen(false);
+		setActiveSubMenu("main");
+	};
+
+	const handleSelectSpeed = (index: number) => {
+		const syntheticEvent = {
+			target: { value: String(video.speeds[index]) },
+		} as ChangeEvent<HTMLSelectElement>;
+		updateSpeed(syntheticEvent);
 		setIsSettingsOpen(false);
 		setActiveSubMenu("main");
 	};
@@ -286,6 +298,21 @@ export const VideoControls = ({
 												</span>
 											</button>
 
+											<button
+												type="button"
+												onClick={() => setActiveSubMenu("speed")}
+												className="flex items-center justify-between w-full px-2.5 py-2 rounded-lg text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
+											>
+												<span className="flex items-center gap-2">
+													<Gauge className="h-3.5 w-3.5 text-white/60" />
+													<span>Speed</span>
+												</span>
+												<span className="flex items-center gap-1 text-[11px] text-white/50 font-normal">
+													<span>{String(video.currentSpeed)}x</span>
+													<ChevronRight className="h-3.5 w-3.5" />
+												</span>
+											</button>
+
 											{/* Audio Submenu Trigger (only if audio tracks exist) */}
 											{video.audioTracks.length > 0 && (
 												<button
@@ -386,6 +413,40 @@ export const VideoControls = ({
 														<span>
 															{track.lang || track.name || `Track ${i + 1}`}
 														</span>
+														{isCurrentAudio && (
+															<Check className="h-3.5 w-3.5" />
+														)}
+													</button>
+												);
+											})}
+										</>
+									)}
+
+									{activeSubMenu === "speed" && (
+										<>
+											<button
+												type="button"
+												onClick={() => setActiveSubMenu("main")}
+												className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-white/70 hover:text-white border-b border-white/10 cursor-pointer text-left"
+											>
+												<ChevronLeft className="h-3.5 w-3.5" />
+												<span>Audio Track</span>
+											</button>
+
+											{video.speeds.map((speed, i) => {
+												const isCurrentAudio = video.currentSpeed === speed;
+												return (
+													<button
+														key={speed}
+														type="button"
+														onClick={() => handleSelectSpeed(i)}
+														className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
+															isCurrentAudio
+																? "bg-primary text-primary-foreground font-semibold"
+																: "text-white/80 hover:bg-white/10 hover:text-white"
+														}`}
+													>
+														<span>{speed}x</span>
 														{isCurrentAudio && (
 															<Check className="h-3.5 w-3.5" />
 														)}

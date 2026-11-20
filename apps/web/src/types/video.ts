@@ -9,6 +9,8 @@ export interface VideoState {
 	levels: Hls["levels"];
 	audioTracks: Hls["audioTracks"];
 	currentAudio: number;
+	currentSpeed: Number;
+	speeds: Number[];
 }
 
 export interface CreateVideo {
