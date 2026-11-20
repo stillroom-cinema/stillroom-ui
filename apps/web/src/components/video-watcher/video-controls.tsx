@@ -437,7 +437,7 @@ export const VideoControls = ({
 												const isCurrentAudio = video.currentSpeed === speed;
 												return (
 													<button
-														key={speed}
+														key={String(speed)}
 														type="button"
 														onClick={() => handleSelectSpeed(i)}
 														className={`flex items-center justify-between w-full px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-left ${
@@ -446,7 +446,7 @@ export const VideoControls = ({
 																: "text-white/80 hover:bg-white/10 hover:text-white"
 														}`}
 													>
-														<span>{speed}x</span>
+														<span>{String(speed)}x</span>
 														{isCurrentAudio && (
 															<Check className="h-3.5 w-3.5" />
 														)}

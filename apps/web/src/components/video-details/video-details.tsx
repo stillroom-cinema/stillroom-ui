@@ -93,16 +93,14 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 				onClick={() => router.push(APP_ROUTES.HOME)}
 				isBackRequired
 			>
-				{!isVideoNotUploaded && (
-					<PageHeaderActions
-						variant="destructive"
-						icon="trash"
-						onClick={handleDelete}
-						loading={deleteMutation.isPending}
-					>
-						Delete
-					</PageHeaderActions>
-				)}
+				<PageHeaderActions
+					variant="destructive"
+					icon="trash"
+					onClick={handleDelete}
+					loading={deleteMutation.isPending}
+				>
+					Delete
+				</PageHeaderActions>
 			</PageHeader>
 
 			{/* Main Hero Backdrop & Content */}
