@@ -28,6 +28,8 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 	const hlsRef = useRef<Hls | null>(null);
 	const startTimeRef = useRef(startTime);
 	const [isLoading, setIsLoading] = useState<boolean>(true);
+	let networkRetries = 0;
+	let mediaRetries = 0;
 
 	const videoRef = useCallback((node: HTMLVideoElement | null) => {
 		setVideo(node);
@@ -40,7 +42,7 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 		if (Hls.isSupported()) {
 			hls = new Hls({
 				enableWorker: true,
-				lowLatencyMode: true,
+				lowLatencyMode: false,
 				backBufferLength: 40,
 				startPosition:
 					startTimeRef.current && startTimeRef.current > 0
@@ -50,6 +52,24 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 
 			hls.loadSource(url);
 			hls.attachMedia(video);
+
+			hls.on(Hls.Events.ERROR, (_, data) => {
+				console.warn("[HLS error]", data.type, data.details, data);
+				if (!data.fatal) return;
+
+				if (data.type === Hls.ErrorTypes.NETWORK_ERROR && networkRetries < 2) {
+					networkRetries++;
+					hls.startLoad();
+					return;
+				}
+				if (data.type === Hls.ErrorTypes.MEDIA_ERROR && mediaRetries < 2) {
+					mediaRetries++;
+					hls.recoverMediaError();
+					return;
+				}
+				setIsLoading(false);
+				hls.destroy();
+			});
 
 			// Update the level when it's switched
 			hls.on(Hls.Events.LEVEL_SWITCHED, (_, d) => {
@@ -103,7 +123,10 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 					audioTracks: hls.audioTracks,
 				}));
 
-				video.play().catch(() => {});
+				video.play().catch((err) => {
+					console.warn("[HLS autoplay prevented]", err);
+					setIsLoading(false);
+				});
 			});
 
 			hlsRef.current = hls;
@@ -127,30 +150,15 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 				video.load();
 			};
 		}
-	}, [video, url]);
-
-	// Recover errors
-	useEffect(() => {
-		const hls = hlsRef.current;
-		if (!hls) return;
-
-		hls.on(Hls.Events.ERROR, (_, data) => {
-			if (!data.fatal) return;
-			if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-				hls.startLoad();
-				return;
-			}
-			if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-				hls.recoverMediaError();
-				return;
-			}
-			hls.destroy();
-		});
-	}, []);
+	}, [video, url, networkRetries, mediaRetries]);
 
 	// Listen to native media element buffering
 	useEffect(() => {
 		if (!video) return;
+
+		if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+			setIsLoading(false);
+		}
 
 		const handleWaiting = () => setIsLoading(true);
 		const handlePlaying = () => setIsLoading(false);

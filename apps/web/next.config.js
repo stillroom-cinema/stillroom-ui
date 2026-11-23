@@ -8,7 +8,7 @@ const nextConfig = {
 			},
 			{
 				protocol: "https",
-				hostname: "cloudflare-b2.svsccodes.workers.dev",
+				hostname: "d36td57hve9ohb.cloudfront.net",
 			},
 		],
 		dangerouslyAllowLocalIP: true,
