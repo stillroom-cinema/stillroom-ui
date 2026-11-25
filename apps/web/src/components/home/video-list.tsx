@@ -7,12 +7,14 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-	genreQueryOptions,
+	tvShowsQueryOptions,
 	videoQueryOptions,
 } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
+import type { Tab } from "@/types/tab";
+import Tabs from "./tabs";
+import TvCard from "./tv-card";
 import VideoCard from "./video-card";
-import VideoGenres from "./video-genres";
 
 function Header({ search = true }: { search?: boolean }) {
 	return (
@@ -43,11 +45,15 @@ function Header({ search = true }: { search?: boolean }) {
 
 const VideoList = () => {
 	const { data: videos } = useQuery(videoQueryOptions.getVideos);
-	const { data: genres } = useQuery(genreQueryOptions.getGenres);
+	const { data: tvshows } = useQuery(tvShowsQueryOptions.getTvShows);
 	const router = useRouter();
-	const [activeGenre, setActiveGenre] = useState<string>("ALL");
+	// const [activeGenre, setActiveGenre] = useState<string>("ALL");
+	const [activeTab, setActiveTab] = useState<Tab>("All");
 
-	if (!videos) {
+	const showTvShow = activeTab === "All" || activeTab === "TV Shows";
+	const showFilms = activeTab === "All" || activeTab === "Films";
+
+	if (!videos && !tvshows) {
 		return (
 			<>
 				<Header search={false} />
@@ -63,9 +69,9 @@ const VideoList = () => {
 			{/* Hero / Film Collection Header */}
 			<Header />
 
-			<section className="flex flex-col px-10 pt-12 pb-3 bg-background">
+			<section className="px-10 pt-12 pb-3 bg-background">
 				<p className="text-xs font-medium uppercase tracking-[0.25em] text-primary">
-					YOUR FILM COLLECTION
+					YOUR COLLECTION
 				</p>
 				<h1 className="font-serif text-5xl md:text-6xl font-normal text-foreground mt-3 leading-tight">
 					Stories worth staying for.
@@ -73,13 +79,14 @@ const VideoList = () => {
 				<p className="text-base font-sans text-muted-foreground mt-3">
 					Find something worth watching.
 				</p>
-				<div className="mt-10">
+				{/*<div className="mt-10">
 					<VideoGenres
 						genres={genres}
 						activeGenre={activeGenre}
 						setActiveGenre={setActiveGenre}
 					/>
-				</div>
+				</div>*/}
+				<Tabs activeTab={activeTab} setActiveTab={setActiveTab} />
 			</section>
 
 			{/* Collection Section */}
@@ -88,15 +95,20 @@ const VideoList = () => {
 					THE COLLECTION
 				</h2>
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-					{videos?.map((video) => (
-						<VideoCard
-							key={video.id || video.title}
-							video={video}
-							onClick={(id: string) => {
-								router.push(APP_ROUTES.VIDEO_DETAILS(id));
-							}}
-						/>
-					))}
+					{showFilms &&
+						videos?.map((video) => (
+							<VideoCard
+								key={video.id || video.title}
+								video={video}
+								onClick={(id: string) => {
+									router.push(APP_ROUTES.VIDEO_DETAILS(id));
+								}}
+							/>
+						))}
+					{showTvShow &&
+						tvshows?.map((tvshow) => (
+							<TvCard tvShow={tvshow} key={tvshow.id} />
+						))}
 				</div>
 			</section>
 		</div>

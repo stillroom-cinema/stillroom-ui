@@ -11,4 +11,5 @@ export const API_ROUTES = {
 	VIDEO_MULTI_PART_COMPLETE: (id: string) => `/v1/videos/${id}/upload/complete`,
 	VIDEO_PROGRESS_UPDATE: (id: string) => `/v1/videos/${id}/progress`,
 	VIDEO_DELETE: (id: string) => `/v1/videos/${id}/delete`,
+	TVSHOWS: "/v1/series",
 };
