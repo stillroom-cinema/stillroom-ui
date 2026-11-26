@@ -6,7 +6,13 @@ import { CheckCircle2, File, Upload, X } from "lucide-react";
 import { useState } from "react";
 import { useUpload } from "@/hooks/use-video-upload";
 
-export default function VideoUpload({ id }: { id: string }) {
+export default function VideoUpload({
+	id,
+	onSuccess,
+}: {
+	id: string;
+	onSuccess?: () => void;
+}) {
 	const [selectedFile, setSelectedFile] = useState<File | undefined>(undefined);
 	const { uploadFile, isUploading, progress, isSuccess, error, reset } =
 		useUpload(id);
@@ -18,6 +24,7 @@ export default function VideoUpload({ id }: { id: string }) {
 
 		try {
 			await uploadFile(selectedFile);
+			onSuccess();
 		} catch (err) {
 			console.error("Upload failed:", err);
 		}
