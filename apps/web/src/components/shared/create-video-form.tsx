@@ -3,16 +3,27 @@ import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
 import { Check } from "lucide-react";
 import { type FormEvent, useState } from "react";
+import useAddEpisode from "@/hooks/use-add-episode";
 import useVideoCreate from "@/hooks/use-video-create";
 import type { CreateVideo } from "@/types/video";
 import type { Genre } from "@/types/videos";
 
 interface CreateVideoFormProps {
 	genres: Genre[] | undefined;
+	seasonId?: string;
+	onSuccess?: () => void;
 }
 
-export default function CreateVideoForm({ genres }: CreateVideoFormProps) {
-	const mutation = useVideoCreate();
+export default function CreateVideoForm({
+	genres,
+	seasonId,
+	onSuccess,
+}: CreateVideoFormProps) {
+	const videoMutation = useVideoCreate();
+	const episodeMutation = useAddEpisode(seasonId ?? "");
+	const isPending = seasonId
+		? episodeMutation.isPending
+		: videoMutation.isPending;
 	const [selectedGenres, setSelectedGenres] = useState<Genre[]>([]);
 
 	async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -31,7 +42,12 @@ export default function CreateVideoForm({ genres }: CreateVideoFormProps) {
 				status: "draft",
 			};
 
-			await mutation.mutateAsync(payload);
+			if (seasonId) {
+				await episodeMutation.mutateAsync({ ...payload, season_id: seasonId });
+			} else {
+				await videoMutation.mutateAsync(payload);
+			}
+			onSuccess?.();
 		} catch {}
 	}
 
@@ -45,7 +61,7 @@ export default function CreateVideoForm({ genres }: CreateVideoFormProps) {
 			onSubmit={(e) => handleSubmit(e)}
 			autoComplete="on"
 		>
-			<Input placeholder="Title" required name="title" />
+			<Input placeholder="Title" required name="title" autoComplete="on" />
 			<Input placeholder="Description" required name="description" />
 			<Input
 				placeholder="Release Year"
@@ -83,7 +99,7 @@ export default function CreateVideoForm({ genres }: CreateVideoFormProps) {
 					</button>
 				))}
 			</div>
-			<Button type="submit" form="create-video">
+			<Button type="submit" form="create-video" loading={isPending}>
 				Create
 			</Button>
 		</form>

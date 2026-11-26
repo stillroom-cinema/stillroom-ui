@@ -106,7 +106,7 @@ export default function Modal({
 					)}
 					aria-label="Close"
 				>
-					<X className="h-10 w-10" />
+					<X className="h-5 w-5" />
 				</button>
 			</div>
 		</div>,

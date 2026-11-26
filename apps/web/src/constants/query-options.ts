@@ -17,6 +17,8 @@ export const genreQueryKeys = {
 
 export const tvQueryKeys = {
 	list: ["tvshows"],
+	tvShowDetail: (id: string) => ["tvshow-detail", id],
+	tvSeasonDetails: (id: string) => ["tvseason-detail", id],
 };
 
 export const videoQueryOptions = {
@@ -52,4 +54,14 @@ export const tvShowsQueryOptions = {
 		queryKey: tvQueryKeys.list,
 		queryFn: async () => await tvShowsQueryApi.getTvShows(),
 	}),
+	getTvShow: (id: string) =>
+		queryOptions({
+			queryKey: tvQueryKeys.tvShowDetail(id),
+			queryFn: async () => await tvShowsQueryApi.getTvShow(id),
+		}),
+	getTvSeason: (id: string) =>
+		queryOptions({
+			queryKey: tvQueryKeys.tvSeasonDetails(id),
+			queryFn: async () => await tvShowsQueryApi.getTvSeason(id),
+		}),
 };

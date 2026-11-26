@@ -17,6 +17,7 @@ export const PageHeader = ({
 	title,
 	children,
 	className,
+	onClick,
 	isBackRequired = false,
 	...props
 }: PageHeaderProps) => {
@@ -30,7 +31,7 @@ export const PageHeader = ({
 		>
 			<div className="flex items-center">
 				{isBackRequired && (
-					<Button variant="link" onClick={props.onClick}>
+					<Button variant="link" onClick={onClick}>
 						<ArrowLeft />
 					</Button>
 				)}

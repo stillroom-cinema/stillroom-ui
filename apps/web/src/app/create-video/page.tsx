@@ -9,7 +9,7 @@ import {
 } from "@workspace/ui/blocks/card/card";
 import { PageHeader } from "@workspace/ui/blocks/page-header/page-header";
 import { useRouter } from "next/navigation";
-import CreateVideoForm from "@/components/create-video/create-video-form";
+import CreateVideoForm from "@/components/shared/create-video-form";
 import { genreQueryOptions } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
 

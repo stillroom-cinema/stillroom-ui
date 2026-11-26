@@ -12,4 +12,7 @@ export const API_ROUTES = {
 	VIDEO_PROGRESS_UPDATE: (id: string) => `/v1/videos/${id}/progress`,
 	VIDEO_DELETE: (id: string) => `/v1/videos/${id}/delete`,
 	TVSHOWS: "/v1/series",
+	TVSHOW_DETAILS: (id: string) => `/v1/series/${id}`,
+	TVSEASON_DETAILS: (id: string) => `/v1/seasons/${id}`,
+	TV_SEASON_ADD: (id: string) => `/v1/series/${id}/seasons`,
 };
