@@ -39,3 +39,8 @@ export interface AddSeasonReq {
 export interface AddEpisode extends CreateVideo {
 	season_id: string;
 }
+
+export interface CreateTVShowPayload {
+	name: string;
+	description: string;
+}

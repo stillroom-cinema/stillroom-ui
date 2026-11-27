@@ -27,10 +27,12 @@ export default function TvShowDetails({ id }: { id: string }) {
 		useState<boolean>(false);
 	const [isNewEpisodeDialogVisible, setIsNewEpisodeDialogVisible] =
 		useState(false);
-	const isSeasonAvailable = tvShow && tvShow?.seasons.length >= 1;
-	const [activeSeason, setActiveSeason] = useState<Season | null>(
-		tvShow?.seasons[0] ?? null,
-	);
+	const isSeasonAvailable = tvShow && tvShow.seasons.length >= 1;
+	const [selectedSeason, setSelectedSeason] = useState<Season | null>(null);
+	const activeSeason =
+		tvShow?.seasons.find((season) => season.id === selectedSeason?.id) ??
+		tvShow?.seasons[0] ??
+		null;
 	const router = useRouter();
 
 	if (!tvShow) {
@@ -86,7 +88,7 @@ export default function TvShowDetails({ id }: { id: string }) {
 						<SeasonSwitcher
 							seasons={tvShow.seasons}
 							activeSeason={activeSeason}
-							onSeasonChange={setActiveSeason}
+							onSeasonChange={setSelectedSeason}
 						/>
 						<Button
 							iconName="plus"

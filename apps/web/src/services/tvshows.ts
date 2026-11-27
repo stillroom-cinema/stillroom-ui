@@ -2,6 +2,7 @@ import { API_ROUTES } from "@/constants/api-routes";
 import type {
 	AddEpisode,
 	AddSeasonReq,
+	CreateTVShowPayload,
 	Season,
 	SeasonWithEpisodes,
 	TvShow,
@@ -43,6 +44,11 @@ export const tvShowsQueryApi = {
 	},
 	addEpisode: async (payload: AddEpisode) => {
 		const res = await apiFetch<Video>("POST", API_ROUTES.VIDEOS, payload);
+		if (!res.ok) throw res.error;
+		return res.data;
+	},
+	createTvShow: async (payload: CreateTVShowPayload) => {
+		const res = await apiFetch("POST", API_ROUTES.TVSHOWS, payload);
 		if (!res.ok) throw res.error;
 		return res.data;
 	},

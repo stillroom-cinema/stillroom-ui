@@ -36,6 +36,15 @@ export default async function apiFetch<T>(
 		return { ok: false, error: errorData };
 	}
 
-	const data: T = await res.json();
+	if (res.status === 204 || res.status === 205) {
+		return { ok: true, data: undefined as T };
+	}
+
+	const text = await res.text();
+	if (!text) {
+		return { ok: true, data: undefined as T };
+	}
+
+	const data: T = JSON.parse(text);
 	return { ok: true, data };
 }
