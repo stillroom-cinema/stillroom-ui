@@ -24,7 +24,7 @@ export default function VideoUpload({
 
 		try {
 			await uploadFile(selectedFile);
-			onSuccess();
+			onSuccess?.();
 		} catch (err) {
 			console.error("Upload failed:", err);
 		}
