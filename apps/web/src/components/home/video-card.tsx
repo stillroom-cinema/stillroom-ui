@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { useState } from "react";
 import type { Video } from "@/types/videos";
 
 interface VideoCardProps {
@@ -8,7 +7,8 @@ interface VideoCardProps {
 }
 
 export default function VideoCard({ video, onClick }: VideoCardProps) {
-	const [isImageAvailable, setIsImageAvailable] = useState(true);
+	const isImageAvailable =
+		video.thumbnail_url !== undefined && video.thumbnail_url !== "";
 
 	return (
 		<button
@@ -31,9 +31,6 @@ export default function VideoCard({ video, onClick }: VideoCardProps) {
 						loading="eager"
 						fill
 						className="object-cover transition-transform duration-300 group-hover:scale-105"
-						onError={() => {
-							setIsImageAvailable(false);
-						}}
 						draggable={false}
 					/>
 				)}
