@@ -10,9 +10,17 @@ import { APP_ROUTES } from "@/constants/routes";
 import useDeleteVideoDelete from "@/hooks/use-video-delete";
 import type { Episode } from "@/types/tvshows";
 import { getColorToken } from "@/utils/get-color-token";
-import { EpisodeVideoUpload } from "./episode-video-upload";
+import { EpisodeVideoUpload } from "../tvshow-details/episode-video-upload";
 
-export default function TvSeasonDetails({ seasonId }: { seasonId: string }) {
+export default function TvSeasonDetails({
+	seasonId,
+	tvShowId,
+	isEpisodePreview,
+}: {
+	seasonId: string;
+	tvShowId: string;
+	isEpisodePreview?: boolean;
+}) {
 	const { data: tvSeason } = useQuery(
 		tvShowsQueryOptions.getTvSeason(seasonId),
 	);
@@ -20,7 +28,7 @@ export default function TvSeasonDetails({ seasonId }: { seasonId: string }) {
 	if (!tvSeason) {
 		return (
 			<div className="flex items-center justify-center pt-4">
-				<h1>Tv Seaso not available</h1>
+				<h1>Tv Season not available</h1>
 			</div>
 		);
 	}
@@ -35,10 +43,12 @@ export default function TvSeasonDetails({ seasonId }: { seasonId: string }) {
 			<div className="flex flex-col gap-4">
 				{tvSeason.episodes?.map((episode, idx) => (
 					<TvEpisode
+						tvShowId={tvShowId}
 						key={episode.id}
 						seasonId={tvSeason.id}
 						episode={episode}
 						idx={idx}
+						isEpisodePreview={isEpisodePreview}
 					/>
 				))}
 			</div>
@@ -47,13 +57,17 @@ export default function TvSeasonDetails({ seasonId }: { seasonId: string }) {
 }
 
 export function TvEpisode({
+	tvShowId,
 	seasonId,
 	episode,
 	idx,
+	isEpisodePreview = false,
 }: {
+	tvShowId: string;
 	seasonId: string;
 	episode: Episode;
 	idx: number;
+	isEpisodePreview?: boolean;
 }) {
 	const isImageAvailable =
 		episode.thumbnail_url !== undefined && episode.thumbnail_url !== "";
@@ -122,15 +136,20 @@ export function TvEpisode({
 						)}
 						{episode.status !== "draft" && episode.status !== "queued" && (
 							<Button
+								className={`${isEpisodePreview ? "px-2 text-sm" : ""}`}
 								iconName="play"
-								onClick={() => router.push(APP_ROUTES.VIDEO_WATCH(episode.id))}
+								onClick={() =>
+									router.push(APP_ROUTES.EPISODE_WATCH(episode.id, tvShowId))
+								}
 							>
-								Watch
+								{isEpisodePreview ? undefined : "Watch"}
 							</Button>
 						)}
-						<Button variant="destructive" onClick={handleDelete}>
-							Delete
-						</Button>
+						{!isEpisodePreview && (
+							<Button variant="destructive" onClick={handleDelete}>
+								Delete
+							</Button>
+						)}
 					</div>
 				</CardContent>
 			</Card>

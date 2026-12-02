@@ -13,10 +13,14 @@ import { VideoControls } from "./video-controls";
 import VideoNavbar from "./video-navbar";
 
 type VideoPlayerComponentProps = {
+	tvShowId: string | null;
+	setIsEpisodesPreviewAvailable: (val: boolean) => void;
 	stream: VideoStream;
 };
 
 export default function VideoPlayerComponent({
+	tvShowId,
+	setIsEpisodesPreviewAvailable,
 	stream,
 }: VideoPlayerComponentProps) {
 	const {
@@ -160,6 +164,8 @@ export default function VideoPlayerComponent({
 				toggleMute={toggleMute}
 				toggleFullScreen={toggleFullScreen}
 				showControls={showControls}
+				isTvShow={stream.video_type === "tv" && tvShowId !== null}
+				setIsEpisodesPreviewAvailable={setIsEpisodesPreviewAvailable}
 				isLoading={isLoading}
 			/>
 		</div>

@@ -14,11 +14,11 @@ import {
 } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
 import type { Season } from "@/types/tvshows";
-import { toFirstLetterCapitalize } from "@/utils/string-helpers";
+import TvShowDescription from "../shared/tv-show-description";
+import TvSeasonDetails from "../shared/tvseason-details";
 import NewEpisodeDialog from "./new-episode-dialog";
 import NewSeasonDialog from "./new-season-dialog";
 import SeasonSwitcher from "./season-switcher";
-import TvSeasonDetails from "./tvseason-details";
 
 export default function TvShowDetails({ id }: { id: string }) {
 	const { data: tvShow } = useQuery(tvShowsQueryOptions.getTvShow(id));
@@ -57,30 +57,10 @@ export default function TvShowDetails({ id }: { id: string }) {
 					Add season
 				</PageHeaderActions>
 			</PageHeader>
-			<section
-				className="py-8 px-6"
-				style={{
-					background: `linear-gradient(to right, #191815 18%, rgba(25, 24, 21, 0.72) 55%, rgba(25, 24, 21, 0.35) 100%), linear-gradient(to top, #191815 8%, transparent 55%),
-        radial-gradient(circle at 75% 35%, rgba(184, 92, 74, 0.28), transparent 55%),
-        radial-gradient(circle at 60% 60%, rgba(217, 168, 95, 0.14), transparent 60%),
-        #22201b`,
-				}}
-			>
-				<h1 className="font-serif text-7xl">
-					{toFirstLetterCapitalize(tvShow.name)}
-				</h1>
-				<div className="inline-flex flex-wrap gap-3 text-sm tracking-wide text-muted-foreground mt-7">
-					<span className="uppercase">{tvShow.seasons.length} seasons</span>
-					{isSeasonAvailable && (
-						<>
-							<span>·</span>
-							<span>{tvShow.seasons[0]?.release_year}</span>
-						</>
-					)}
-					<p className="mt-2">{tvShow.description}</p>
-				</div>
-			</section>
-
+			<TvShowDescription
+				tvShow={tvShow}
+				isSeasonAvailable={Boolean(isSeasonAvailable)}
+			/>
 			{isSeasonAvailable && activeSeason && (
 				<section className="bg-surface px-6">
 					{/* Season switcher */}
@@ -102,7 +82,7 @@ export default function TvShowDetails({ id }: { id: string }) {
 					<hr className="mx-auto border border-input"></hr>
 
 					{/* Season */}
-					<TvSeasonDetails seasonId={activeSeason.id} />
+					<TvSeasonDetails seasonId={activeSeason.id} tvShowId={id} />
 					<NewEpisodeDialog
 						open={isNewEpisodeDialogVisible}
 						onClose={() => setIsNewEpisodeDialogVisible(false)}

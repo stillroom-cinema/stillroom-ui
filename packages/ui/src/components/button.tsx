@@ -52,7 +52,12 @@ export const Button = ({
 			)}
 			disabled={loading}
 		>
-			{iconName && <DynamicIcon name={iconName} className="h-5 w-5 mr-2" />}
+			{iconName && (
+				<DynamicIcon
+					name={iconName}
+					className={`h-5 w-5 ${children && "mr-2"}`}
+				/>
+			)}
 			{loading && (
 				<div className="animate-spin mr-2">
 					<Loader size={14} />

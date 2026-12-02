@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@workspace/ui/components/button";
 import {
 	Check,
 	ChevronLeft,
@@ -35,6 +36,8 @@ interface VideoControlsProps {
 	isFullScreen: boolean;
 	toggleFullScreen: () => Promise<void>;
 	isLoading: boolean;
+	isTvShow: boolean;
+	setIsEpisodesPreviewAvailable: (val: boolean) => void;
 	showControls?: boolean;
 }
 
@@ -50,6 +53,8 @@ export const VideoControls = ({
 	isFullScreen,
 	toggleFullScreen,
 	isLoading,
+	isTvShow,
+	setIsEpisodesPreviewAvailable,
 	showControls = true,
 }: VideoControlsProps) => {
 	const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -252,6 +257,16 @@ export const VideoControls = ({
 						</button>
 					</div>
 
+					{/* Show episodes button */}
+					{isTvShow && (
+						<Button
+							variant="outline"
+							iconName="arrow-up"
+							onClick={() => setIsEpisodesPreviewAvailable(true)}
+						>
+							Episodes
+						</Button>
+					)}
 					{/* Right Actions: Settings (Quality + Audio) & Fullscreen */}
 					<div className="flex items-center gap-2 sm:gap-3">
 						{/* Settings Menu Button & Dropdown */}

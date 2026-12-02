@@ -23,6 +23,7 @@ export interface VideoStream {
 	stream_url: string;
 	thumbnail_url: string;
 	progress_seconds: number;
+	video_type: string;
 }
 
 export interface VideoUploadInitiateReq {

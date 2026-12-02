@@ -1,12 +1,13 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import VideoPlayer from "@/components/video-watcher/video-player";
 import { videoStreamQueryOptions } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
 import { isTokenError } from "@/utils/error";
+import EpisodesPreview from "./episodes-preview";
 
 export const VideoWatcher = ({ id }: { id: string }) => {
 	const {
@@ -15,6 +16,10 @@ export const VideoWatcher = ({ id }: { id: string }) => {
 		isPending,
 	} = useQuery(videoStreamQueryOptions(id));
 	const router = useRouter();
+	const queryParams = useSearchParams();
+	const tvShowId = queryParams.get("tvShowId");
+	const [isEpisodesPreviewAvailable, setIsEpisodesPreviewAvailable] =
+		useState(false);
 
 	useEffect(() => {
 		if (error && isTokenError(error)) {
@@ -30,5 +35,22 @@ export const VideoWatcher = ({ id }: { id: string }) => {
 		return <h1>No video yet</h1>;
 	}
 
-	return stream && <VideoPlayer stream={stream} />;
+	return (
+		<>
+			{stream && (
+				<VideoPlayer
+					stream={stream}
+					tvShowId={tvShowId}
+					setIsEpisodesPreviewAvailable={setIsEpisodesPreviewAvailable}
+				/>
+			)}
+			{tvShowId && (
+				<EpisodesPreview
+					tvShowId={tvShowId}
+					open={isEpisodesPreviewAvailable}
+					onClose={() => setIsEpisodesPreviewAvailable(false)}
+				/>
+			)}
+		</>
+	);
 };
