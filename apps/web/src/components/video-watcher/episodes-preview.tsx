@@ -15,12 +15,14 @@ import TvSeasonDetails from "../shared/tvseason-details";
 
 interface EpisodesPreviewProps {
 	tvShowId: string;
+	episodeId: string;
 	open: boolean;
 	onClose: () => void;
 }
 
 export default function EpisodesPreview({
 	tvShowId,
+	episodeId,
 	open,
 	onClose,
 }: EpisodesPreviewProps) {
@@ -70,9 +72,10 @@ export default function EpisodesPreview({
 							))}
 						</TabList>
 						{tvShow.seasons.map((season) => (
-							<TabContent key={season.id} value={season.id}>
+							<TabContent key={season.id} value={season.id} className="px-4">
 								{activeSeasonId && (
 									<TvSeasonDetails
+										currentVideoId={episodeId}
 										seasonId={activeSeasonId}
 										tvShowId={tvShowId}
 										isEpisodePreview={true}

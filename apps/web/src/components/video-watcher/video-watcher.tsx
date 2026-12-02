@@ -46,6 +46,7 @@ export const VideoWatcher = ({ id }: { id: string }) => {
 			)}
 			{tvShowId && (
 				<EpisodesPreview
+					episodeId={stream.id}
 					tvShowId={tvShowId}
 					open={isEpisodesPreviewAvailable}
 					onClose={() => setIsEpisodesPreviewAvailable(false)}

@@ -13,10 +13,12 @@ import { getColorToken } from "@/utils/get-color-token";
 import { EpisodeVideoUpload } from "../tvshow-details/episode-video-upload";
 
 export default function TvSeasonDetails({
+	currentVideoId,
 	seasonId,
 	tvShowId,
 	isEpisodePreview,
 }: {
+	currentVideoId?: string;
 	seasonId: string;
 	tvShowId: string;
 	isEpisodePreview?: boolean;
@@ -49,6 +51,7 @@ export default function TvSeasonDetails({
 						episode={episode}
 						idx={idx}
 						isEpisodePreview={isEpisodePreview}
+						currentVideoId={currentVideoId}
 					/>
 				))}
 			</div>
@@ -61,12 +64,14 @@ export function TvEpisode({
 	seasonId,
 	episode,
 	idx,
+	currentVideoId,
 	isEpisodePreview = false,
 }: {
 	tvShowId: string;
 	seasonId: string;
 	episode: Episode;
 	idx: number;
+	currentVideoId?: string;
 	isEpisodePreview?: boolean;
 }) {
 	const isImageAvailable =
@@ -75,6 +80,7 @@ export function TvEpisode({
 	const [isUploadDialogVisible, setIsUploadDialogVisible] = useState(false);
 	const router = useRouter();
 	const deleteMutation = useDeleteVideoDelete(seasonId);
+	const isPlaying = currentVideoId === episode.id;
 
 	const handleDelete = async () => {
 		if (confirm("Are you sure?")) {
@@ -89,8 +95,16 @@ export function TvEpisode({
 	return (
 		<>
 			<Card>
-				<CardContent className="flex flex-col md:flex-row md:items-center gap-6 py-4">
-					<div className="w-full md:w-64 shrink-0">
+				<CardContent
+					className={`flex flex-col md:flex-row md:items-center gap-6 py-4 ${isPlaying && "border border-primary shadow-[inset_3px_0_0_var(--primary)]"}`}
+				>
+					<button
+						type="button"
+						className="w-full md:w-64 shrink-0 cursor-pointer"
+						onClick={() =>
+							router.push(APP_ROUTES.EPISODE_WATCH(episode.id, tvShowId))
+						}
+					>
 						{!isImageAvailable && (
 							<div
 								className="relative aspect-video w-full border border-border-subtle rounded-sm overflow-hidden bg-background"
@@ -113,7 +127,7 @@ export function TvEpisode({
 								/>
 							</div>
 						)}
-					</div>
+					</button>
 					<div className="flex flex-col gap-1 flex-1 min-w-0">
 						<h1 className="font-serif text-2xl truncate">
 							EP {idx + 1} - {episode.title}
@@ -136,7 +150,7 @@ export function TvEpisode({
 						)}
 						{episode.status !== "draft" && episode.status !== "queued" && (
 							<Button
-								className={`${isEpisodePreview ? "px-2 text-sm" : ""}`}
+								className={`${isEpisodePreview ? "px-2 text-sm hidden md:block" : ""}`}
 								iconName="play"
 								onClick={() =>
 									router.push(APP_ROUTES.EPISODE_WATCH(episode.id, tvShowId))
