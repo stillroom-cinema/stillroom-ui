@@ -5,7 +5,6 @@ import {
 	PageHeaderActions,
 } from "@workspace/ui/blocks/page-header/page-header";
 import { Button } from "@workspace/ui/components/button";
-import { Play } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -73,6 +72,7 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 	}
 
 	const isVideoNotUploaded = video.status === "draft";
+	const isResume = stream && stream?.progress_seconds > 0;
 	const durationText = stream?.duration_seconds
 		? `${Math.round(stream.duration_seconds / 60)} MIN`
 		: null;
@@ -157,12 +157,8 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 						{isVideoNotUploaded ? (
 							<VideoUpload id={id} />
 						) : (
-							<Button
-								onClick={handleWatch}
-								className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-7 py-3.5 h-auto text-sm sm:text-base rounded-md inline-flex items-center gap-2.5 cursor-pointer shadow-sm"
-							>
-								<Play className="w-4 h-4 fill-none stroke-[2.5]" />
-								<span>Watch Film</span>
+							<Button onClick={handleWatch} iconName="play">
+								<span>{isResume ? "Resume" : "Watch"}</span>
 							</Button>
 						)}
 					</div>
