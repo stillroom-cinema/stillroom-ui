@@ -1,6 +1,9 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import { PageHeader } from "@workspace/ui/blocks/page-header/page-header";
+import {
+	PageHeader,
+	PageHeaderActions,
+} from "@workspace/ui/blocks/page-header/page-header";
 import { Button } from "@workspace/ui/components/button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -29,7 +32,7 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 		router.push(APP_ROUTES.VIDEO_WATCH(id));
 	};
 
-	const _handleDelete = async () => {
+	const handleDelete = async () => {
 		if (confirm("Are you sure?")) {
 			try {
 				await deleteMutation.mutateAsync(id);
@@ -90,14 +93,14 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 				onClick={() => router.push(APP_ROUTES.HOME)}
 				isBackRequired
 			>
-				{/*<PageHeaderActions
+				<PageHeaderActions
 					variant="destructive"
 					icon="trash"
 					onClick={handleDelete}
 					loading={deleteMutation.isPending}
 				>
 					Delete
-				</PageHeaderActions>*/}
+				</PageHeaderActions>
 			</PageHeader>
 
 			{/* Main Hero Backdrop & Content */}
