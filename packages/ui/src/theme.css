@@ -154,3 +154,23 @@
 	--color-border-default: var(--border);
 	--color-border-focus: var(--ring);
 }
+
+/* Custom styling for seekbar */
+.video-slider::-webkit-slider-thumb {
+	appearance: none;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--primary);
+	cursor: pointer;
+	border: none;
+}
+
+.video-slider::-moz-range-thumb {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--primary);
+	cursor: pointer;
+	border: none;
+}
