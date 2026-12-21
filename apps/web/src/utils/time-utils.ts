@@ -25,3 +25,10 @@ export function formatDuration(seconds?: number): string {
 	}
 	return `${mins}m`;
 }
+
+export function getTimeDiff(total: number, cur: number): string {
+	const diff = total - cur;
+	const result = fmt(diff);
+
+	return result;
+}

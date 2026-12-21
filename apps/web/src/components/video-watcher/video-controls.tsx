@@ -21,7 +21,7 @@ import {
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import useKeyboardShortcuts from "@/hooks/use-keyboard-shortcuts";
 import type { VideoState } from "@/types/video";
-import { fmt } from "@/utils/time-utils";
+import { fmt, getTimeDiff } from "@/utils/time-utils";
 import { formatQualityLabel } from "@/utils/video-utils";
 
 interface VideoControlsProps {
@@ -190,12 +190,19 @@ export const VideoControls = ({
 							max={video.duration || 0}
 							value={video.time}
 							onChange={updateTimeStamp}
-							className="w-full h-1.5 group-hover/slider:h-2 rounded-full appearance-none cursor-pointer bg-white/25 accent-primary transition-all focus:outline-none"
+							style={{
+								background: `linear-gradient(to right, var(--primary) 0%, var(--primary) ${
+									video.duration ? (video.time / video.duration) * 100 : 0
+								}%, var(--secondary) ${
+									video.duration ? (video.time / video.duration) * 100 : 0
+								}%, var(--secondary) 100%)`,
+							}}
+							className="video-slider w-full h-1.5 group-hover/slider:h-2 rounded-full appearance-none cursor-pointer transition-all focus:outline-none"
 						/>
 					</div>
 
 					<span className="text-xs font-mono font-medium text-white/70 select-none min-w-10">
-						{fmt(video.duration)}
+						-{getTimeDiff(video.duration, video.time)}
 					</span>
 				</div>
 
