@@ -11,7 +11,7 @@ import {
 	PageHeaderActions,
 } from "@workspace/ui/blocks/page-header/page-header";
 import Link from "next/link";
-import { SignInForm } from "@/components/sigin/sign-in-form";
+import { SignInForm } from "@/components/signin/sign-in-form";
 import { APP_ROUTES } from "@/constants/routes";
 
 export default function Home() {
@@ -34,7 +34,7 @@ export default function Home() {
 						</CardContent>
 						<CardFooter className="flex-col gap-3">
 							<p className="text-center text-sm text-muted-foreground">
-								Already have an account?{" "}
+								Don't have an account?{" "}
 								<Link
 									href={APP_ROUTES.SIGNUP}
 									className="text-primary underline hover:text-primary/80"

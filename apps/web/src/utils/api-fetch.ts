@@ -14,7 +14,7 @@ export default async function apiFetch<T>(
 	endpoint: string,
 	body?: unknown,
 ): Promise<ApiResponse<T>> {
-	const cookie = (await cookies()).get("token");
+	const cookie = (await cookies()).get("access_token");
 	const accessToken = cookie?.value;
 	const BASE_URL = API_BASE_URL;
 	const url = `${BASE_URL}${endpoint}`;
