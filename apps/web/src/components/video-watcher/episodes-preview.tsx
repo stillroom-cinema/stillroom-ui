@@ -45,8 +45,8 @@ export default function EpisodesPreview({
 		<Modal
 			open={open}
 			onClose={onClose}
-			size="xl"
-			className="max-w-3xl max-h-[85vh] overflow-y-auto"
+			size="full"
+			className="overflow-y-auto bg-background/85 backdrop-blur-sm text-foreground"
 		>
 			{/* TV show Description*/}
 			<TvShowDescription
@@ -59,20 +59,25 @@ export default function EpisodesPreview({
 					<Tabs
 						value={activeSeasonId ?? ""}
 						onValueChange={setSelectedSeasonId}
+						className="flex flex-row items-start"
 					>
-						<TabList className="w-full">
+						<TabList className="w-52 shrink-0 flex-col items-stretch gap-1 rounded-none border-0 border-r border-border-subtle bg-transparent p-4">
 							{tvShow.seasons.map((season) => (
 								<TabsTrigger
 									key={season.id}
 									value={season.id}
-									className="w-full"
+									className="w-full text-left"
 								>
 									{season.name}
 								</TabsTrigger>
 							))}
 						</TabList>
 						{tvShow.seasons.map((season) => (
-							<TabContent key={season.id} value={season.id} className="px-4">
+							<TabContent
+								key={season.id}
+								value={season.id}
+								className="min-w-0 flex-1 px-4"
+							>
 								{activeSeasonId && (
 									<TvSeasonDetails
 										currentVideoId={episodeId}

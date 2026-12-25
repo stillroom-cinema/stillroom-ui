@@ -53,7 +53,7 @@ export default function SeekBar({
 
 	return (
 		<div className="flex items-center gap-3 w-full">
-			<span className="text-xs font-mono font-medium text-white/90 select-none min-w-10 text-right">
+			<span className="text-sm font-sans font-bold text-primary-text min-w-10 text-right">
 				{fmt(displayTime)}
 			</span>
 
@@ -90,7 +90,7 @@ export default function SeekBar({
 				</div>
 			</div>
 
-			<span className="text-xs font-mono font-medium text-white/70 select-none min-w-10">
+			<span className="text-sm font-sans font-bold text-primary-text select-none min-w-10">
 				-{getTimeDiff(duration, displayTime)}
 			</span>
 		</div>

@@ -1,18 +1,20 @@
+"use client";
+import { Button } from "@workspace/ui/components/button";
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
-import { APP_ROUTES } from "@/constants/routes";
+import { useRouter } from "next/navigation";
 
 interface VideoNavbarProps {
 	title: string;
-	videoId: string;
 }
 
-export default function VideoNavbar({ title, videoId }: VideoNavbarProps) {
+export default function VideoNavbar({ title }: VideoNavbarProps) {
+	const router = useRouter();
+
 	return (
-		<div className="pt-10 w-full px-6 h-40 z-20 flex items-start gap-4 bg-linear-to-b from-black to-transparent">
-			<Link href={APP_ROUTES.VIDEO_DETAILS(videoId)}>
+		<div className="pt-5 w-full px-6 z-20 flex items-center gap-4 bg-linear-to-b from-black to-transparent">
+			<Button onClick={() => router.back()} variant="link" className="px-0">
 				<ArrowLeft className="h-8 w-8" />
-			</Link>
+			</Button>
 			<h1 className="text-2xl font-semibold">{title}</h1>
 		</div>
 	);
