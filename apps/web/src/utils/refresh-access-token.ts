@@ -27,7 +27,6 @@ export async function refreshAccessToken(): Promise<AuthTokens | null> {
 			if (!res.ok) {
 				try {
 					cookieStore.delete(ACCESS_TOKEN_COOKIE);
-					cookieStore.delete(REFRESH_TOKEN_COOKIE);
 				} catch {
 					// Cannot mutate cookies during Server Component renders
 				}

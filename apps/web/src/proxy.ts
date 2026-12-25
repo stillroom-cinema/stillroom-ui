@@ -28,7 +28,6 @@ export async function proxy(request: NextRequest) {
 		if (!res.ok) {
 			const response = NextResponse.next();
 			response.cookies.delete(ACCESS_TOKEN_COOKIE);
-			response.cookies.delete(REFRESH_TOKEN_COOKIE);
 			return response;
 		}
 
