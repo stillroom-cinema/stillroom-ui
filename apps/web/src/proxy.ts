@@ -28,6 +28,9 @@ export async function proxy(request: NextRequest) {
 		if (!res.ok) {
 			const response = NextResponse.next();
 			response.cookies.delete(ACCESS_TOKEN_COOKIE);
+			if (res.status === 401 || res.status === 403) {
+				response.cookies.delete(REFRESH_TOKEN_COOKIE);
+			}
 			return response;
 		}
 

@@ -7,7 +7,7 @@ type Method = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 
 export type ApiResponse<T> =
 	| { ok: true; data: T }
-	| { ok: false; error: ApiError };
+	| { ok: false; error: ApiError; status?: number };
 
 export default async function apiFetch<T>(
 	method: Method,
@@ -33,7 +33,7 @@ export default async function apiFetch<T>(
 			status: "Error",
 			error: res.statusText || "Request failed",
 		}));
-		return { ok: false, error: errorData };
+		return { ok: false, error: errorData, status: res.status };
 	}
 
 	if (res.status === 204 || res.status === 205) {

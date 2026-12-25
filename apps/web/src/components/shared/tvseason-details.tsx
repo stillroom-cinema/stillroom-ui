@@ -2,6 +2,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@workspace/ui/blocks/card/card";
 import { Button } from "@workspace/ui/components/button";
+import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -23,9 +24,17 @@ export default function TvSeasonDetails({
 	tvShowId: string;
 	isEpisodePreview?: boolean;
 }) {
-	const { data: tvSeason } = useQuery(
+	const { data: tvSeason, isPending } = useQuery(
 		tvShowsQueryOptions.getTvSeason(seasonId),
 	);
+
+	if (isPending) {
+		return (
+			<div className="flex items-center justify-center py-12">
+				<Loader2 className="animate-spin w-8 h-8" />
+			</div>
+		);
+	}
 
 	if (!tvSeason) {
 		return (

@@ -8,6 +8,7 @@ import {
 	Tabs,
 	TabsTrigger,
 } from "@workspace/ui/components/tabs";
+import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import { tvShowsQueryOptions } from "@/constants/query-options";
 import TvShowDescription from "../shared/tv-show-description";
@@ -26,20 +27,14 @@ export default function EpisodesPreview({
 	open,
 	onClose,
 }: EpisodesPreviewProps) {
-	const { data: tvShow } = useQuery(tvShowsQueryOptions.getTvShow(tvShowId));
+	const { data: tvShow, isPending } = useQuery(
+		tvShowsQueryOptions.getTvShow(tvShowId),
+	);
 	const isSeasonAvailable = tvShow && tvShow.seasons.length >= 1;
 	const [selectedSeasonId, setSelectedSeasonId] = useState<
 		string | undefined
 	>();
 	const activeSeasonId = selectedSeasonId ?? tvShow?.seasons[0]?.id;
-
-	if (!tvShow) {
-		return (
-			<div className="w-40 h-40 bg-surface">
-				<h1>Tv show not available</h1>
-			</div>
-		);
-	}
 
 	return (
 		<Modal
@@ -48,51 +43,63 @@ export default function EpisodesPreview({
 			size="full"
 			className="overflow-y-auto bg-background/85 backdrop-blur-sm text-foreground"
 		>
-			{/* TV show Description*/}
-			<TvShowDescription
-				tvShow={tvShow}
-				isSeasonAvailable={Boolean(isSeasonAvailable)}
-				isEpisodePreviewer={true}
-			/>
-			<div>
-				{tvShow.seasons.length > 0 ? (
-					<Tabs
-						value={activeSeasonId ?? ""}
-						onValueChange={setSelectedSeasonId}
-						className="flex flex-row items-start"
-					>
-						<TabList className="w-52 shrink-0 flex-col items-stretch gap-1 rounded-none border-0 border-r border-border-subtle bg-transparent p-4">
-							{tvShow.seasons.map((season) => (
-								<TabsTrigger
-									key={season.id}
-									value={season.id}
-									className="w-full text-left"
-								>
-									{season.name}
-								</TabsTrigger>
-							))}
-						</TabList>
-						{tvShow.seasons.map((season) => (
-							<TabContent
-								key={season.id}
-								value={season.id}
-								className="min-w-0 flex-1 px-4"
+			{isPending ? (
+				<div className="flex h-full items-center justify-center">
+					<Loader2 className="animate-spin w-10 h-10" />
+				</div>
+			) : !tvShow ? (
+				<div className="flex h-full items-center justify-center">
+					<h1>Tv show not available</h1>
+				</div>
+			) : (
+				<>
+					{/* TV show Description*/}
+					<TvShowDescription
+						tvShow={tvShow}
+						isSeasonAvailable={Boolean(isSeasonAvailable)}
+						isEpisodePreviewer={true}
+					/>
+					<div>
+						{tvShow.seasons.length > 0 ? (
+							<Tabs
+								value={activeSeasonId ?? ""}
+								onValueChange={setSelectedSeasonId}
+								className="flex flex-col md:flex-row md:items-start"
 							>
-								{activeSeasonId && (
-									<TvSeasonDetails
-										currentVideoId={episodeId}
-										seasonId={activeSeasonId}
-										tvShowId={tvShowId}
-										isEpisodePreview={true}
-									/>
-								)}
-							</TabContent>
-						))}
-					</Tabs>
-				) : (
-					<h1>No Seasons available yet</h1>
-				)}
-			</div>
+								<TabList className="w-full flex-row overflow-x-auto gap-1 rounded-none border-0 border-b border-border-subtle bg-transparent p-2 md:w-52 md:shrink-0 md:flex-col md:items-stretch md:overflow-x-visible md:border-b-0 md:border-r md:p-4">
+									{tvShow.seasons.map((season) => (
+										<TabsTrigger
+											key={season.id}
+											value={season.id}
+											className="w-full text-center whitespace-nowrap md:text-left"
+										>
+											{season.name}
+										</TabsTrigger>
+									))}
+								</TabList>
+								{tvShow.seasons.map((season) => (
+									<TabContent
+										key={season.id}
+										value={season.id}
+										className="w-full min-w-0 px-4 md:flex-1"
+									>
+										{activeSeasonId && (
+											<TvSeasonDetails
+												currentVideoId={episodeId}
+												seasonId={activeSeasonId}
+												tvShowId={tvShowId}
+												isEpisodePreview={true}
+											/>
+										)}
+									</TabContent>
+								))}
+							</Tabs>
+						) : (
+							<h1>No Seasons available yet</h1>
+						)}
+					</div>
+				</>
+			)}
 		</Modal>
 	);
 }

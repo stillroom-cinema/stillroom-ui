@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@workspace/ui/components/button";
 import { VideoPlayer } from "@workspace/video-player/components/video-player/video-player";
+import { useIsSmallScreen } from "@/hooks/use-is-small-screen";
 import { useUpdateProgress } from "@/hooks/use-update-progress";
 import type { VideoStream } from "@/types/videos";
 import VideoNavbar from "./video-navbar";
@@ -18,6 +19,7 @@ export default function VideoPlayerComponent({
 }: VideoPlayerComponentProps) {
 	const { mutate } = useUpdateProgress(stream.id);
 	const isTvShow = stream.video_type === "tv" && tvShowId != null;
+	const isSmallScreen = useIsSmallScreen();
 
 	return (
 		<VideoPlayer
@@ -34,7 +36,7 @@ export default function VideoPlayerComponent({
 						iconName="arrow-up"
 						onClick={() => setIsEpisodesPreviewAvailable(true)}
 					>
-						Episodes
+						{isSmallScreen ? undefined : "Episodes"}
 					</Button>
 				) : null
 			}
