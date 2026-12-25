@@ -1,4 +1,5 @@
 import {
+	type ReactNode,
 	type SyntheticEvent,
 	useCallback,
 	useEffect,
@@ -10,19 +11,19 @@ import type { VideoStream } from "../../types/video";
 import VideoControls from "../video-controls/video-controls";
 
 interface VideoPlayerProps {
-	tvShowId: string | null;
-	setIsEpisodesPreviewAvailable: (val: boolean) => void;
 	stream: VideoStream;
 	onProgress?: (progressSeconds: number) => void;
 	progressIntervalSeconds?: number;
+	topSlot?: ReactNode;
+	bottomCenterSlot?: ReactNode;
 }
 
 export function VideoPlayer({
-	tvShowId,
-	setIsEpisodesPreviewAvailable,
 	stream,
 	onProgress,
 	progressIntervalSeconds,
+	topSlot,
+	bottomCenterSlot,
 }: VideoPlayerProps) {
 	const {
 		videoRef,
@@ -185,9 +186,9 @@ export function VideoPlayer({
 				toggleMute={toggleMute}
 				toggleFullScreen={toggleFullScreen}
 				showControls={showControls}
-				isTvShow={stream.video_type === "tv" && tvShowId !== null}
-				setIsEpisodesPreviewAvailable={setIsEpisodesPreviewAvailable}
 				isLoading={isLoading}
+				topSlot={topSlot}
+				bottomCenterSlot={bottomCenterSlot}
 			/>
 		</div>
 	);

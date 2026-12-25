@@ -1,9 +1,9 @@
 "use client";
+import { Button } from "@workspace/ui/components/button";
 import { VideoPlayer } from "@workspace/video-player/components/video-player/video-player";
 import { useUpdateProgress } from "@/hooks/use-update-progress";
 import type { VideoStream } from "@/types/videos";
-
-// import VideoNavbar from "./video-navbar";
+import VideoNavbar from "./video-navbar";
 
 type VideoPlayerComponentProps = {
 	tvShowId: string | null;
@@ -17,16 +17,27 @@ export default function VideoPlayerComponent({
 	stream,
 }: VideoPlayerComponentProps) {
 	const { mutate } = useUpdateProgress(stream.id);
+	const isTvShow = stream.video_type === "tv" && tvShowId != null;
 
 	return (
 		<VideoPlayer
-			setIsEpisodesPreviewAvailable={setIsEpisodesPreviewAvailable}
 			stream={stream}
-			tvShowId={tvShowId}
 			onProgress={(progressSeconds) =>
 				mutate({ progress_seconds: progressSeconds })
 			}
 			progressIntervalSeconds={20}
+			topSlot={<VideoNavbar title={stream.title} videoId={stream.id} />}
+			bottomCenterSlot={
+				isTvShow ? (
+					<Button
+						variant="outline"
+						iconName="arrow-up"
+						onClick={() => setIsEpisodesPreviewAvailable(true)}
+					>
+						Episodes
+					</Button>
+				) : null
+			}
 		/>
 	);
 }
