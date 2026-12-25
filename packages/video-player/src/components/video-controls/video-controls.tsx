@@ -14,7 +14,7 @@ interface VideoControlsProps {
 	togglePlay: () => void;
 	seekForwardOrBackward: (isFoward?: boolean, isArrowKey?: boolean) => void;
 	video: VideoState;
-	updateTimeStamp: (e: ChangeEvent<HTMLInputElement>) => void;
+	updateTimeStamp: (time: number) => void;
 	updateVideoLevel: (e: ChangeEvent<HTMLSelectElement>) => void;
 	updateAudioTrack: (e: ChangeEvent<HTMLSelectElement>) => void;
 	updateSpeed: (e: ChangeEvent<HTMLSelectElement>) => void;

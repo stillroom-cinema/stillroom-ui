@@ -5,8 +5,7 @@ import { Check } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import useAddEpisode from "@/hooks/use-add-episode";
 import useVideoCreate from "@/hooks/use-video-create";
-import type { CreateVideo } from "@/types/video";
-import type { Genre } from "@/types/videos";
+import type { CreateVideo, Genre } from "@/types/videos";
 
 interface CreateVideoFormProps {
 	genres: Genre[] | undefined;

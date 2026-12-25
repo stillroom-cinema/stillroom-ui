@@ -1,6 +1,6 @@
 import { API_ROUTES } from "@/constants/api-routes";
-import type { CreateVideo } from "@/types/video";
 import type {
+	CreateVideo,
 	MultiPartComplete,
 	MultiPartCompleteRes,
 	UpdateVideoProgress,

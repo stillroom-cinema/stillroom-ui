@@ -1,4 +1,4 @@
-import type { CreateVideo } from "./video";
+import type { CreateVideo } from "./videos";
 
 export interface TvShow {
 	id: string;

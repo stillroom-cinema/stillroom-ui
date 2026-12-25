@@ -204,9 +204,10 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 	}, [video]);
 
 	const updateTimeStamp = useCallback(
-		(e: ChangeEvent<HTMLInputElement>) => {
+		(time: number) => {
 			if (!video) return;
-			video.currentTime = Number(e.target.value);
+			video.currentTime = time;
+			setVideoState((prev) => ({ ...prev, time }));
 		},
 		[video],
 	);

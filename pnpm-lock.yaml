@@ -72,9 +72,6 @@ importers:
       '@workspace/video-player':
         specifier: workspace:*
         version: link:../../packages/video-player
-      hls.js:
-        specifier: ^1.7.4
-        version: 1.7.4
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.2.8(react@19.2.8))(react@19.2.8)

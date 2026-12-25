@@ -166,9 +166,10 @@ export function VideoPlayer({
 				ref={videoRef}
 				onPlay={() => updateVideoState({ isPlaying: true })}
 				onPause={() => updateVideoState({ isPlaying: false })}
-				onTimeUpdate={(e) =>
-					updateVideoState({ time: e.currentTarget.currentTime })
-				}
+				onTimeUpdate={(e) => {
+					if (e.currentTarget.seeking) return;
+					updateVideoState({ time: e.currentTarget.currentTime });
+				}}
 				onLoadedMetadata={(e) => handleMetadataLoad(e)}
 				className="w-full h-full object-contain"
 				onClick={togglePlay}
