@@ -1,4 +1,3 @@
-"use client";
 import { Button } from "@workspace/ui/components/button";
 import {
 	Check,
@@ -19,10 +18,13 @@ import {
 	VolumeX,
 } from "lucide-react";
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
-import useKeyboardShortcuts from "@/hooks/use-keyboard-shortcuts";
-import type { VideoState } from "@/types/video";
-import { fmt, getTimeDiff } from "@/utils/time-utils";
-import { formatQualityLabel } from "@/utils/video-utils";
+import useKeyboardShortcuts from "../../hooks/use-keyboard-shortcuts";
+import type { VideoState } from "../../types/video";
+import {
+	fmt,
+	formatQualityLabel,
+	getTimeDiff,
+} from "../../utils/video-control-utils";
 
 interface VideoControlsProps {
 	togglePlay: () => void;
@@ -41,7 +43,7 @@ interface VideoControlsProps {
 	showControls?: boolean;
 }
 
-export const VideoControls = ({
+export default function VideoControls({
 	togglePlay,
 	seekForwardOrBackward,
 	video,
@@ -56,7 +58,7 @@ export const VideoControls = ({
 	isTvShow,
 	setIsEpisodesPreviewAvailable,
 	showControls = true,
-}: VideoControlsProps) => {
+}: VideoControlsProps) {
 	const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 	const [activeSubMenu, setActiveSubMenu] = useState<
 		"main" | "quality" | "audio" | "speed"
@@ -498,4 +500,4 @@ export const VideoControls = ({
 			</div>
 		</div>
 	);
-};
+}

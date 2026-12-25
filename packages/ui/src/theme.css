@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "./";
+@source "../../video-player/src";
 
 @custom-variant dark (&:is(.dark *));
 

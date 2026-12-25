@@ -1,9 +1,10 @@
 {
-	"extends": "@repo/typescript-config/nextjs.json",
+	"extends": "@workspace/typescript-config/nextjs.json",
 	"compilerOptions": {
 		"paths": {
 			"@/*": ["./src/*"],
-			"@workspace/ui/*": ["../../packages/ui/src/*"]
+			"@workspace/ui/*": ["../../packages/ui/src/*"],
+			"@workspace/video-player/*": ["../../packages/video-player/src/*"]
 		},
 		"plugins": [
 			{

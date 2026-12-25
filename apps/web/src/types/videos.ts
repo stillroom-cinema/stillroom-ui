@@ -15,6 +15,8 @@ export interface Video {
 	status: string;
 }
 
+type VideoType = "tv" | "movie";
+
 export interface VideoStream {
 	id: string;
 	title: string;
@@ -23,7 +25,7 @@ export interface VideoStream {
 	stream_url: string;
 	thumbnail_url: string;
 	progress_seconds: number;
-	video_type: string;
+	video_type: VideoType;
 }
 
 export interface VideoUploadInitiateReq {

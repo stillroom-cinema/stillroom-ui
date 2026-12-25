@@ -1,0 +1,19 @@
+{
+	"name": "@workspace/video-player",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./*": "./src/*"
+	},
+	"scripts": {
+		"lint": "pnpm biome check",
+		"check-types": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@workspace/ui": "workspace:*",
+		"hls.js": "^1.7.4"
+	},
+	"devDependencies": {
+		"@workspace/typescript-config": "workspace:*"
+	}
+}
