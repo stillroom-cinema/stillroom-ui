@@ -19,7 +19,9 @@ export async function proxy(request: NextRequest) {
 	const meta = {
 		method: request.method,
 		path: request.nextUrl.pathname,
-		isPrefetch: request.headers.get("next-router-prefetch") === "1" || request.headers.get("purpose") === "prefetch",
+		isPrefetch:
+			request.headers.get("next-router-prefetch") === "1" ||
+			request.headers.get("purpose") === "prefetch",
 		isRsc: request.headers.has("rsc"),
 		isServerAction: request.headers.has("next-action"),
 		hasAccess: Boolean(accessToken),
@@ -68,14 +70,18 @@ export async function proxy(request: NextRequest) {
 	});
 
 	// Persist rotated cookies in the browser
-	response.cookies.set(ACCESS_TOKEN_COOKIE, tokens.access_token, {
+	const cookieOptions = {
+		httpOnly: true,
 		path: "/",
-		sameSite: "lax",
-	});
-	response.cookies.set(REFRESH_TOKEN_COOKIE, tokens.refresh_token, {
-		path: "/",
-		sameSite: "lax",
-	});
+		sameSite: "lax" as const,
+		maxAge: 60 * 60 * 24 * 7,
+	};
+	response.cookies.set(ACCESS_TOKEN_COOKIE, tokens.access_token, cookieOptions);
+	response.cookies.set(
+		REFRESH_TOKEN_COOKIE,
+		tokens.refresh_token,
+		cookieOptions,
+	);
 
 	return response;
 }

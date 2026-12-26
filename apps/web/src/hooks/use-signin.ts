@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { APP_ROUTES } from "@/constants/routes";
 import { signInApi } from "@/services/signin";
 import type { SignIn, SignInPayload } from "@/types/signin";
+import { setAuthCookies } from "@/utils/auth-cookies";
 
 export const useSignin = (): UseMutationResult<
 	SignIn,
@@ -12,9 +13,8 @@ export const useSignin = (): UseMutationResult<
 	const router = useRouter();
 	return useMutation({
 		mutationFn: signInApi.signIn,
-		onSuccess(data) {
-			cookieStore.set("access_token", data.access_token);
-			cookieStore.set("refresh_token", data.refresh_token);
+		async onSuccess(data) {
+			await setAuthCookies(data);
 			router.push(APP_ROUTES.HOME);
 		},
 		onError: (error) => {

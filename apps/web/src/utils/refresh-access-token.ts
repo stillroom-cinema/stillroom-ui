@@ -14,7 +14,10 @@ export function refreshAccessToken(
 	if (existing && existing.expiresAt > Date.now()) {
 		console.info("[auth-refresh] reused_inflight_or_grace", {
 			inGraceWindow: existing.expiresAt !== Infinity,
-			graceMsLeft: existing.expiresAt === Infinity ? null : existing.expiresAt - Date.now(),
+			graceMsLeft:
+				existing.expiresAt === Infinity
+					? null
+					: existing.expiresAt - Date.now(),
 		});
 		return existing.promise;
 	}
