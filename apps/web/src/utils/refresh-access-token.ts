@@ -1,7 +1,7 @@
 import { API_BASE_URL, API_ROUTES } from "@/constants/api-routes";
 import type { AuthTokens } from "@/types/signin";
 
-const REFRESH_REUSE_WINDOW_MS = 5_000;
+const REFRESH_REUSE_WINDOW_MS = 60_000;
 const inFlightRefreshes = new Map<
 	string,
 	{ promise: Promise<AuthTokens | null>; expiresAt: number }

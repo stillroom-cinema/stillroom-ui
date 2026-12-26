@@ -61,6 +61,22 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
+  apps/admin:
+    dependencies:
+      '@tanstack/react-query':
+        specifier: ^5.105.0
+        version: 5.105.0(@types/react@19.2.18)(react@19.2.8)
+      '@workspace/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      next-themes:
+        specifier: ^0.4.6
+        version: 0.4.6(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+    devDependencies:
+      '@workspace/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+
   apps/web:
     dependencies:
       '@tanstack/react-query':

@@ -5,8 +5,8 @@ import { QueryProvider } from "@/context/query-client-provider";
 import { ThemeProvider } from "../context/theme-provider";
 
 export const metadata: Metadata = {
-	title: "Video Player",
-	description: "This is a video player",
+	title: "Stillroom",
+	description: "Stillroom player",
 };
 
 const instrumentSerif = Instrument_Serif({

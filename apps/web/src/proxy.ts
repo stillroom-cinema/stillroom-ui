@@ -14,14 +14,18 @@ export async function proxy(request: NextRequest) {
 		return NextResponse.next();
 	}
 
+	if (
+		request.headers.get("next-router-prefetch") === "1" ||
+		request.headers.get("purpose") === "prefetch"
+	) {
+		return NextResponse.next();
+	}
+
 	const accessToken = request.cookies.get(ACCESS_TOKEN_COOKIE)?.value;
 	const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
 	const meta = {
 		method: request.method,
 		path: request.nextUrl.pathname,
-		isPrefetch:
-			request.headers.get("next-router-prefetch") === "1" ||
-			request.headers.get("purpose") === "prefetch",
 		isRsc: request.headers.has("rsc"),
 		isServerAction: request.headers.has("next-action"),
 		hasAccess: Boolean(accessToken),
