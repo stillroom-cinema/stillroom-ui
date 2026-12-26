@@ -1,18 +1,20 @@
 import type { ApiResponse } from "@/utils/api-fetch";
 import { isTokenError } from "@/utils/error";
-import { refreshAccessToken } from "@/utils/refresh-access-token";
-
-export { refreshAccessToken };
 
 export async function withTokenRefresh<T>(
-	request: (accessToken?: string) => Promise<ApiResponse<T>>,
+	request: () => Promise<ApiResponse<T>>,
 ): Promise<ApiResponse<T>> {
 	const res = await request();
-	if (!res.ok && isTokenError(res.error)) {
-		const tokens = await refreshAccessToken();
-		if (tokens) {
-			return request(tokens.access_token);
-		}
+	if (
+		typeof window !== "undefined" &&
+		!res.ok &&
+		res.status === 401 &&
+		isTokenError(res.error)
+	) {
+		// A fresh browser request passes through the proxy again with the latest
+		// cookies, including a token rotated by a concurrent request.
+		await new Promise((resolve) => setTimeout(resolve, 250));
+		return request();
 	}
 	return res;
 }

@@ -28,7 +28,13 @@ export default function VideoPlayerComponent({
 				mutate({ progress_seconds: progressSeconds })
 			}
 			progressIntervalSeconds={20}
-			topSlot={<VideoNavbar title={stream.title} />}
+			topSlot={
+				<VideoNavbar
+					title={stream.title}
+					tvShowId={tvShowId}
+					videoId={stream.id}
+				/>
+			}
 			bottomCenterSlot={
 				isTvShow ? (
 					<Button

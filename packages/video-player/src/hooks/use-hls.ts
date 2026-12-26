@@ -54,7 +54,6 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 			hls.attachMedia(video);
 
 			hls.on(Hls.Events.ERROR, (_, data) => {
-				console.warn("[HLS error]", data.type, data.details, data);
 				if (!data.fatal) return;
 
 				if (data.type === Hls.ErrorTypes.NETWORK_ERROR && networkRetries < 2) {
@@ -123,8 +122,7 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 					audioTracks: hls.audioTracks,
 				}));
 
-				video.play().catch((err) => {
-					console.warn("[HLS autoplay prevented]", err);
+				video.play().catch(() => {
 					setIsLoading(false);
 				});
 			});
