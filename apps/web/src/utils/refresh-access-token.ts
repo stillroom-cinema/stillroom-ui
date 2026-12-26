@@ -11,7 +11,17 @@ export function refreshAccessToken(
 	refreshToken: string,
 ): Promise<AuthTokens | null> {
 	const existing = inFlightRefreshes.get(refreshToken);
-	if (existing && existing.expiresAt > Date.now()) return existing.promise;
+	if (existing && existing.expiresAt > Date.now()) {
+		console.info("[auth-refresh] reused_inflight_or_grace", {
+			inGraceWindow: existing.expiresAt !== Infinity,
+			graceMsLeft: existing.expiresAt === Infinity ? null : existing.expiresAt - Date.now(),
+		});
+		return existing.promise;
+	}
+
+	console.info("[auth-refresh] calling_api_refresh", {
+		mapSize: inFlightRefreshes.size,
+	});
 
 	const promise = (async () => {
 		try {
@@ -22,9 +32,20 @@ export function refreshAccessToken(
 				cache: "no-store",
 			});
 
-			if (!res.ok) return null;
+			if (!res.ok) {
+				console.warn("[auth-refresh] api_refresh_failed", {
+					status: res.status,
+				});
+				return null;
+			}
+			console.info("[auth-refresh] api_refresh_ok", {
+				status: res.status,
+			});
 			return (await res.json()) as AuthTokens;
-		} catch {
+		} catch (err) {
+			console.error("[auth-refresh] api_refresh_error", {
+				message: err instanceof Error ? err.message : "unknown error",
+			});
 			return null;
 		}
 	})();

@@ -16,6 +16,15 @@ export async function proxy(request: NextRequest) {
 
 	const accessToken = request.cookies.get(ACCESS_TOKEN_COOKIE)?.value;
 	const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
+	const meta = {
+		method: request.method,
+		path: request.nextUrl.pathname,
+		isPrefetch: request.headers.get("next-router-prefetch") === "1" || request.headers.get("purpose") === "prefetch",
+		isRsc: request.headers.has("rsc"),
+		isServerAction: request.headers.has("next-action"),
+		hasAccess: Boolean(accessToken),
+		hasRefresh: Boolean(refreshToken),
+	};
 
 	if (!refreshToken) {
 		return NextResponse.next();
@@ -25,12 +34,28 @@ export async function proxy(request: NextRequest) {
 		return NextResponse.next();
 	}
 
+	const startMs = Date.now();
+	console.info("[auth-proxy] refreshing", {
+		...meta,
+		accessExpired: accessToken ? isJwtExpired(accessToken) : null,
+	});
+
 	const tokens = await refreshAccessToken(refreshToken);
 	if (!tokens) {
+		console.warn("[auth-proxy] refresh_failed", {
+			...meta,
+			durationMs: Date.now() - startMs,
+		});
 		// A concurrent request on another instance may have rotated this token.
 		// Do not delete cookies that its successful response can replace.
 		return NextResponse.next();
 	}
+
+	console.info("[auth-proxy] refresh_ok", {
+		...meta,
+		durationMs: Date.now() - startMs,
+		tokenRotated: tokens.refresh_token !== refreshToken,
+	});
 
 	// Update request cookies so Server Components see the new token during this render
 	request.cookies.set(ACCESS_TOKEN_COOKIE, tokens.access_token);
