@@ -43,10 +43,10 @@ export function useHls(url: string, startTime?: number, currentLevel?: number) {
 			hls = new Hls({
 				enableWorker: true,
 				lowLatencyMode: false,
-				backBufferLength: 40,
+				backBufferLength: 60,
 				maxBufferLength: 120,
-				maxMaxBufferLength: 300,
-				maxBufferSize: 50 * 1000 * 1000,
+				maxMaxBufferLength: 400,
+				maxBufferSize: 100 * 1000 * 1000,
 				startPosition:
 					startTimeRef.current && startTimeRef.current > 0
 						? startTimeRef.current
