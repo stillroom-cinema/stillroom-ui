@@ -1,10 +1,10 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { getQueryClient } from "@workspace/utils/utils/query-client";
 import TvShowDetails from "@/components/tvshow-details/tvshow-details";
 import {
 	genreQueryOptions,
 	tvShowsQueryOptions,
 } from "@/constants/query-options";
-import { getQueryClient } from "@/utils/query-client";
 
 export default async function TvShowDetail({
 	params,

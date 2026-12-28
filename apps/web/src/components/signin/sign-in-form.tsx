@@ -34,7 +34,12 @@ export const SignInForm = () => {
 			autoComplete="on"
 		>
 			<Input className="w-full" placeholder="Email" name="email" />
-			<Input className="w-full" placeholder="Password" name="password" />
+			<Input
+				className="w-full"
+				placeholder="Password"
+				type="password"
+				name="password"
+			/>
 			<Button
 				type="submit"
 				form="signin-form"

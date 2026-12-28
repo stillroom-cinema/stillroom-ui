@@ -1,7 +1,7 @@
+import { isJwtExpired } from "@workspace/utils/utils/jwt";
+import { refreshAccessToken } from "@workspace/utils/utils/refresh-access-token";
 import { type NextRequest, NextResponse } from "next/server";
 import { APP_ROUTES } from "@/constants/routes";
-import { isJwtExpired } from "@/utils/jwt";
-import { refreshAccessToken } from "@/utils/refresh-access-token";
 
 const ACCESS_TOKEN_COOKIE = "access_token";
 const REFRESH_TOKEN_COOKIE = "refresh_token";

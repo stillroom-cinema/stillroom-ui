@@ -1,7 +1,11 @@
 "use server";
 
 import { cookies } from "next/headers";
-import type { AuthTokens } from "@/types/signin";
+
+export interface AuthTokens {
+	access_token: string;
+	refresh_token: string;
+}
 
 const REFRESH_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 

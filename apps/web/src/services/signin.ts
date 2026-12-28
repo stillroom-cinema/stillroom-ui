@@ -1,5 +1,5 @@
+import apiFetch from "@workspace/utils/utils/api-fetch";
 import { API_ROUTES } from "@/constants/api-routes";
-import apiFetch from "@/utils/api-fetch";
 import type { SignIn, SignInPayload } from "../types/signin";
 
 export const signInApi = {

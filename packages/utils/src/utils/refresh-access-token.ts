@@ -1,6 +1,6 @@
-import { API_BASE_URL, API_ROUTES } from "@/constants/api-routes";
-import type { AuthTokens } from "@/types/signin";
+import type { AuthTokens } from "./auth-cookies";
 
+const AUTH_REFRESH_ENDPOINT = "/v1/auth/refresh";
 const REFRESH_REUSE_WINDOW_MS = 60_000;
 const inFlightRefreshes = new Map<
 	string,
@@ -28,12 +28,15 @@ export function refreshAccessToken(
 
 	const promise = (async () => {
 		try {
-			const res = await fetch(`${API_BASE_URL}${API_ROUTES.AUTH_REFRESH}`, {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ refresh_token: refreshToken }),
-				cache: "no-store",
-			});
+			const res = await fetch(
+				`${process.env.NEXT_PUBLIC_API_BASE_URL}${AUTH_REFRESH_ENDPOINT}`,
+				{
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ refresh_token: refreshToken }),
+					cache: "no-store",
+				},
+			);
 
 			if (!res.ok) {
 				console.warn("[auth-refresh] api_refresh_failed", {

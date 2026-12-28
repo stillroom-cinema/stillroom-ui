@@ -1,7 +1,10 @@
 "use server";
 import { cookies } from "next/headers";
-import { API_BASE_URL } from "@/constants/api-routes";
-import type { ApiError } from "@/types/error";
+
+export interface ApiError {
+	status: string;
+	error: string;
+}
 
 type Method = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 
@@ -13,10 +16,11 @@ export default async function apiFetch<T>(
 	method: Method,
 	endpoint: string,
 	body?: unknown,
+	accessTokenOverride?: string,
 ): Promise<ApiResponse<T>> {
 	const cookie = (await cookies()).get("access_token");
-	const accessToken = cookie?.value;
-	const BASE_URL = API_BASE_URL;
+	const accessToken = accessTokenOverride ?? cookie?.value;
+	const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 	const url = `${BASE_URL}${endpoint}`;
 
 	const res = await fetch(url, {

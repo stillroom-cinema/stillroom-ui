@@ -1,8 +1,8 @@
+import { QueryProvider } from "@workspace/utils/context/query-client-provider";
+import { ThemeProvider } from "@workspace/utils/context/theme-provider";
 import type { Metadata } from "next";
 import "@workspace/ui/theme.css";
 import { Instrument_Serif } from "next/font/google";
-import { QueryProvider } from "@/context/query-client-provider";
-import { ThemeProvider } from "../context/theme-provider";
 
 export const metadata: Metadata = {
 	title: "Stillroom",

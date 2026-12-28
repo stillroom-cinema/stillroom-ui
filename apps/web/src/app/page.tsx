@@ -1,10 +1,10 @@
 import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
+import { getQueryClient } from "@workspace/utils/utils/query-client";
 import VideoList from "@/components/home/video-list";
 import {
 	tvShowsQueryOptions,
 	videoQueryOptions,
 } from "@/constants/query-options";
-import { getQueryClient } from "@/utils/query-client";
 
 const Home = async () => {
 	const queryClient = getQueryClient();

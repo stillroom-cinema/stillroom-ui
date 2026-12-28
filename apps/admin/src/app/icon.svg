@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>stillroom</title>
+  <!-- Stillroom Charcoal Canvas -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#191815" stroke="#494236" stroke-width="2" />
+  <!-- Screening Room Frame -->
+  <rect x="12" y="17" width="40" height="30" rx="4" fill="#22201b" stroke="#d9a85f" stroke-width="2.5" />
+  <!-- Optically Centered Play Triangle -->
+  <path d="M27.5 24.5L40 32L27.5 39.5V24.5Z" fill="#d9a85f" />
+</svg>

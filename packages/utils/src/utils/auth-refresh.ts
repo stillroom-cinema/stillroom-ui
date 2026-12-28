@@ -1,5 +1,14 @@
-import type { ApiResponse } from "@/utils/api-fetch";
-import { isTokenError } from "@/utils/error";
+import type { ApiResponse } from "./api-fetch";
+
+function isTokenError(error: unknown): boolean {
+	if (!error || typeof error !== "object") return false;
+	const err = error as Record<string, unknown>;
+	const errorMsg = typeof err.error === "string" ? err.error : "";
+	return (
+		(err.status === "Error" && errorMsg.includes("invalid or expired token")) ||
+		errorMsg.includes("authorization header is required")
+	);
+}
 
 export async function withTokenRefresh<T>(
 	request: () => Promise<ApiResponse<T>>,

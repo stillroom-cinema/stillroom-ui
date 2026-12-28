@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
+import { getQueryClient } from "@workspace/utils/utils/query-client";
 import VideoDetails from "@/components/video-details/video-details";
 import { videoDetailsQueryOptions } from "@/constants/query-options";
-import { getQueryClient } from "@/utils/query-client";
 
 export default async function VideoDetail({
 	params,

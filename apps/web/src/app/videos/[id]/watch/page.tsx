@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
+import { getQueryClient } from "@workspace/utils/utils/query-client";
 import { VideoWatcher } from "@/components/video-watcher/video-watcher";
 import { videoStreamQueryOptions } from "@/constants/query-options";
-import { getQueryClient } from "@/utils/query-client";
 
 export default async function Watch({
 	params,

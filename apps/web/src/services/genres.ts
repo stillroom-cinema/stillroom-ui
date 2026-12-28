@@ -1,7 +1,7 @@
+import apiFetch from "@workspace/utils/utils/api-fetch";
+import { withTokenRefresh } from "@workspace/utils/utils/auth-refresh";
 import { API_ROUTES } from "@/constants/api-routes";
 import type { Genre } from "@/types/videos";
-import apiFetch from "@/utils/api-fetch";
-import { withTokenRefresh } from "@/utils/auth-refresh";
 
 export const genreQueryApi = {
 	getGenres: async () => {
