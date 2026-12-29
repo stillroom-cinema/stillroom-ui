@@ -6,12 +6,28 @@ import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { DynamicIcon } from "lucide-react/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { SIDEBAR_KEY } from "@/constants/local-storage-keys";
 import { sidebarItems } from "@/constants/sidebar-items";
 
 export default function SideBar() {
 	const pathname = usePathname();
 	const [isOpen, setIsOpen] = useState(true);
+
+	useEffect(() => {
+		const saved = localStorage.getItem(SIDEBAR_KEY);
+		if (saved !== null) {
+			setIsOpen(saved === "true");
+		}
+	}, []);
+
+	const handleClick = () => {
+		setIsOpen((prev) => {
+			const next = !prev;
+			localStorage.setItem(SIDEBAR_KEY, String(next));
+			return next;
+		});
+	};
 
 	return (
 		<aside
@@ -45,7 +61,7 @@ export default function SideBar() {
 							<span className="font-serif text-[22px] leading-none tracking-[-0.01em] text-foreground">
 								stillroom
 							</span>
-							<span className="inline-flex items-center rounded border border-primary/35 bg-primary/10 px-1.5 py-[3px] text-[9px] font-medium uppercase leading-none tracking-[0.18em] text-primary">
+							<span className="inline-flex items-center rounded border border-primary/35 bg-primary/10 px-1.5 py-0.75 text-[9px] font-medium uppercase leading-none tracking-[0.18em] text-primary">
 								Studio
 							</span>
 						</div>
@@ -54,7 +70,7 @@ export default function SideBar() {
 				<Button
 					variant="ghost"
 					className="h-8 w-8 shrink-0 rounded-md border border-border-subtle bg-transparent p-0 text-muted-foreground hover:bg-secondary hover:text-foreground"
-					onClick={() => setIsOpen((prev) => !prev)}
+					onClick={handleClick}
 					aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
 					title={isOpen ? "Collapse sidebar" : "Expand sidebar"}
 				>

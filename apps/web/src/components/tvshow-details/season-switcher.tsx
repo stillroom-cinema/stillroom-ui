@@ -1,23 +1,25 @@
 "use client";
 import { Select, SelectItem } from "@workspace/ui/components/select";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Season } from "@/types/tvshows";
 
 interface SeasonSwitcherProps {
 	seasons: Season[];
 	activeSeason: Season;
-	onSeasonChange: (season: Season) => void;
 }
 
 export default function SeasonSwitcher({
 	seasons,
 	activeSeason,
-	onSeasonChange,
 }: SeasonSwitcherProps) {
+	const router = useRouter();
+	const pathname = usePathname();
+	const searchParams = useSearchParams();
+
 	const handleValueChange = (seasonId: string) => {
-		const selected = seasons.find((season) => season.id === seasonId);
-		if (selected) {
-			onSeasonChange(selected);
-		}
+		const params = new URLSearchParams(searchParams.toString());
+		params.set("seasonId", seasonId);
+		router.replace(`${pathname}?${params.toString()}`, { scroll: false });
 	};
 
 	return (

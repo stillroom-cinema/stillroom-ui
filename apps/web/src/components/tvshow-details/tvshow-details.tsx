@@ -6,14 +6,13 @@ import {
 	PageHeaderActions,
 } from "@workspace/ui/blocks/page-header/page-header";
 import { Button } from "@workspace/ui/components/button";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import {
 	genreQueryOptions,
 	tvShowsQueryOptions,
 } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
-import type { Season } from "@/types/tvshows";
 import TvShowDescription from "../shared/tv-show-description";
 import TvSeasonDetails from "../shared/tvseason-details";
 import NewEpisodeDialog from "./new-episode-dialog";
@@ -27,10 +26,11 @@ export default function TvShowDetails({ id }: { id: string }) {
 		useState<boolean>(false);
 	const [isNewEpisodeDialogVisible, setIsNewEpisodeDialogVisible] =
 		useState(false);
+	const searchParams = useSearchParams();
+	const seasonId = searchParams.get("seasonId");
 	const isSeasonAvailable = tvShow && tvShow.seasons.length >= 1;
-	const [selectedSeason, setSelectedSeason] = useState<Season | null>(null);
 	const activeSeason =
-		tvShow?.seasons.find((season) => season.id === selectedSeason?.id) ??
+		tvShow?.seasons.find((season) => season.id === seasonId) ??
 		tvShow?.seasons[0] ??
 		null;
 	const router = useRouter();
@@ -68,7 +68,6 @@ export default function TvShowDetails({ id }: { id: string }) {
 						<SeasonSwitcher
 							seasons={tvShow.seasons}
 							activeSeason={activeSeason}
-							onSeasonChange={setSelectedSeason}
 						/>
 						<Button
 							iconName="plus"
