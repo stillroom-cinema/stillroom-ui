@@ -39,6 +39,12 @@
 	--destructive: #b85c4a;
 	--destructive-foreground: #fff4ec;
 
+	/* Status */
+	--success: #6f9e7a;
+	--success-foreground: #eaf4ec;
+	--info: #6e8fad;
+	--info-foreground: #ebf2f8;
+
 	/* Borders & Inputs */
 	--border: #494236;
 	--input: #494236;
@@ -65,6 +71,10 @@
 /* Keep dark mode consistent with Stillroom's identity */
 .dark {
 	color-scheme: dark;
+	--success: #6f9e7a;
+	--success-foreground: #eaf4ec;
+	--info: #6e8fad;
+	--info-foreground: #ebf2f8;
 }
 
 /* Tailwind CSS v4 Theme Mapping */
@@ -103,6 +113,11 @@
 
 	--color-destructive: var(--destructive);
 	--color-destructive-foreground: var(--destructive-foreground);
+
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
 
 	--color-border: var(--border);
 	--color-input: var(--input);

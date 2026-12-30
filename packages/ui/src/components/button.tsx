@@ -20,7 +20,10 @@ interface ButtonProps extends ComponentProps<"button"> {
 	iconName?: IconName;
 }
 
-export const buttonVariants: Record<Variant, ClassNameValue> = {
+const baseButtonClasses =
+	"inline-flex items-center justify-center rounded-md px-6 py-2 text-md font-medium transition-colors hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+
+const variantClasses: Record<Variant, ClassNameValue> = {
 	default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
 	destructive:
 		"bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm",
@@ -32,6 +35,16 @@ export const buttonVariants: Record<Variant, ClassNameValue> = {
 	link: "text-primary underline-offset-4 hover:underline",
 };
 
+export function buttonVariants({
+	variant = "default",
+	className,
+}: {
+	variant?: Variant;
+	className?: ClassNameValue;
+} = {}) {
+	return cn(baseButtonClasses, variantClasses[variant], className);
+}
+
 export const Button = ({
 	variant = "default",
 	className,
@@ -40,16 +53,10 @@ export const Button = ({
 	iconName,
 	...props
 }: ButtonProps) => {
-	const buttonClassName = buttonVariants[variant];
-
 	return (
 		<button
 			{...props}
-			className={cn(
-				"inline-flex items-center justify-center rounded-md px-6 py-2 text-md font-medium transition-colors hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
-				buttonClassName,
-				className,
-			)}
+			className={buttonVariants({ variant, className })}
 			disabled={loading}
 		>
 			{iconName && (

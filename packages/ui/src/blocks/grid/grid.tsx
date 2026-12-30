@@ -1,7 +1,10 @@
+"use client";
+
 import { cn } from "../../lib/utils";
 import type { GridProps } from "../../types/grid";
 import GridBody from "./grid-body";
 import GridHeader from "./grid-header";
+import { useColumnResize } from "./use-column-resize";
 
 export default function Grid<T extends object>({
 	cols,
@@ -14,6 +17,8 @@ export default function Grid<T extends object>({
 	emptyState,
 	onRowClick,
 }: GridProps<T>) {
+	const { effectiveCols, handleColumnResize } = useColumnResize(cols);
+
 	if (cols.length === 0) return null;
 
 	return (
@@ -26,12 +31,12 @@ export default function Grid<T extends object>({
 			<table
 				aria-label={ariaLabel}
 				aria-busy={isLoading || undefined}
-				className="w-full border-collapse text-sm"
+				className="w-full border-collapse text-sm table-fixed"
 			>
-				<GridHeader cols={cols} />
+				<GridHeader cols={effectiveCols} onColumnResize={handleColumnResize} />
 
 				<GridBody
-					cols={cols}
+					cols={effectiveCols}
 					rows={rows}
 					getRowKey={getRowKey}
 					isLoading={isLoading}

@@ -6,11 +6,11 @@ import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { DynamicIcon } from "lucide-react/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { SIDEBAR_KEY } from "@/constants/local-storage-keys";
 import { sidebarItems } from "@/constants/sidebar-items";
 
-export default function SideBar() {
+export function SideBarContent() {
 	const pathname = usePathname();
 	const [isOpen, setIsOpen] = useState(true);
 
@@ -128,5 +128,13 @@ export default function SideBar() {
 				</div>
 			</nav>
 		</aside>
+	);
+}
+
+export default function SideBar() {
+	return (
+		<Suspense fallback={<div>Loading...</div>}>
+			<SideBarContent />
+		</Suspense>
 	);
 }

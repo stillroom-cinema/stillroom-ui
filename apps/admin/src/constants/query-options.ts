@@ -13,6 +13,7 @@ export const videoQueryKeys = {
 
 export const jobQueryKeys = {
 	jobs: ["jobs"],
+	jobDetails: (id: string) => ["jobs-details", id],
 };
 
 export const authQueryOptions = {
@@ -34,4 +35,10 @@ export const jobQueryOptions = {
 		queryKey: jobQueryKeys.jobs,
 		queryFn: async () => jobsApi.getJobs(),
 	}),
+	getJob: (id: string) =>
+		queryOptions({
+			queryKey: jobQueryKeys.jobDetails(id),
+			queryFn: async () => await jobsApi.getJob(id),
+			refetchInterval: 15000,
+		}),
 };

@@ -5,4 +5,5 @@ export const APP_ROUTES = {
 	LIBRARY: "/library",
 	JOBS: "/jobs",
 	GENRES: "/genres",
+	JOB_DETAIL: (id: string) => `/jobs/${encodeURIComponent(id)}`,
 };

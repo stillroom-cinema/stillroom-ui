@@ -42,10 +42,12 @@ export interface GridProps<T extends object> {
 
 export interface GridHeaderProps<T extends object> {
 	cols: GridColumn<T>[];
+	onColumnResize?: (colId: string, width: number) => void;
 }
 
 export interface GridHeaderCellProps<T extends object> {
 	col: GridColumn<T>;
+	onColumnResize?: (colId: string, width: number) => void;
 }
 
 export interface GridBodyProps<T extends object> {

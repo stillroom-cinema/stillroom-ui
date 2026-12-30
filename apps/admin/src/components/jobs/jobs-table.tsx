@@ -1,7 +1,7 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
 import Grid from "@workspace/ui/blocks/grid";
-import { JOB_COLUMNS } from "@/constants/job-columns";
+import { JOB_COLUMNS } from "@/components/jobs/job-columns";
 import { jobQueryOptions } from "@/constants/query-options";
 
 export default function JobsTable() {

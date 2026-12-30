@@ -28,12 +28,13 @@ export default function GridCell<T extends object>({
 	return (
 		<td
 			className={cn(
-				"px-4 py-3 max-w-xs truncate",
+				"px-4 py-3 truncate",
 				getAlignClass(col),
 				col.dataType === "number" || col.dataType === "date"
 					? "tabular-nums"
 					: "",
 			)}
+			style={col.width !== undefined ? { width: col.width } : undefined}
 		>
 			{renderCell(col, row)}
 		</td>
