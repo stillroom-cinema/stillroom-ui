@@ -39,6 +39,12 @@ export const jobQueryOptions = {
 		queryOptions({
 			queryKey: jobQueryKeys.jobDetails(id),
 			queryFn: async () => await jobsApi.getJob(id),
-			refetchInterval: 15000,
+			refetchInterval: (query) => {
+				const status = query.state.data?.status;
+				if (status === "COMPLETED" || status === "FAILED") {
+					return false;
+				}
+				return 15000;
+			},
 		}),
 };

@@ -1,5 +1,7 @@
+"use client";
 import { Card } from "@workspace/ui/blocks/card/card";
 import { cn } from "@workspace/ui/lib/utils";
+import { useEffect, useState } from "react";
 import { TASK_STATUS_META } from "@/constants/job-stages";
 import type { JobTask } from "@/types/jobs";
 import { formatDateTime, formatDuration } from "@/utils/date";
@@ -34,17 +36,23 @@ export default function TaskDetailCard({ task }: TaskDetailCardProps) {
 	const meta = TASK_STATUS_META[task.status];
 	const Icon = meta.icon;
 
-	const duration = task.started_at
-		? formatDuration(task.started_at, task.finished_at)
-		: "--";
-	const started = task.started_at ? formatDateTime(task.started_at) : "--";
-	const ended = task.finished_at ? formatDateTime(task.finished_at) : "--";
-	const heartBeat = task.heartbeat_at
-		? formatDateTime(task.heartbeat_at)
-		: "--";
-	const nextRetryAt = task.next_retry_at
-		? formatDateTime(task.next_retry_at)
-		: "--";
+	const [times, setTimes] = useState({
+		duration: "--",
+		started: "--",
+		ended: "--",
+		heartbeat: "--",
+	});
+
+	useEffect(() => {
+		setTimes({
+			duration: task.started_at
+				? formatDuration(task.started_at, task.finished_at)
+				: "--",
+			started: task.started_at ? formatDateTime(task.started_at) : "--",
+			ended: task.finished_at ? formatDateTime(task.finished_at) : "--",
+			heartbeat: task.heartbeat_at ? formatDateTime(task.heartbeat_at) : "--",
+		});
+	}, [task.started_at, task.finished_at, task.heartbeat_at]);
 
 	return (
 		<Card className="bg-surface">
@@ -68,11 +76,12 @@ export default function TaskDetailCard({ task }: TaskDetailCardProps) {
 					label="Attempts"
 					value={`${task.attempt_count} / ${task.max_attempts}`}
 				/>
-				<DetailRow label="Duration" value={duration} />
-				<DetailRow label="Started" value={started} />
-				<DetailRow label="Ended" value={ended} />
-				<DetailRow label="Heartbeat" value={heartBeat} />
-				<DetailRow label="Next Retry At" value={nextRetryAt} />
+				<DetailRow label="Duration" value={times.duration} />
+				<DetailRow label="Started" value={times.started} />
+				<DetailRow label="Ended" value={times.ended} />
+				{task.heartbeat_at && (
+					<DetailRow label="Heartbeat" value={times.heartbeat} />
+				)}
 				{task.last_error && (
 					<DetailRow
 						label="Last Error"
