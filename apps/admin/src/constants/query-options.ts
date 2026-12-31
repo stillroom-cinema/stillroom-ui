@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { genresApi } from "@/services/genres";
 import { jobsApi } from "@/services/jobs";
 import { signInApi } from "@/services/signin";
+import { tvShowsApi } from "@/services/tvshows";
 import { videoApi } from "@/services/videos";
 
 export const authQueryKeys = {
@@ -10,6 +11,10 @@ export const authQueryKeys = {
 
 export const videoQueryKeys = {
 	videos: ["videos"],
+};
+
+export const tvQueryKeys = {
+	list: ["tvshows"],
 };
 
 export const jobQueryKeys = {
@@ -32,6 +37,13 @@ export const videoQueryOptions = {
 	getVideos: queryOptions({
 		queryKey: videoQueryKeys.videos,
 		queryFn: async () => await videoApi.getVideos(),
+	}),
+};
+
+export const tvShowsQueryOptions = {
+	getTvShows: queryOptions({
+		queryKey: tvQueryKeys.list,
+		queryFn: async () => await tvShowsApi.getTvShows(),
 	}),
 };
 

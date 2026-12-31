@@ -7,6 +7,7 @@ export const API_ROUTES = {
 	ME: "/v1/auth/me",
 
 	VIDEOS: "/v1/videos",
+	TVSHOWS: "/v1/series",
 
 	JOBS: "/v1/jobs",
 	JOB_DETAILS: (id: string) => `/v1/jobs/${id}`,

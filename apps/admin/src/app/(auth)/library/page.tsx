@@ -2,12 +2,18 @@ import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
 import { getQueryClient } from "@workspace/utils/utils/query-client";
 import { Suspense } from "react";
 import LibraryTable from "@/components/library/library-table";
-import { videoQueryOptions } from "@/constants/query-options";
+import {
+	tvShowsQueryOptions,
+	videoQueryOptions,
+} from "@/constants/query-options";
 
 async function LibraryContent() {
 	const queryClient = getQueryClient();
 
-	await queryClient.query(videoQueryOptions.getVideos).catch(noop);
+	await Promise.all([
+		queryClient.query(videoQueryOptions.getVideos).catch(noop),
+		queryClient.query(tvShowsQueryOptions.getTvShows).catch(noop),
+	]);
 
 	return (
 		<HydrationBoundary state={dehydrate(queryClient)}>
