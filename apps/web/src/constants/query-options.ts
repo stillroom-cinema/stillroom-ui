@@ -1,8 +1,13 @@
 import { queryOptions } from "@tanstack/react-query";
+import { signInApi } from "@/services/signin";
 import { tvShowsQueryApi } from "@/services/tvshows";
 import { videoQueryApi } from "@/services/videos";
 import type { ApiError } from "@/types/error";
 import type { VideoStream } from "@/types/videos";
+
+export const authQueryKeys = {
+	me: ["me"],
+};
 
 export const videoQueryKeys = {
 	list: ["videos"],
@@ -14,6 +19,14 @@ export const tvQueryKeys = {
 	list: ["tvshows"],
 	tvShowDetail: (id: string) => ["tvshow-detail", id],
 	tvSeasonDetails: (id: string) => ["tvseason-detail", id],
+};
+
+export const authQueryOptions = {
+	getMe: queryOptions({
+		queryKey: authQueryKeys.me,
+		queryFn: async () => await signInApi.getMe(),
+		retry: false,
+	}),
 };
 
 export const videoQueryOptions = {

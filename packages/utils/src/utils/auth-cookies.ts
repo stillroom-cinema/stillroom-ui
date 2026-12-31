@@ -21,3 +21,14 @@ export async function setAuthCookies(tokens: AuthTokens): Promise<void> {
 	store.set("access_token", tokens.access_token, options);
 	store.set("refresh_token", tokens.refresh_token, options);
 }
+
+export async function getRefreshToken(): Promise<string | undefined> {
+	const store = await cookies();
+	return store.get("refresh_token")?.value;
+}
+
+export async function clearAuthCookies(): Promise<void> {
+	const store = await cookies();
+	store.delete("access_token");
+	store.delete("refresh_token");
+}

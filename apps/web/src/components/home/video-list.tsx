@@ -7,6 +7,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
+	authQueryOptions,
 	tvShowsQueryOptions,
 	videoQueryOptions,
 } from "@/constants/query-options";
@@ -16,24 +17,25 @@ import Tabs from "./tabs";
 import TvCard from "./tv-card";
 import VideoCard from "./video-card";
 
-function Header({ search = true }: { search?: boolean }) {
+function Header() {
+	const { data: user } = useQuery(authQueryOptions.getMe);
+
 	return (
 		<PageHeader title="stillroom">
-			<div className="flex gap-4">
-				{search && (
-					<PageHeaderActions
-						href={APP_ROUTES.SEARCH}
-						title="Search"
-						icon="search"
-						variant="secondary"
-					/>
-				)}
+			{user ? (
+				<PageHeaderActions
+					variant="outline"
+					title="Profile"
+					icon="user"
+					href={APP_ROUTES.PROFILE}
+				/>
+			) : (
 				<PageHeaderActions
 					variant="outline"
 					title="Signin"
 					href={APP_ROUTES.SIGNIN}
 				/>
-			</div>
+			)}
 		</PageHeader>
 	);
 }
@@ -51,7 +53,7 @@ const VideoList = () => {
 	if (!videos && !tvshows) {
 		return (
 			<>
-				<Header search={false} />
+				<Header />
 				<div className="flex items-center justify-center min-h-100 text-muted-foreground font-sans">
 					<p>No videos yet</p>
 				</div>

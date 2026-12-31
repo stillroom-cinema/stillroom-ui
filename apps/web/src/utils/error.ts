@@ -7,3 +7,12 @@ export function isTokenError(error: unknown): boolean {
 		errorMsg.includes("authorization header is required")
 	);
 }
+
+export function getErrorMessage(error: unknown, fallback: string): string {
+	if (error instanceof Error) return error.message;
+	if (typeof error === "object" && error !== null && "error" in error) {
+		const message = (error as { error?: unknown }).error;
+		if (typeof message === "string" && message.length > 0) return message;
+	}
+	return fallback;
+}
