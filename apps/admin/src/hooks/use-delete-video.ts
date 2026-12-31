@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { videoQueryKeys } from "@/constants/query-options";
+import { tvQueryKeys, videoQueryKeys } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
 import { videoApi } from "@/services/videos";
 
-export function useDeleteVideo() {
+export function useDeleteVideo(seasonId?: string) {
 	const queryClient = useQueryClient();
 	const router = useRouter();
 
@@ -16,6 +16,14 @@ export function useDeleteVideo() {
 			await queryClient.invalidateQueries({
 				queryKey: videoQueryKeys.videos,
 			});
+
+			if (seasonId) {
+				await queryClient.invalidateQueries({
+					queryKey: tvQueryKeys.tvSeasonDetails(seasonId),
+				});
+				return;
+			}
+
 			router.push(APP_ROUTES.LIBRARY);
 		},
 		onError: (error) => {

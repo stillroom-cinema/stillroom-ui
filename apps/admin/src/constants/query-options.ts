@@ -17,6 +17,8 @@ export const videoQueryKeys = {
 
 export const tvQueryKeys = {
 	list: ["tvshows"],
+	tvShowDetail: (id: string) => ["tvshow-detail", id],
+	tvSeasonDetails: (id: string) => ["tvseason-detail", id],
 };
 
 export const jobQueryKeys = {
@@ -57,6 +59,16 @@ export const tvShowsQueryOptions = {
 		queryKey: tvQueryKeys.list,
 		queryFn: async () => await tvShowsApi.getTvShows(),
 	}),
+	getTvShow: (id: string) =>
+		queryOptions({
+			queryKey: tvQueryKeys.tvShowDetail(id),
+			queryFn: async () => await tvShowsApi.getTvShow(id),
+		}),
+	getTvSeason: (id: string) =>
+		queryOptions({
+			queryKey: tvQueryKeys.tvSeasonDetails(id),
+			queryFn: async () => await tvShowsApi.getTvSeason(id),
+		}),
 };
 
 export const jobQueryOptions = {
