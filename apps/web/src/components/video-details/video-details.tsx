@@ -1,9 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import {
-	PageHeader,
-	PageHeaderActions,
-} from "@workspace/ui/blocks/page-header/page-header";
+import { PageHeader } from "@workspace/ui/blocks/page-header/page-header";
 import { Button } from "@workspace/ui/components/button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,8 +9,6 @@ import {
 	videoStreamQueryOptions,
 } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
-import useDeleteVideoDelete from "@/hooks/use-video-delete";
-import VideoUpload from "./video-upload";
 
 interface VideoDetailsProps {
 	id: string;
@@ -26,20 +21,9 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 		enabled: !isLoading && video?.status !== "draft",
 	});
 	const router = useRouter();
-	const deleteMutation = useDeleteVideoDelete();
 
 	const handleWatch = () => {
 		router.push(APP_ROUTES.VIDEO_WATCH(id));
-	};
-
-	const handleDelete = async () => {
-		if (confirm("Are you sure?")) {
-			try {
-				await deleteMutation.mutateAsync(id);
-			} catch (err) {
-				console.log("failed to delete", err);
-			}
-		}
 	};
 
 	if (isLoading) {
@@ -92,16 +76,7 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 				title="Stillroom"
 				onClick={() => router.push(APP_ROUTES.HOME)}
 				isBackRequired
-			>
-				<PageHeaderActions
-					variant="destructive"
-					icon="trash"
-					onClick={handleDelete}
-					loading={deleteMutation.isPending}
-				>
-					Delete
-				</PageHeaderActions>
-			</PageHeader>
+			/>
 
 			{/* Main Hero Backdrop & Content */}
 			<div className="relative flex-1 min-h-[calc(100vh-85px)] overflow-hidden flex flex-col justify-start">
@@ -155,7 +130,9 @@ export default function VideoDetails({ id }: VideoDetailsProps) {
 					{/* Action Buttons */}
 					<div className="mt-10 md:mt-12 flex flex-wrap items-center gap-4">
 						{isVideoNotUploaded ? (
-							<VideoUpload id={id} />
+							<p className="text-sm font-sans text-muted-foreground">
+								This title is not available to watch yet.
+							</p>
 						) : (
 							<Button onClick={handleWatch} iconName="play">
 								<span>{isResume ? "Resume" : "Watch"}</span>

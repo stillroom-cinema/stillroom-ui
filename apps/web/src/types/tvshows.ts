@@ -1,5 +1,3 @@
-import type { CreateVideo } from "./videos";
-
 export interface TvShow {
 	id: string;
 	name: string;
@@ -29,18 +27,4 @@ export interface Episode {
 
 export interface SeasonWithEpisodes extends Season {
 	episodes: Episode[];
-}
-
-export interface AddSeasonReq {
-	name: string;
-	release_year: number;
-}
-
-export interface AddEpisode extends CreateVideo {
-	season_id: string;
-}
-
-export interface CreateTVShowPayload {
-	name: string;
-	description: string;
 }

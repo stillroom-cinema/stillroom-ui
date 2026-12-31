@@ -1,10 +1,7 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { getQueryClient } from "@workspace/utils/utils/query-client";
 import TvShowDetails from "@/components/tvshow-details/tvshow-details";
-import {
-	genreQueryOptions,
-	tvShowsQueryOptions,
-} from "@/constants/query-options";
+import { tvShowsQueryOptions } from "@/constants/query-options";
 
 export default async function TvShowDetail({
 	params,
@@ -13,10 +10,7 @@ export default async function TvShowDetail({
 }) {
 	const { id } = await params;
 	const queryClient = getQueryClient();
-	await Promise.all([
-		queryClient.query(tvShowsQueryOptions.getTvShow(id)),
-		queryClient.query(genreQueryOptions.getGenres),
-	]);
+	await queryClient.query(tvShowsQueryOptions.getTvShow(id));
 
 	if (!id) {
 		return (

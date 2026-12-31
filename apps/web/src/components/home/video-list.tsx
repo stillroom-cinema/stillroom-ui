@@ -33,11 +33,6 @@ function Header({ search = true }: { search?: boolean }) {
 					title="Signin"
 					href={APP_ROUTES.SIGNIN}
 				/>
-				<PageHeaderActions
-					icon="plus"
-					title="Create"
-					href={APP_ROUTES.CREATE_VIDEO}
-				/>
 			</div>
 		</PageHeader>
 	);

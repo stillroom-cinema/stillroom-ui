@@ -1,31 +1,16 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import {
-	PageHeader,
-	PageHeaderActions,
-} from "@workspace/ui/blocks/page-header/page-header";
-import { Button } from "@workspace/ui/components/button";
+import { PageHeader } from "@workspace/ui/blocks/page-header/page-header";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
-import {
-	genreQueryOptions,
-	tvShowsQueryOptions,
-} from "@/constants/query-options";
+import { tvShowsQueryOptions } from "@/constants/query-options";
 import { APP_ROUTES } from "@/constants/routes";
 import TvShowDescription from "../shared/tv-show-description";
 import TvSeasonDetails from "../shared/tvseason-details";
-import NewEpisodeDialog from "./new-episode-dialog";
-import NewSeasonDialog from "./new-season-dialog";
 import SeasonSwitcher from "./season-switcher";
 
 export default function TvShowDetails({ id }: { id: string }) {
 	const { data: tvShow } = useQuery(tvShowsQueryOptions.getTvShow(id));
-	const { data: genres } = useQuery(genreQueryOptions.getGenres);
-	const [isSeasonAddVisisble, setIsSeasonAddVisisble] =
-		useState<boolean>(false);
-	const [isNewEpisodeDialogVisible, setIsNewEpisodeDialogVisible] =
-		useState(false);
 	const searchParams = useSearchParams();
 	const seasonId = searchParams.get("seasonId");
 	const isSeasonAvailable = tvShow && tvShow.seasons.length >= 1;
@@ -49,14 +34,7 @@ export default function TvShowDetails({ id }: { id: string }) {
 				title="Stillroom"
 				isBackRequired
 				onClick={() => router.push(APP_ROUTES.HOME)}
-			>
-				<PageHeaderActions
-					icon="plus"
-					onClick={() => setIsSeasonAddVisisble(true)}
-				>
-					Add season
-				</PageHeaderActions>
-			</PageHeader>
+			/>
 			<TvShowDescription
 				tvShow={tvShow}
 				isSeasonAvailable={Boolean(isSeasonAvailable)}
@@ -69,32 +47,13 @@ export default function TvShowDetails({ id }: { id: string }) {
 							seasons={tvShow.seasons}
 							activeSeason={activeSeason}
 						/>
-						<Button
-							iconName="plus"
-							variant="outline"
-							className="text-sm"
-							onClick={() => setIsNewEpisodeDialogVisible(true)}
-						>
-							Add Episode to {activeSeason.name}
-						</Button>
 					</div>
 					<hr className="mx-auto border border-input"></hr>
 
 					{/* Season */}
 					<TvSeasonDetails seasonId={activeSeason.id} tvShowId={id} />
-					<NewEpisodeDialog
-						open={isNewEpisodeDialogVisible}
-						onClose={() => setIsNewEpisodeDialogVisible(false)}
-						seasonId={activeSeason.id}
-						genres={genres}
-					/>
 				</section>
 			)}
-			<NewSeasonDialog
-				open={isSeasonAddVisisble}
-				onClose={() => setIsSeasonAddVisisble(false)}
-				seriesId={id}
-			/>
 		</>
 	);
 }
