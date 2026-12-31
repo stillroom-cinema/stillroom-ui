@@ -10,4 +10,7 @@ export const API_ROUTES = {
 
 	JOBS: "/v1/jobs",
 	JOB_DETAILS: (id: string) => `/v1/jobs/${id}`,
+
+	GENRES: "/v1/genres",
+	GENRE_DETAIL: (id: string) => `/v1/genres/${encodeURIComponent(id)}`,
 };

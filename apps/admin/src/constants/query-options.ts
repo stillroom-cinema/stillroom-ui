@@ -1,4 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
+import { genresApi } from "@/services/genres";
 import { jobsApi } from "@/services/jobs";
 import { signInApi } from "@/services/signin";
 import { videoApi } from "@/services/videos";
@@ -14,6 +15,10 @@ export const videoQueryKeys = {
 export const jobQueryKeys = {
 	jobs: ["jobs"],
 	jobDetails: (id: string) => ["jobs-details", id],
+};
+
+export const genresQueryKeys = {
+	genres: ["genres"],
 };
 
 export const authQueryOptions = {
@@ -47,4 +52,11 @@ export const jobQueryOptions = {
 				return 15000;
 			},
 		}),
+};
+
+export const genresQueryOptions = {
+	getGenres: queryOptions({
+		queryKey: genresQueryKeys.genres,
+		queryFn: async () => await genresApi.getGenres(),
+	}),
 };

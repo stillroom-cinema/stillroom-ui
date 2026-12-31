@@ -45,6 +45,7 @@ export default function JobDetailsContent({ id }: JobDetailsContentProps) {
 		<div className="flex flex-col">
 			<PageHeader
 				title="Job Details"
+				isBackRequired
 				onClick={() => router.push(APP_ROUTES.JOBS)}
 			>
 				{job.status === "FAILED" && (

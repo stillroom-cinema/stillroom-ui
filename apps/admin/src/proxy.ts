@@ -8,12 +8,6 @@ const REFRESH_TOKEN_COOKIE = "refresh_token";
 const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 
 export async function proxy(request: NextRequest) {
-	const { pathname } = request.nextUrl;
-
-	if (pathname === APP_ROUTES.HOME || pathname === APP_ROUTES.SIGNIN) {
-		return NextResponse.next();
-	}
-
 	if (
 		request.headers.get("next-router-prefetch") === "1" ||
 		request.headers.get("purpose") === "prefetch"
@@ -21,8 +15,16 @@ export async function proxy(request: NextRequest) {
 		return NextResponse.next();
 	}
 
+	const { pathname } = request.nextUrl;
 	const accessToken = request.cookies.get(ACCESS_TOKEN_COOKIE)?.value;
 	const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE)?.value;
+
+	if (pathname === APP_ROUTES.HOME || pathname === APP_ROUTES.SIGNIN) {
+		if (accessToken && !isJwtExpired(accessToken)) {
+			return NextResponse.redirect(new URL(APP_ROUTES.DASHBOARD, request.url));
+		}
+		return NextResponse.next();
+	}
 
 	if (accessToken && !isJwtExpired(accessToken)) {
 		return NextResponse.next();
