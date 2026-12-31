@@ -22,7 +22,7 @@ export const useSignin = (): UseMutationResult<
 		},
 		async onSuccess(data) {
 			await setAuthCookies(data);
-			router.push(APP_ROUTES.DASHBOARD);
+			router.push(APP_ROUTES.LIBRARY);
 		},
 		onError: (error) => {
 			console.error("Failed to signin", error);

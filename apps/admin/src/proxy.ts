@@ -21,7 +21,7 @@ export async function proxy(request: NextRequest) {
 
 	if (pathname === APP_ROUTES.HOME || pathname === APP_ROUTES.SIGNIN) {
 		if (accessToken && !isJwtExpired(accessToken)) {
-			return NextResponse.redirect(new URL(APP_ROUTES.DASHBOARD, request.url));
+			return NextResponse.redirect(new URL(APP_ROUTES.LIBRARY, request.url));
 		}
 		return NextResponse.next();
 	}

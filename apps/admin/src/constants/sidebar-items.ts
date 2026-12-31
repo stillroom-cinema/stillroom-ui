@@ -11,11 +11,6 @@ interface SideBarItem {
 
 export const sidebarItems: SideBarItem[] = [
 	{
-		name: "Dashboard",
-		icon: "layout-panel-left",
-		link: APP_ROUTES.DASHBOARD,
-	},
-	{
 		name: "Library",
 		icon: "square-library",
 		link: APP_ROUTES.LIBRARY,

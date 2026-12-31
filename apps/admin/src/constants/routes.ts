@@ -1,7 +1,6 @@
 export const APP_ROUTES = {
 	HOME: "/",
 	SIGNIN: "/signin",
-	DASHBOARD: "/dashboard",
 	LIBRARY: "/library",
 	LIBRARY_DETAILS: (id: string) => `/library/${id}`,
 	JOBS: "/jobs",
