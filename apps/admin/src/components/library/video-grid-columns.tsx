@@ -1,5 +1,7 @@
-import { Button } from "@workspace/ui/components/button";
+import { buttonVariants } from "@workspace/ui/components/button";
 import type { GridColumn } from "@workspace/ui/types/grid";
+import Link from "next/link";
+import { APP_ROUTES } from "@/constants/routes";
 import type { Video } from "@/types/videos";
 
 export const VIDEO_GRID_COLUMNS: GridColumn<Video>[] = [
@@ -31,6 +33,13 @@ export const VIDEO_GRID_COLUMNS: GridColumn<Video>[] = [
 		id: "actions",
 		label: "Actions",
 		dataType: "actions",
-		render: () => <Button variant="outline">Manage</Button>,
+		render: (video: Video) => (
+			<Link
+				href={APP_ROUTES.LIBRARY_DETAILS(video.id)}
+				className={buttonVariants({ variant: "outline" })}
+			>
+				Manage
+			</Link>
+		),
 	},
 ];

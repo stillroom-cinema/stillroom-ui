@@ -7,6 +7,12 @@ export const API_ROUTES = {
 	ME: "/v1/auth/me",
 
 	VIDEOS: "/v1/videos",
+	VIDEO: (id: string) => `/v1/videos/${id}`,
+	VIDEO_STREAM_INFO: (id: string) => `/v1/videos/${id}/stream`,
+	VIDEO_UPLOAD_INITIATE: (id: string) => `/v1/videos/${id}/upload/initiate`,
+	VIDEO_UPLOAD_PART_URLS: (id: string) => `/v1/videos/${id}/upload/part-urls`,
+	VIDEO_MULTI_PART_COMPLETE: (id: string) => `/v1/videos/${id}/upload/complete`,
+	VIDEO_DELETE: (id: string) => `/v1/videos/${id}/delete`,
 	TVSHOWS: "/v1/series",
 
 	JOBS: "/v1/jobs",

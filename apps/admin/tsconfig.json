@@ -4,7 +4,8 @@
 		"paths": {
 			"@/*": ["./src/*"],
 			"@workspace/ui/*": ["../../packages/ui/src/*"],
-			"@workspace/utils/*": ["../../packages/utils/src/*"]
+			"@workspace/utils/*": ["../../packages/utils/src/*"],
+			"@workspace/video-player/*": ["../../packages/video-player/src/*"]
 		},
 		"plugins": [
 			{

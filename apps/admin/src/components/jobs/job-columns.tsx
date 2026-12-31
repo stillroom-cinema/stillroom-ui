@@ -60,4 +60,10 @@ export const JOB_COLUMNS = [
 		width: 150,
 		render: (job: Job) => <JobViewButton job={job} />,
 	},
+	{
+		id: "video_id",
+		dataType: "string",
+		label: "Video Id",
+		key: "video_id",
+	},
 ] satisfies GridColumn<Job>[];

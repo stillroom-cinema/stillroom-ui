@@ -11,6 +11,8 @@ export const authQueryKeys = {
 
 export const videoQueryKeys = {
 	videos: ["videos"],
+	videoDetails: (id: string) => ["video-detail", id],
+	videoStream: (id: string) => ["video-stream", id],
 };
 
 export const tvQueryKeys = {
@@ -38,6 +40,16 @@ export const videoQueryOptions = {
 		queryKey: videoQueryKeys.videos,
 		queryFn: async () => await videoApi.getVideos(),
 	}),
+	getVideo: (id: string) =>
+		queryOptions({
+			queryKey: videoQueryKeys.videoDetails(id),
+			queryFn: async () => await videoApi.getVideo(id),
+		}),
+	getVideoStream: (id: string) =>
+		queryOptions({
+			queryKey: videoQueryKeys.videoStream(id),
+			queryFn: async () => await videoApi.getVideoStreamInfo(id),
+		}),
 };
 
 export const tvShowsQueryOptions = {

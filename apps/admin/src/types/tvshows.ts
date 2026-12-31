@@ -3,3 +3,8 @@ export interface TvShow {
 	name: string;
 	description: string;
 }
+
+export interface CreateTvShowPayload {
+	name: string;
+	description: string;
+}

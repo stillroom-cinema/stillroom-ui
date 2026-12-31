@@ -12,6 +12,7 @@ import VideoControls from "../video-controls/video-controls";
 
 interface VideoPlayerProps {
 	stream: VideoStream;
+	className?: string;
 	onProgress?: (progressSeconds: number) => void;
 	progressIntervalSeconds?: number;
 	topSlot?: ReactNode;
@@ -20,6 +21,7 @@ interface VideoPlayerProps {
 
 export function VideoPlayer({
 	stream,
+	className = "w-screen h-screen",
 	onProgress,
 	progressIntervalSeconds,
 	topSlot,
@@ -127,7 +129,7 @@ export function VideoPlayer({
 	const toggleFullScreen = useCallback(async () => {
 		try {
 			if (!document.fullscreenElement) {
-				await document.documentElement.requestFullscreen();
+				await containerRef.current?.requestFullscreen();
 			} else {
 				await document.exitFullscreen();
 			}
@@ -158,7 +160,7 @@ export function VideoPlayer({
 		<div
 			ref={containerRef}
 			tabIndex={-1}
-			className={`relative w-screen h-screen bg-black flex items-center justify-center overflow-hidden outline-none ${
+			className={`relative ${className} bg-black flex items-center justify-center overflow-hidden outline-none ${
 				!showControls ? "cursor-none" : "cursor-default"
 			}`}
 		>
