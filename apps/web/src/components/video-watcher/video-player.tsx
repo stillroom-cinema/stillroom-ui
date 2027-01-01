@@ -24,6 +24,7 @@ export default function VideoPlayerComponent({
 	return (
 		<VideoPlayer
 			stream={stream}
+			fullscreenTarget="document"
 			onProgress={(progressSeconds) =>
 				mutate({ progress_seconds: progressSeconds })
 			}

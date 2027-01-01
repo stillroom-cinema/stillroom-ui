@@ -17,6 +17,7 @@ interface VideoPlayerProps {
 	progressIntervalSeconds?: number;
 	topSlot?: ReactNode;
 	bottomCenterSlot?: ReactNode;
+	fullscreenTarget?: "container" | "document";
 }
 
 export function VideoPlayer({
@@ -26,6 +27,7 @@ export function VideoPlayer({
 	progressIntervalSeconds,
 	topSlot,
 	bottomCenterSlot,
+	fullscreenTarget = "container",
 }: VideoPlayerProps) {
 	const {
 		videoRef,
@@ -129,14 +131,18 @@ export function VideoPlayer({
 	const toggleFullScreen = useCallback(async () => {
 		try {
 			if (!document.fullscreenElement) {
-				await containerRef.current?.requestFullscreen();
+				const target =
+					fullscreenTarget === "document"
+						? document.documentElement
+						: containerRef.current;
+				await target?.requestFullscreen();
 			} else {
 				await document.exitFullscreen();
 			}
 		} catch (err) {
 			console.log(err);
 		}
-	}, []);
+	}, [fullscreenTarget]);
 
 	const handleMetadataLoad = (e: SyntheticEvent<HTMLVideoElement, Event>) => {
 		const videoEl = e.currentTarget;
